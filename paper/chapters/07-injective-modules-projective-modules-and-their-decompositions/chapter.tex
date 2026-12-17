@@ -1,0 +1,2704 @@
+\chapter{Injective Modules, Projective Modules, and Their Decompositions}
+\label{chap:7}
+
+This chapter studies when injective and projective modules decompose into
+indecomposable pieces. The main theme is the link between the structure of
+these decompositions and finiteness conditions on the ring. We start with the
+Faith--Walker theorems, which characterize left noetherian rings by the
+decompositions of their injective modules. Then we study direct sums of
+countably generated modules. After that we introduce semiperfect and perfect
+rings, namely rings over which finitely generated modules, respectively all
+modules, have projective covers. In the last section we show how the
+endomorphism ring of a finitely generated module controls decompositions of
+direct sums of copies of that module. We follow Anderson and Fuller
+\cite[Chapter 7]{modules}. Numbers in parentheses such as (18.13) are the
+numbered items of the original book; they are proved in Chapters 1--6 of this
+rewrite.
+
+Throughout, $R$ is an associative ring with identity, and modules are unital
+left $R$-modules unless the side is named. We write $\operatorname{End}({}_R M)$
+for the endomorphism ring of a module ${}_R M$, and $J(R)$ for the Jacobson
+radical of $R$. A subset $X$ of a left module $M$ has annihilator
+\[
+  \operatorname{ann}_R(X)=\{r\in R\mid r x=0\text{ for all }x\in X\}.
+\]
+This is a left ideal of $R$. We call such a left ideal an $M$-annihilator left
+ideal. The set of all $M$-annihilator left ideals is a complete lattice under
+inclusion. Its meet is the intersection, and its join is the smallest
+$M$-annihilator left ideal that contains the union. In general this lattice is
+not a sublattice of the lattice of all left ideals of $R$; the join in the two
+lattices can differ.
+
+\section{Injective modules and noetherian rings: the Faith--Walker theorems}
+\label{sec:25}
+
+Recall from Theorem 18.13 that $R$ is left noetherian if and only if the class
+of injective left $R$-modules is closed under direct sums. In this section we
+relate the decomposition theory of injective modules to finiteness conditions
+on $R$. We also study the lattice of $E$-annihilator left ideals for an
+injective module $E$.
+
+\begin{theorem}[Faith]
+\label{thm:25.1}
+Let $E$ be an injective left $R$-module. The following statements are
+equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $E^{(\Lambda)}$ is injective for every set $\Lambda$;
+  \item the $E$-annihilator left ideals of $R$ satisfy the ascending chain
+        condition;
+  \item $E^{(\mathbb{N})}$ is injective.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The implication (a)$\Rightarrow$(c) is clear. The converse (c)$\Rightarrow$(a)
+follows from Exercise~\ref{exer:25.4}, since the injectivity of
+$E^{(\mathbb{N})}$ implies the injectivity of $E^{(C)}$ for every countable
+subset $C$ of $\Lambda$.
+
+Assume (c), and suppose that (b) fails. Then there is a strictly increasing
+sequence
+\[
+  I_1\subsetneq I_2\subsetneq \cdots
+\]
+of $E$-annihilator left ideals. The right annihilators
+\[
+  r_E(I_1)\supsetneq r_E(I_2)\supsetneq \cdots
+\]
+form a strictly decreasing sequence. Choose $x_n\in r_E(I_n)\setminus
+r_E(I_{n+1})$, and put $I=\bigcup_{n=1}^{\infty}I_n$. For every $a\in I$,
+there is $n>0$ with $a x_{n+k}=0$ for all $k\geq 1$. Thus the assignment
+\[
+  f\colon I\longrightarrow E^{(\mathbb{N})},\qquad
+  a\longmapsto (a x_1,a x_2,\ldots)
+\]
+is a well-defined $R$-homomorphism. Since $E^{(\mathbb{N})}$ is injective,
+the injective test lemma gives $y=(y_1,y_2,\ldots)\in E^{(\mathbb{N})}$ with
+$f(a)=a y$ for all $a\in I$. For a fixed $n$, this means that
+\[
+  (a x_1,a x_2,\ldots)=(a y_1,\ldots,a y_n,0,\ldots)
+\]
+for every $a\in I$. In particular, for $a\in I_{n+2}$ and the coordinate
+$n+1$, we get $a x_{n+1}=a y_{n+1}=0$ because $y_{n+1}=0$. This contradicts
+$x_{n+1}\notin r_E(I_{n+2})$. Hence (c) implies (b).
+
+Now assume (b). Let $\mathcal{I}$ be a nonempty collection of $E$-annihilator
+left ideals. By the ascending chain condition, $\mathcal{I}$ has a maximal
+element (Exercise (10.9)). Let $I\le {}_R R$ and let
+\[
+  f\colon I\longrightarrow E^{(\Lambda)}
+\]
+be an $R$-homomorphism. Since $E^{(\Lambda)}\cong E^{\Lambda}$ embeds in a
+direct product of copies of $E$, and $E$ is injective, $E^{\Lambda}$ is
+injective. Hence there is $x=(x_\alpha)_{\alpha\in\Lambda}\in E^{\Lambda}$
+with $f(a)=a x$ for all $a\in I$. For each subset $B\subseteq\Lambda$, define
+$x_B\in E^{(\Lambda)}$ by
+\[
+  \pi_\alpha(x_B)=
+  \begin{cases}
+    \pi_\alpha(x),&\alpha\in B,\\
+    0,&\alpha\notin B.
+  \end{cases}
+\]
+Let $F$ run over the finite subsets of $\Lambda$. By hypothesis, the family
+of $E$-annihilator left ideals $I_R(x_{\Lambda\setminus F})$ contains a
+maximal element $I_R(x_{\Lambda\setminus F_0})$. Maximality implies that
+\[
+  F\supseteq F_0\text{ finite} \quad\Longrightarrow\quad
+  I_R(x_{\Lambda\setminus F})=I_R(x_{\Lambda\setminus F_0}).
+\]
+For each $a\in I$, the element $f(a)=a x$ has finite support, so there is a
+finite set $F_a\supseteq F_0$ with $a x_\alpha=0$ for all
+$\alpha\in\Lambda\setminus F_a$. Then $a x_{\Lambda\setminus F_a}=0$.
+Choose $F\supseteq F_a\cup F_0$ finite. By maximality,
+$a x_{\Lambda\setminus F}=a x_{\Lambda\setminus F_0}=0$, and therefore
+\[
+  f(a)=a x=a x_F.
+\]
+Thus $f$ takes values in $E^{(F)}\le E^{(\Lambda)}$. The injective test lemma
+now shows that $E^{(\Lambda)}$ is injective.
+\end{proof}
+
+The next lemma links the cogenerating property of a module to annihilators of
+left ideals. Recall that a module $M$ cogenerates a module $N$ when the
+canonical map
+\[
+  N\longrightarrow M^{\operatorname{Hom}_R(N,M)},\qquad
+  n\longmapsto (f(n))_f
+\]
+is injective. Equivalently, for every nonzero $n\in N$, there is an
+$R$-homomorphism $f\colon N\to M$ with $f(n)\neq 0$.
+
+\begin{lemma}
+\label{lem:25.2}
+Let $I$ be a left ideal of $R$ and let $M$ be a left $R$-module. Then $M$
+cogenerates $R/I$ if and only if $I$ is the annihilator of a subset of $M$.
+\end{lemma}
+
+\begin{proof}
+For a subset $X\subseteq M$, we write $I_R(X)$ for its annihilator in $R$,
+and for a subset $S\subseteq R$, we write $r_M(S)=\{m\in M\mid sm=0\text{ for
+all }s\in S\}$. An easy check gives
+\[
+  I_R(r_M(I))=\bigcap\{\ker f\mid f\colon {}_R R\to M,\ I\le\ker f\}.
+\]
+Indeed, an $R$-homomorphism $f\colon {}_R R\to M$ is determined by $m=f(1)$,
+and $f(a)=a m$ for all $a\in R$. Thus $I\le\ker f$ holds exactly when
+$m\in r_M(I)$. The intersection on the right is therefore
+$\{a\in R\mid a m=0\text{ for all }m\in r_M(I)\}=I_R(r_M(I))$.
+
+The module $M$ cogenerates $R/I$ if and only if the canonical map from $R/I$
+to a product of copies of $M$ is injective. By the correspondence between maps
+from $R/I$ and maps from ${}_R R$ that vanish on $I$, this holds if and only if
+\[
+  I=\bigcap\{\ker f\mid f\colon {}_R R\to M,\ I\le\ker f\}.
+\]
+By the identity above, this is equivalent to $I=I_R(r_M(I))$. In that case $I$
+is the annihilator of the subset $r_M(I)$ of $M$. Conversely, if
+$I=I_R(X)$ for some subset $X\subseteq M$, then $I\le I_R(r_M(I))$ and
+$X\subseteq r_M(I_R(X))=r_M(I)$. Taking annihilators reverses inclusions, so
+$I_R(r_M(I))\le I_R(X)=I$. Thus $I=I_R(r_M(I))$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:25.3}
+Let $R$ be a ring with minimal left $R$-cogenerator $C_0$. The following are
+equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is left noetherian;
+  \item an infinite direct sum of copies of some left $R$-cogenerator is
+        injective;
+  \item $C_0^{(\mathbb{N})}$ is injective.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The implication (a)$\Rightarrow$(c) follows from the fact that the minimal
+cogenerator is a direct sum of injective envelopes of simple modules (18.16),
+and from the characterization (18.13) of left noetherian rings. The implication
+(c)$\Rightarrow$(b) is immediate.
+
+For (b)$\Rightarrow$(a), suppose that $C^{(\Lambda)}$ is injective for an
+infinite set $\Lambda$ and a left $R$-cogenerator $C$. Every cogenerator
+contains the minimal cogenerator as a direct summand, so by (18.13) it is
+enough to prove that $R$ is left noetherian. By Lemma~\ref{lem:25.2}, every
+left ideal of $R$ is the annihilator of a subset of $C$. Hence every
+$C$-annihilator left ideal is a left ideal of $R$. Since $C$ is injective and
+$C^{(\Lambda)}$ is injective, Theorem~\ref{thm:25.1} shows that the
+$C$-annihilator left ideals satisfy the ascending chain condition. Therefore
+the left ideals of $R$ satisfy the ascending chain condition, and $R$ is left
+noetherian.
+\end{proof}
+
+\begin{example}[Indecomposable injective modules over the integers]
+\label{ex:25.1}
+Let $p$ be a prime number. The Pr\"ufer $p$-group
+$\mathbb{Z}_{p^\infty}$ is an injective $\mathbb{Z}$-module. Every nonzero
+submodule of $\mathbb{Z}_{p^\infty}$ is again a Pr\"ufer $p$-group up to
+isomorphism, and the group has no nontrivial direct sum decomposition. Its
+endomorphism ring is the ring of $p$-adic integers, which is a local ring.
+This example shows that an indecomposable injective module can have a
+nontrivial endomorphism ring, and that this ring is local.
+\end{example}
+
+The next lemma explains the example above in general.
+
+\begin{lemma}
+\label{lem:25.4}
+The endomorphism ring of every indecomposable injective module is local.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be an indecomposable injective left $R$-module, and let
+$t\in\operatorname{End}({}_R E)$. For every $x\in E$, we have
+$t x=0$ and $(1-t)x=0$ only when $x=0$. Thus
+\[
+  \ker t\cap\ker(1-t)=0.
+\]
+By (18.12), one of the two kernels is zero, so either $t$ or $1-t$ is
+injective (monic). The image of an injective endomorphism $E\to E$ is a direct
+summand of $E$ (18.7). Since $E$ is indecomposable, this image is $0$ or $E$.
+The image cannot be $0$ because $E\neq 0$ and the map is injective. Hence the
+map is surjective as well, and it is an automorphism. Thus for every
+$t\in\operatorname{End}({}_R E)$, either $t$ or $1-t$ is invertible. A ring
+with this property is local (15.15).
+\end{proof}
+
+\begin{proposition}
+\label{prop:25.5}
+If an injective module $E$ has an indecomposable decomposition
+$E=\bigoplus_{\alpha\in A}E_\alpha$, then this decomposition complements
+direct summands.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:25.4}, each endomorphism ring
+$\operatorname{End}({}_R E_\alpha)$ is local. Hence the decomposition
+satisfies the hypothesis of Azumaya's theorem (12.6). Let $K$ be a direct
+summand of $E$. Choose a subset $B\subseteq A$ maximal with respect to
+\[
+  \Bigl(\bigoplus_{\beta\in B}E_\beta\Bigr)\cap K=0.
+\]
+Then
+\[
+  \Bigl(\bigoplus_{\beta\in B}E_\beta\Bigr)+K
+  =\Bigl(\bigoplus_{\beta\in B}E_\beta\Bigr)\oplus K
+\]
+is injective (18.2). Thus there is a submodule $E'\le E$ with
+\[
+  E=E'\oplus\Bigl(\bigoplus_{\beta\in B}E_\beta\Bigr)\oplus K.
+\]
+We claim that $E'=0$. If $E'\neq 0$, then by (12.6) the module $E'$ contains
+an indecomposable direct summand, and there is $\gamma\in A$ and a direct
+summand $E_0$ of $E'$ such that
+\[
+  E=E_\gamma\oplus\Bigl(E_0\oplus\Bigl(\bigoplus_{\beta\in B}E_\beta\Bigr)
+  \oplus K\Bigr).
+\]
+This contradicts the maximality of $B$. Therefore
+$E=(\bigoplus_{\beta\in B}E_\beta)\oplus K$, and the given decomposition
+complements direct summands.
+\end{proof}
+
+\begin{theorem}
+\label{thm:25.6}
+For a ring $R$ the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is left noetherian;
+  \item every injective left $R$-module is a direct sum of indecomposable
+        modules;
+  \item every injective left $R$-module has a decomposition that complements
+        direct summands;
+  \item every injective left $R$-module has a decomposition that complements
+        maximal direct summands.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)$\Rightarrow$(b). Let $E$ be an injective left module over a left noetherian
+ring $R$. If $0\neq x\in E$, then by (18.12.3) we may write
+$E=E(Rx)\oplus E'$ for some $E'\le E$. Let $(M_\alpha)_{\alpha\in A}$ be a
+family of independent submodules of $E(Rx)$. Then
+$(Rx\cap M_\alpha)_{\alpha\in A}$ is an independent family of submodules of
+$Rx$. Since $Rx$ is noetherian, all but finitely many of the modules
+$Rx\cap M_\alpha$ are zero. Because $Rx\le_{\mathrm{ess}}E(Rx)$, it follows
+that $E(Rx)$ contains no infinite independent family of nonzero submodules.
+Thus $E(Rx)$ contains no infinite ascending chain of direct summands. By
+(10.14), we can write $E(Rx)=E_1\oplus\cdots\oplus E_n$ with each $E_i$
+indecomposable. Therefore every nonzero injective module $E$ has an
+indecomposable direct summand. By the maximal principle, choose a maximal
+independent family $\{E_\alpha\mid\alpha\in A\}$ of indecomposable direct
+summands of $E$, and put $E'=\bigoplus_{\alpha\in A}E_\alpha$. Since $R$ is
+left noetherian, $E'$ is injective and $E=E'\oplus E''$. If $E''\neq 0$, then
+$E''$ is injective and contains an indecomposable direct summand, contrary to
+the maximality of the family. Hence $E''=0$ and $E=\bigoplus_{\alpha\in A}
+E_\alpha$.
+
+(b)$\Rightarrow$(c) follows from Proposition~\ref{prop:25.5}, and
+(c)$\Rightarrow$(d) is trivial.
+
+For (d)$\Rightarrow$(a), let $\mathcal{S}$ be an irredundant set of
+representatives of the simple left $R$-modules (18.16). Then
+\[
+  C_0=\bigoplus_{T\in\mathcal{S}}E(T)
+\]
+is the minimal cogenerator for ${}_R\mathbf{Mod}$. Let
+$E=E(C_0^{(\mathbb{N})})$. By hypothesis, there is a decomposition
+$E=\bigoplus_{\alpha\in A}E_\alpha$ that complements maximal direct summands.
+For each simple module $T\in\mathcal{S}$, put
+\[
+  A(T)=\{\alpha\in A\mid E_\alpha\cong E(T)\}.
+\]
+For every $n>0$, the injective module $E(T)^{(n)}$ is isomorphic to a direct
+summand of $E$. By (12.2), it follows that $\operatorname{card} A(T)\geq n$
+for every $n$, and hence $A(T)$ is infinite. Let
+$B=\bigcup_{T\in\mathcal{S}}A(T)$. Then $C_0^{(\mathbb{N})}$ is isomorphic to
+a direct summand of $\bigoplus_{\beta\in B}E_\beta$, which is a direct summand
+of $E$. Therefore $C_0^{(\mathbb{N})}$ is injective, and
+Theorem~\ref{thm:25.3} shows that $R$ is left noetherian.
+\end{proof}
+
+\begin{definition}[$c$-generated modules]
+\label{def:25.1}
+Let $c$ be a cardinal number. A module $M$ is \emph{$c$-generated} if there
+is an indexed set $(x_\gamma)_{\gamma\in C}$ with $\operatorname{card} C=c$
+and with span $M$. In particular, a module is countably generated when it has
+a countable spanning set.
+\end{definition}
+
+Thus $M$ is $c$-generated if and only if $M$ is an image under an epimorphism
+of the free module $R^{(C)}$ with $\operatorname{card} C=c$ (8.1). Every image
+under an epimorphism of a $c$-generated module is $c$-generated. Submodules of
+$c$-generated modules need not be $c$-generated in general.
+
+\begin{lemma}
+\label{lem:25.7}
+Let $c$ be an infinite cardinal, let $M=\bigoplus_{\alpha\in A}M_\alpha$, and
+let $N\le M$. If $N$ is $c$-generated, then there is a subset $B\subseteq A$
+with $\operatorname{card} B\leq c$ and $N\le\bigoplus_{\beta\in B}M_\beta$.
+\end{lemma}
+
+\begin{proof}
+Let $(x_\gamma)_{\gamma\in C}$ span $N$, with $\operatorname{card} C=c$. Each
+$x_\gamma$ belongs to a finite sum of the modules $M_\alpha$. Hence there is
+a function $F\colon C\to$ (finite subsets of $A$) such that
+\[
+  x_\gamma\in\bigoplus_{\alpha\in F(\gamma)}M_\alpha
+\]
+for every $\gamma\in C$. Put $B=\bigcup_{\gamma\in C}F(\gamma)$. Since $C$
+is infinite and each $F(\gamma)$ is finite, we have
+$\operatorname{card} B\leq c\cdot\aleph_0=c$. Clearly
+$N\le\bigoplus_{\beta\in B}M_\beta$.
+\end{proof}
+
+Observe that if $\mathcal{S}$ is a set of modules, then every module in
+$\mathcal{S}$ is $c$-generated for $c=\operatorname{card}(\bigcup\mathcal{S})$.
+An indecomposable injective left $R$-module is the injective envelope of each
+of its nonzero submodules (18.12.3). Hence the set
+\[
+  \{E(R/I)\mid I\le{}_R R\}
+\]
+contains an isomorphic copy of every indecomposable injective module. Thus
+there is a cardinal number $c$ such that every indecomposable injective left
+$R$-module is $c$-generated. If $R$ is left noetherian, it follows from
+Theorem~\ref{thm:25.6} that there is a cardinal number $c$ such that every
+injective left $R$-module is a direct sum of $c$-generated modules. The
+converse also holds.
+
+\begin{theorem}[Faith and Walker]
+\label{thm:25.8}
+A ring $R$ is left noetherian if and only if there exists a cardinal number
+$c$ such that every injective left $R$-module is a direct sum of $c$-generated
+modules.
+\end{theorem}
+
+\begin{proof}
+The discussion above proves that the condition is necessary. Conversely, assume
+that such a cardinal $c$ exists. Any larger cardinal also satisfies the
+condition. To prove that $R$ is left noetherian, it is enough to show that if
+${}_R E$ is injective, then $E^{(\mathbb{N})}$ is injective
+(Theorem~\ref{thm:25.3}).
+
+Let $E$ be an injective left $R$-module. A module spanned by a set $C$ has at
+most $(\operatorname{card} R)\cdot(\operatorname{card} C)$ elements. Thus we
+may choose an infinite cardinal $c$ that is larger than both
+$\operatorname{card} E$ and $\operatorname{card} R$, and such that every
+injective module is a direct sum of modules of cardinality at most $c$. Let
+$B$ be a set with $\operatorname{card} B>2^c$.
+
+The direct product $E^B$ is injective (18.2), so by hypothesis
+\[
+  E^B=\bigoplus_{\alpha\in A}E_\alpha
+\]
+where each $E_\alpha$ has cardinality at most $c$. We claim that there is a
+partition $\{A_0,A_1,A_2,\ldots\}$ of $A$ such that
+\[
+  \operatorname{card} A_n\leq c\quad(n\geq 1)
+  \qquad\text{and}\qquad
+  \bigoplus_{\alpha\in A_n}E_\alpha\cong E
+  \quad(n\geq 1).
+\]
+Once the claim is proved, the rest is easy. Indeed,
+\[
+  E^{(\mathbb{N})}\cong\bigoplus_{\alpha\in A_0}E_\alpha
+  \oplus\bigoplus_{n=1}^{\infty}\Bigl(\bigoplus_{\alpha\in A_n}E_\alpha\Bigr).
+\]
+The first summand is a direct summand of $E^B$, and each remaining summand is
+isomorphic to $E$. Thus $E^{(\mathbb{N})}$ is a direct summand of an
+injective module, and it is injective.
+
+To prove the claim, suppose we have disjoint subsets $A_1,\ldots,A_n$ of $A$
+with $\operatorname{card} A_i\leq c$ and
+$\bigoplus_{\alpha\in A_i}E_\alpha\cong E$ for $i=1,\ldots,n$. Put
+$D=A_1\cup\cdots\cup A_n$. Then
+\[
+  \operatorname{card}\Bigl(\bigoplus_{\alpha\in D}E_\alpha\Bigr)
+  \leq n\cdot c^2=c.
+\]
+For each $\beta\in B$, let $\varphi_\beta\colon E\to E^B$ be the natural
+injection into the $\beta$-th factor. The family
+$\{(\bigoplus_{\alpha\in D}E_\alpha)\cap\varphi_\beta(E)\mid\beta\in B\}$
+is a family of independent submodules of $\bigoplus_{\alpha\in D}E_\alpha$.
+That module has at most $2^c$ subsets, while $\operatorname{card} B>2^c$.
+Hence there is $\beta\in B$ with
+\[
+  \Bigl(\bigoplus_{\alpha\in D}E_\alpha\Bigr)\cap\varphi_\beta(E)=0.
+\]
+Thus the projection of $E^B$ onto $\bigoplus_{\alpha\in A\setminus D}
+E_\alpha$ is injective on $\varphi_\beta(E)$. In particular,
+\[
+  \bigoplus_{\alpha\in A\setminus D}E_\alpha=Q\oplus V
+\]
+for some $Q\cong {}_R E$. By Lemma~\ref{lem:25.7}, there is a subset
+$A_{n+1}\subseteq A\setminus D$ with $\operatorname{card} A_{n+1}\leq c$ and
+$Q\le\bigoplus_{\alpha\in A_{n+1}}E_\alpha$. Standard induction produces the
+sets $A_1,A_2,\ldots$. Finally, put $A_0=A\setminus\bigcup_{n=1}^{\infty}
+A_n$.
+\end{proof}
+
+\begin{exercise}
+\label{exer:25.1}
+A nonzero module $H$ is \emph{uniform} when each nonzero submodule of $H$ is
+essential in $H$. It is \emph{co-uniform} when each proper submodule of $H$ is
+superfluous in $H$.
+\begin{enumerate}[label=(\arabic*)]
+  \item Prove that a nonzero module $H$ is uniform if and only if $E(H)$ is
+        indecomposable.
+  \item Suppose that $p\colon P\to H$ is a projective cover. Prove that $H$
+        is co-uniform if and only if $P$ is uniform, and this holds if and
+        only if $P$ has no direct summand of the form $P'\oplus P''$ with
+        $p(P')=p(P'')=H$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:25.2}
+The Goldie dimension $G.\dim(M)$ of a module $M$ is the smallest cardinal $c$
+such that $\operatorname{card} A\leq c$ for every independent family
+$(M_\alpha)_{\alpha\in A}$ of nonzero submodules of $M$. Thus
+$G.\dim(0)=0$ and $G.\dim(M)=1$ if and only if $M$ is uniform. Prove:
+\begin{enumerate}[label=(\arabic*)]
+  \item The following are equivalent:
+  \begin{enumerate}[label=(\alph*)]
+    \item $G.\dim(M)=n$;
+    \item there is an independent family $H_1,\ldots,H_n$ of uniform
+          submodules of $M$ with $H_1\oplus\cdots\oplus H_n\le_{\mathrm{ess}}M$;
+    \item $E(M)=E_1\oplus\cdots\oplus E_n$ with each $E_i$ indecomposable.
+  \end{enumerate}
+  \item A module $M$ has finite Goldie dimension if and only if $M$ contains
+        no infinite independent family of nonzero submodules.
+  \item If $M_1$ and $M_2$ are left $R$-modules, then
+        $G.\dim(M_1)+G.\dim(M_2)=G.\dim(M_1\oplus M_2)$.
+  \item If $R$ is left noetherian and $c$ is a cardinal, then the following
+        are equivalent: (a) $G.\dim(M)=c$; (b) there is an independent family
+        $(H_\gamma)_{\gamma\in C}$ of uniform submodules with
+        $\operatorname{card} C=c$ and $\bigoplus_{\gamma\in C}H_\gamma
+        \le_{\mathrm{ess}}M$; (c) $E(M)=\bigoplus_{\gamma\in C}E_\gamma$ with
+        $\operatorname{card} C=c$ and each $E_\gamma$ indecomposable.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:25.3}
+Prove that the following are equivalent: (a) $R$ is left noetherian;
+(b) $U^{(\Lambda)}$ is quasi-injective whenever ${}_R U$ is quasi-injective;
+(c) $E^{(\Lambda)}$ is quasi-injective whenever ${}_R E$ is injective.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:25.4}
+Prove that $\bigoplus_{\alpha\in A}E_\alpha$ is injective if
+$\bigoplus_{\alpha\in C}E_\alpha$ is injective for every countable subset
+$C\subseteq A$. Hint: if $\bigoplus_{\alpha\in A}E_\alpha$ is not injective,
+then there are a left ideal $I\le{}_R R$ and an $R$-homomorphism
+$f\colon I\to\bigoplus_{\alpha\in A}E_\alpha$ such that $\pi_\alpha(
+\operatorname{Im}f)\neq 0$ for countably many $\alpha\in A$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:25.5}
+Prove that $R$ is left noetherian if and only if
+$\bigoplus_{n=1}^{\infty}E(T_n)$ is injective for every sequence
+$T_1,T_2,\ldots$ of simple left $R$-modules.
+\end{exercise}
+
+\paragraph{Selected answers.}
+\begin{itemize}
+  \item \ref{exer:25.1}(1): If $E(H)=E_1\oplus E_2$ with both nonzero, then
+        $H\cap E_1$ and $H\cap E_2$ are nonzero by essentiality of $H$ in
+        $E(H)$, and their intersection is zero. So $H$ is not uniform. If $H$
+        is not uniform, pick nonzero $K,L\le H$ with $K\cap L=0$; then
+        $E(K)\cap E(L)=0$ and $H\le E(K)\oplus E(L)\le E(H)$, giving a
+        nontrivial decomposition of $E(H)$.
+  \item \ref{exer:25.3}: (a)$\Rightarrow$(c) is (18.13). For (c)$\Rightarrow$(b),
+        note that a quasi-injective module embeds in an injective module and
+        is a direct summand of it; use (12.2).
+  \item \ref{exer:25.5}: For the forward direction use (18.13). For the
+        converse, each simple module is isomorphic to some $E(T_n)$ factor;
+        use the injective test lemma and the fact that each $T_n$ is cyclic.
+\end{itemize}
+
+% PART2
+\section{Direct sums of countably generated modules with local endomorphism rings}
+\label{sec:26}
+
+The results of Section 12 show the importance of decompositions
+$M=\bigoplus_{\alpha\in A}M_\alpha$ in which each $M_\alpha$ has a local
+endomorphism ring. It is natural to ask whether direct summands of such a
+module also have decompositions with local endomorphism rings. In this section
+we show that the answer is yes when each $M_\alpha$ is countably generated.
+The first step is a theorem of Kaplansky, extended by Walker to arbitrary
+infinite cardinals.
+
+\begin{example}[Free modules over a division ring]
+\label{ex:26.1}
+Let $D$ be a division ring. Every left $D$-module is free, and every
+finitely generated left $D$-module is a finite direct sum of copies of $D$.
+Each copy of $D$ is generated by one element. Hence over a division ring
+every module is a direct sum of countably generated modules with local
+endomorphism rings. This is the simplest case of the theorem below.
+\end{example}
+
+\begin{theorem}[Kaplansky and Walker]
+\label{thm:26.1}
+Let $c$ be an infinite cardinal. If a module $M$ is a direct sum of
+$c$-generated submodules, then every direct summand of $M$ is also a direct
+sum of $c$-generated submodules.
+\end{theorem}
+
+\begin{proof}
+Write $M=\bigoplus_{\alpha\in A}M_\alpha$, where each $M_\alpha$ is
+$c$-generated. Suppose that $M=K\oplus L$. Let $(k_\beta)_{\beta\in B}$ span
+$K$ and let $(l_\gamma)_{\gamma\in C}$ span $L$, with
+$\operatorname{card} B,\operatorname{card} C\leq c$ if needed. Let $\mathcal{P}$
+be the set of triples $(A',B',C')$ such that $A'\subseteq A$,
+$B'\subseteq B$, $C'\subseteq C$, and
+\[
+  \bigoplus_{\alpha\in A'}M_\alpha
+  =\Bigl(\bigoplus_{\beta\in B'}Rk_\beta\Bigr)
+   \oplus\Bigl(\bigoplus_{\gamma\in C'}Rl_\gamma\Bigr).
+\]
+Order $\mathcal{P}$ by inclusion of each component. The union of a chain in
+$\mathcal{P}$ again belongs to $\mathcal{P}$, so Zorn's lemma gives a maximal
+element $(A',B',C')$.
+
+We show that $A'=A$. Let $e$ and $f$ be the idempotents in
+$\operatorname{End}({}_R M)$ associated with $M=K\oplus L$. Suppose that
+$A'\neq A$, and choose $\alpha\in A\setminus A'$. By
+Lemma~\ref{lem:25.7}, each $c$-generated submodule of $M$ lies in a sum of at
+most $c$ of the modules $M_\delta$. In particular, if $D\subseteq A$ has
+cardinality at most $c$, then both $\bigoplus_{\delta\in D}M_\delta e$ and
+$\bigoplus_{\delta\in D}M_\delta f$ are $c$-generated submodules of $M$.
+Their sum is also $c$-generated, so it lies in a sum of at most $c$ of the
+modules $M_\delta$. Repeating this argument produces an increasing sequence
+\[
+  D_1\subseteq D_2\subseteq\cdots
+\]
+of subsets of $A$, each of cardinality at most $c$, such that
+\[
+  M_\alpha\le M_{\delta}^{e}+\bigoplus_{\delta\in D_1}M_\delta
+  \qquad\text{and}\qquad
+  \bigoplus_{\delta\in D_n}M_\delta\le
+  \Bigl(\bigoplus_{\delta\in D_n}M_\delta\Bigr)e
+  +\Bigl(\bigoplus_{\delta\in D_n}M_\delta\Bigr)f
+  \le\bigoplus_{\delta\in D_{n+1}}M_\delta .
+\]
+Put $D=\bigcup_{n=1}^{\infty}D_n$. Since the modules $M_\delta$ are
+independent and $\alpha\notin A'$, we have $D\nsubseteq A'$. Also
+\[
+  \bigoplus_{\delta\in D}M_\delta
+  =\Bigl(\bigoplus_{\delta\in D}M_\delta\Bigr)e
+   \oplus\Bigl(\bigoplus_{\delta\in D}M_\delta\Bigr)f,
+\]
+and $\bigoplus_{\delta\in D}M_\delta$ is $c$-generated. Put
+\[
+  M'=\bigoplus_{\alpha\in A'}M_\alpha,\quad
+  K'=\bigoplus_{\beta\in B'}Rk_\beta,\quad
+  L'=\bigoplus_{\gamma\in C'}Rl_\gamma .
+\]
+By hypothesis, $M'=K'\oplus L'$. Set
+\[
+  M''=\bigoplus_{\alpha\in A'\cup D}M_\alpha,\quad
+  K''=M''e,\quad L''=M''f .
+\]
+Then $M''=K''\oplus L''$, and
+\[
+  L''=M''f=(K'+L'\oplus\bigoplus_{\delta\in D}M_\delta)f
+  \le L'\oplus\bigoplus_{\delta\in D}M_\delta\le M'' .
+\]
+Thus $M''=K''\oplus E$ for some submodule $E$ containing $L'$. Since $K'$
+and $L'$ are direct summands of $M$ contained in $K''$ and $L'$
+respectively, there are submodules $K_1\le K$ and $L_1\le L$ with
+$K''=K'\oplus K_1$ and $L''=L'\oplus L_1$. Hence
+\[
+  M''=M'\oplus(K_1\oplus L_1).
+\]
+Now
+\[
+  K_1\oplus L_1\cong M''/M'\cong
+  \bigoplus_{\delta\in D\setminus A'}M_\delta
+\]
+is nonzero and $c$-generated. This contradicts the maximality of
+$(A',B',C')$. Therefore $A'=A$, and $K$ is a direct sum of $c$-generated
+modules. By symmetry, the same holds for $L$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:26.2}
+Every projective module is a direct sum of countably generated modules.
+\end{corollary}
+
+\begin{proof}
+Every free module is a direct sum of modules generated by a single element,
+so it is a direct sum of countably generated modules. Every projective module
+is a direct summand of a free module, so Theorem~\ref{thm:26.1} applies.
+\end{proof}
+
+\begin{corollary}
+\label{cor:26.3}
+A ring $R$ is left noetherian if and only if there exists a left $R$-module
+$H$ such that every left $R$-module embeds in a direct sum of copies of $H$.
+\end{corollary}
+
+\begin{proof}
+Every module embeds in an injective module. If $R$ is left noetherian, then by
+Theorem~\ref{thm:25.8} every injective left $R$-module is a direct sum of
+$c$-generated modules for a fixed cardinal $c$. Every $c$-generated module is
+a quotient of a free module $R^{(C)}$ with $\operatorname{card} C=c$. Choose
+$H$ to be the direct sum of all quotients $R^{(C)}/K$ with
+$K\le R^{(C)}$. Then every $c$-generated module embeds in a direct sum of
+copies of $H$, and the necessity follows.
+
+Conversely, suppose that $H$ has the stated property. Let $E$ be an injective
+left $R$-module. Then $E$ is a direct summand of a direct sum of copies of
+$H$. Each copy of $H$ is a direct sum of countably generated modules? More
+precisely, every module is a direct sum of countably generated modules by
+Theorem~\ref{thm:26.1}, applied to a free module that maps onto $H$ and
+splits? Since $H$ is a quotient of a free module, and every free module is a
+direct sum of cyclic modules, $H$ is a direct sum of countably generated
+modules. Hence $E$ is a direct sum of countably generated modules. By
+Theorem~\ref{thm:25.8}, $R$ is left noetherian.
+\end{proof}
+
+Before the main theorem we need an exchange lemma. Recall that if a module has
+decompositions $M=\bigoplus_{\alpha\in A}M_\alpha=K\oplus L$ with $K\neq 0$
+and each $\operatorname{End}({}_R M_\alpha)$ local, then Azumaya's theorem
+(12.6) gives a direct summand of $K$ isomorphic to some $M_\alpha$. The next
+lemma shows that each $M_\alpha$ is also isomorphic to a direct summand of
+either $K$ or $L$.
+
+\begin{lemma}
+\label{lem:26.4}
+Let $M=K\oplus L$, and let $N$ be a direct summand of $M$ with
+$N=N_1\oplus\cdots\oplus N_n$ and each $\operatorname{End}({}_R N_i)$ local.
+Then there are direct summands $K'\le K$ and $L'\le L$ such that
+\[
+  M=N\oplus K'\oplus L'.
+\]
+\end{lemma}
+
+\begin{proof}
+It is enough to prove the lemma for one summand, so suppose that
+$\operatorname{End}({}_R N)$ is local and
+\[
+  M=N\oplus H\oplus H'=H\oplus K\oplus L.
+\]
+We prove that there are direct summands $K'\le K$ and $L'\le L$ with
+$M=N\oplus H\oplus K'\oplus L'$. The general case then follows by induction
+on $n$.
+
+Let $e,e',f$ be idempotents in $\operatorname{End}({}_R M)$ such that $e$ and
+$e'$ are orthogonal,
+\[
+  K=Me,\qquad L=Me',\qquad H=M(1-e-e'),
+\]
+and $N=Mf$, $H\oplus H'=M(1-f)$. Since
+$f\operatorname{End}({}_R M)f\cong\operatorname{End}({}_R N)$ is a local ring
+with identity $f$, and since
+\[
+  f=fef+fef'? 
+\]
+we use the relation $f=fef+fe'f+f(1-e-e')f$ and $f(1-e-e')f=0$. Thus
+$f=fef+fe'f$. In a local ring the sum of two elements cannot be a unit unless
+one summand is a unit. Since $f$ is a unit in $f\operatorname{End}({}_R M)f$,
+one of $fef$ and $fe'f$ is invertible there. Replacing $e$ by $1-e$ if
+needed, we may assume that $fef$ is invertible. Thus there is
+$s\in\operatorname{End}({}_R M)$ with
+\[
+  s=fsf\qquad\text{and}\qquad sfef=fefs=f.
+\]
+In $\operatorname{End}({}_R M)$, we have $(ese)^2=ese$. Consequently
+\[
+  M=(\operatorname{Im}ese)\oplus(\ker ese).
+\]
+Because $L\oplus H=M(1-e)$ is contained in $\ker ese$, we get
+\[
+  \ker ese=((\ker ese)\cap K)\oplus L\oplus H.
+\]
+Put $K'=(\ker ese)\cap K$. Then
+\[
+  M=(\operatorname{Im}ese)\oplus K'\oplus L\oplus H.
+\]
+Let $p\colon M\to M$ be the projection onto $\operatorname{Im}ese$ along
+$K'\oplus L\oplus H$. Then $p(m)=m ese$. Consider the restriction
+$p|_N\colon N\to M$. Since
+\[
+  M ese=(Mes)ese\le (Mf)ese=Nese\le M ese,
+\]
+the image of $p|_N$ is $M ese$. Also
+\[
+  fese=(fef)s(fe)
+\]
+implies that $p|_N$ is a composite of injective maps. Thus $p|_N$ is an
+isomorphism, and (5.5) gives $M=N\oplus K'\oplus L\oplus H$.
+\end{proof}
+
+\begin{theorem}[Crawley, J\'onsson and Warfield]
+\label{thm:26.5}
+If a module $M$ is a direct sum of countably generated modules, each with
+local endomorphism ring, then every direct summand of $M$ is also a direct sum
+of countably generated modules with local endomorphism rings.
+\end{theorem}
+
+\begin{proof}
+Write $M=\bigoplus_{\alpha\in A}M_\alpha$, where each $M_\alpha$ is
+countably generated and $\operatorname{End}({}_R M_\alpha)$ is local. By
+Theorem~\ref{thm:26.1}, each direct summand of $M$ is a direct sum of
+countably generated submodules of $M$. Those submodules are direct summands
+of $M$. Hence it is enough to prove the theorem for a countably generated
+direct summand $K$ of $M$.
+
+Write $M=K\oplus L$ with $K$ countably generated. Let $x\in K$. There is a
+finite set $G\subseteq A$ with $x\in\bigoplus_{\gamma\in G}M_\gamma$. Put
+$N=\bigoplus_{\gamma\in G}M_\gamma$. By Lemma~\ref{lem:26.4}, there are
+direct summands $K'\le K$ and $L'\le L$ with
+\[
+  M=N\oplus K'\oplus L'.
+\]
+Put $H=K\cap(N\oplus L')$. Then $x\in K\cap N\le H$, and modularity gives
+\[
+  K=K\cap M=K\cap((N\oplus L')\oplus K')=H\oplus K'.
+\]
+Since $L'$ is a direct summand of $L$, there is a submodule $I\le L$ with
+$L=I\oplus L'$. Hence
+\[
+  N\cong M/(K'\oplus L')\cong H\oplus I.
+\]
+By (12.7), the decomposition $N=\bigoplus_{\gamma\in G}M_\gamma$ complements
+direct summands. Thus $H$ is isomorphic to $\bigoplus_{\gamma\in F}M_\gamma$
+for some finite subset $F\subseteq A$.
+
+Now let $x_1,x_2,\ldots$ be a spanning set for $K$. Suppose that there is a
+direct decomposition
+\[
+  K=H_1\oplus\cdots\oplus H_n\oplus K_n
+\]
+and finite subsets $F_1,\ldots,F_n\subseteq A$ such that
+$x_i\in H_1\oplus\cdots\oplus H_n$ for $i\le n$ and
+$H_i\cong\bigoplus_{\gamma\in F_i}M_\gamma$ for $i\le n$. Write
+$x_{n+1}=h_n+k_n$ with $h_n\in H_1\oplus\cdots\oplus H_n$ and
+$k_n\in K_n$. The argument above applied to $k_n\in K_n$ gives submodules
+$H_{n+1}\le K_n$ and $K_{n+1}\le K_n$ and a finite set
+$F_{n+1}\subseteq A$ with
+\[
+  K_n=H_{n+1}\oplus K_{n+1},\qquad
+  k_n\in H_{n+1}\cong\bigoplus_{\gamma\in F_{n+1}}M_\gamma .
+\]
+Induction produces a sequence $H_1,H_2,\ldots$ of submodules of $K$ and a
+sequence $F_1,F_2,\ldots$ of finite subsets of $A$ with
+\[
+  K=\bigoplus_{n=1}^{\infty}H_n,\qquad
+  H_n\cong\bigoplus_{\gamma\in F_n}M_\gamma .
+\]
+This completes the proof.
+\end{proof}
+
+\begin{corollary}
+\label{cor:26.6}
+Let $M=\bigoplus_{\alpha\in A}M_\alpha$, where each $M_\alpha$ is countably
+generated and has a local endomorphism ring. If
+$M=\bigoplus_{\beta\in B}N_\beta$ is any other decomposition of $M$, then
+there is a partition $(A_\beta)_{\beta\in B}$ of $A$ such that
+$N_\beta\cong\bigoplus_{\alpha\in A_\beta}M_\alpha$ for every
+$\beta\in B$.
+\end{corollary}
+
+\begin{proof}
+This is an immediate consequence of Theorem~\ref{thm:26.5} and Azumaya's
+theorem (12.6).
+\end{proof}
+
+Since $R\cong\operatorname{End}({}_R R)$ (4.11), Theorem~\ref{thm:26.5} also
+shows that projective modules over local rings are free. We record this
+corollary.
+
+\begin{corollary}[Kaplansky]
+\label{cor:26.7}
+Every projective module over a local ring is free.
+\end{corollary}
+
+\begin{proof}
+Let $R$ be a local ring and let $P$ be a projective left $R$-module. Then
+$P$ is a direct summand of a free module $F$. Now $F$ is a direct sum of
+copies of $R$, and $\operatorname{End}({}_R R)\cong R$ is local. Also each
+copy of $R$ is countably generated. By Theorem~\ref{thm:26.5}, $P$ is a
+direct sum of copies of $R$, so $P$ is free.
+\end{proof}
+
+\begin{exercise}
+\label{exer:26.1}
+Let $\mathcal{X}$ be a class of left $R$-modules and let ${}_R M$ be
+countably generated. Suppose that for every direct summand $K$ of $M$, each
+element of $K$ belongs to a direct summand of $K$ isomorphic to a member of
+$\mathcal{X}$. Prove that $M$ is isomorphic to a direct sum of members of
+$\mathcal{X}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:26.2}
+Let $R$ be a von Neumann regular ring. Prove:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every finitely generated submodule of a projective $R$-module is a
+        direct summand. Hint: let $K$ be a finitely generated submodule of
+        $R^{(n)}$ and use the equivalence $\operatorname{Hom}_R(R^{(n)},-)$.
+  \item If ${}_R P$ is projective, then there are idempotents
+        $(e_\alpha)_{\alpha\in A}$ in $R$ with $P\cong\bigoplus_{\alpha\in A}
+        R e_\alpha$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:26.3}
+Prove that the following statements are equivalent.
+(a) $R$ is a local ring.
+(b) Every projective left $R$-module is free and has an indecomposable
+decomposition that complements maximal direct summands.
+(c) Every finitely generated projective left $R$-module is free and has
+a decomposition that complements direct summands.
+(d) The decomposition $R^{(2)}=L_1(R)\oplus L_2(R)$ complements direct
+summands.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:26.4}
+Indecomposable injective modules have local endomorphism rings
+(Lemma~\ref{lem:25.4}). By Theorem~\ref{thm:25.6}, every direct sum of
+indecomposable injective modules over a noetherian ring satisfies the
+conclusion of Theorem~\ref{thm:26.5}. Show that the field of fractions of
+$\mathbb{R}[X]$, namely the field of rational functions, is an indecomposable
+injective module over a noetherian ring that is not countably generated. Hint:
+Exercise (18.13).
+\end{exercise}
+
+\paragraph{Selected answers.}
+\begin{itemize}
+  \item \ref{exer:26.1}: use the same maximal-family argument as in
+        Theorem~\ref{thm:26.1}, replacing the single-module condition by the
+        given local decomposition condition.
+  \item \ref{exer:26.2}(2): by (1), every finitely generated summand of a free
+        module is projective; write $P$ as a direct sum of cyclic projectives,
+        and each cyclic projective is isomorphic to a direct summand $Re$ of
+        $R$.
+  \item \ref{exer:26.4}: the rational functions form a field of fractions of a
+        principal ideal domain. The injective envelope of $\mathbb{R}[X]$ is
+        its field of fractions. A countably generated submodule of the field
+        of fractions lies in a localization at a countable set of
+        polynomials, which is not the whole field.
+\end{itemize}
+
+\section{Semiperfect rings}
+\label{sec:27}
+
+Let $R$ be a local ring and let ${}_R P$ be finitely generated projective.
+Then $P/JP$ is a vector space over the division ring $R/J(R)$. Exercise
+\ref{exer:26.3} suggests that the decomposition theory of the vector space
+$P/JP$ lifts to the decomposition theory of $P$. The ability to lift
+decompositions is not restricted to local rings, but it depends on the regular
+module ${}_R R$. Since decompositions of ${}_R R$ are determined by the
+idempotents of $R$, we start with idempotents.
+
+\begin{example}[Lifting idempotents modulo an ideal]
+\label{ex:27.1}
+The ring $\mathbb{Z}$ has only two idempotents, $0$ and $1$. The ring
+$\mathbb{Z}/6\mathbb{Z}$ has four idempotents, represented by $0,1,3,4$. The
+idempotent $3+6\mathbb{Z}$ lifts to the idempotent $3\in\mathbb{Z}$, and
+$4+6\mathbb{Z}$ lifts to $4\in\mathbb{Z}$. In contrast, the ideal $6\mathbb{Z}$
+is not nil. Idempotent lifting fails for some quotients by non-nil ideals.
+\end{example}
+
+Let $I$ be a two-sided ideal in a ring $R$, and let $g+I$ be an idempotent in
+$R/I$. We say that this idempotent can be lifted modulo $I$ when there is an
+idempotent $e\in R$ with $g+I=e+I$. We say that idempotents lift modulo $I$
+when every idempotent in $R/I$ lifts in this way. Intuitively, smaller ideals
+make lifting easier. A nil ideal is small enough.
+
+\begin{proposition}
+\label{prop:27.1}
+If $I$ is a nil ideal in a ring $R$, then idempotents lift modulo $I$.
+\end{proposition}
+
+\begin{proof}
+Let $g\in R$ satisfy $g+I=g^2+I$. Let $n$ be the nilpotency index of
+$g-g^2$. By the binomial formula,
+\[
+  0=(g-g^2)^n=\sum_{k=0}^{n}\binom{n}{k}g^{n-k}(-g^2)^k
+  =g^n-g^{n+1}\Bigl(\sum_{k=1}^{n}(-1)^{k-1}\binom{n}{k}g^{k-1}\Bigr).
+\]
+Put $t=\sum_{k=1}^{n}(-1)^{k-1}\binom{n}{k}g^{k-1}$. Then $g^n(1-gt)=0$.
+A direct check gives $g^n=g^{n+1}t$ and $gt=tg$. It follows that
+\[
+  e=g^nt^n
+\]
+satisfies $e^2=e$. Also
+\[
+  g+I=g^n+I=g^{n+1}t+I=(g+I)(t+I)=gt+I=(g+I)^n=(gt+I)^n=e+I.
+\]
+Thus $e$ is an idempotent lifting $g+I$.
+\end{proof}
+
+\lean{ModulesBook.Chapter7.idempotents_lift_of_nil_ideal}
+\leancaption{Lean proof of Proposition~\ref{prop:27.1} (idempotent lifting modulo a nil ideal)}
+\begin{leancode}
+-- Lean proof of Proposition 27.1 (idempotent lifting modulo a nil ideal).
+import Mathlib.RingTheory.Idempotents
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+
+namespace ModulesBook.Chapter7
+
+variable {R : Type*} [Ring R]
+
+/-- Proposition 27.1: idempotents lift modulo a nil ideal. -/
+theorem idempotents_lift_of_nil_ideal (I : Ideal R) [I.IsTwoSided]
+    (hI : ∀ x ∈ I, IsNilpotent x) :
+    ∀ e : R ⧸ I, IsIdempotentElem e →
+      ∃ e' : R, IsIdempotentElem e' ∧ Ideal.Quotient.mk I e' = e := by
+  intro e he
+  have hker : ∀ x ∈ RingHom.ker (Ideal.Quotient.mk I), IsNilpotent x := by
+    intro x hx
+    rw [Ideal.mk_ker] at hx
+    exact hI x hx
+  exact exists_isIdempotentElem_eq_of_ker_isNilpotent (Ideal.Quotient.mk I) hker e
+    (Ideal.Quotient.mk_surjective e) he
+
+end ModulesBook.Chapter7
+\end{leancode}
+
+\subsection*{Orthogonality relations}
+
+If two orthogonal idempotents $g_1+I$ and $g_2+I$ in $R/I$ lift to
+idempotents $e_1$ and $e_2$ in $R$, then $e_1$ and $e_2$ need not be
+orthogonal. For example, upper triangular matrix rings give such examples.
+When $I\subseteq J(R)$, however, orthogonality can be preserved. The proof
+uses two lemmas about projective covers.
+
+\begin{lemma}
+\label{lem:27.2}
+Let ${}_R M$ have a decomposition $M=M_1\oplus\cdots\oplus M_n$ in which
+each $M_i$ has a projective cover. Then an $R$-homomorphism $p\colon P\to M$
+is a projective cover if and only if $P$ has a decomposition
+$P=P_1\oplus\cdots\oplus P_n$ such that for each $i=1,\ldots,n$ the
+restriction $p|_{P_i}\colon P_i\to M_i$ is a projective cover.
+\end{lemma}
+
+\begin{proof}
+Let $q_i\colon Q_i\to M_i$ be projective covers. By (16.11) and (5.20), the
+direct sum map
+\[
+  q_1\oplus\cdots\oplus q_n\colon Q_1\oplus\cdots\oplus Q_n
+  \longrightarrow M_1\oplus\cdots\oplus M_n
+\]
+is a projective cover. Hence, if $P=P_1\oplus\cdots\oplus P_n$ and each
+$p|_{P_i}$ is a projective cover, then $p$ is a projective cover. The
+converse follows from the last assertion of (17.17).
+\end{proof}
+
+\begin{lemma}
+\label{lem:27.3}
+A cyclic module ${}_R M$ has a projective cover if and only if
+$M\cong Re/Ie$ for some idempotent $e\in R$ and some left ideal
+$I\subseteq J(R)$. For such $e$ and $I$, the natural map
+$Re\to Re/Ie\to 0$ is a projective cover.
+\end{lemma}
+
+\begin{proof}
+The natural map $Re\to Re/Ie$ has kernel $Ie$. If $I\subseteq J(R)$, then
+$Ie\subseteq J(R)e\ll Re$. Thus the map is a projective cover.
+
+Conversely, suppose that $M$ has a projective cover $p\colon P\to M$. Since
+$M$ is cyclic, there is an epimorphism $f\colon R\to M$. By (17.17), we may
+assume that $R=P\oplus P'$ and that $p$ is the restriction of $f$ to $P$.
+Thus $P=Re$ for some idempotent $e\in R$, and $Ie=\ker p\ll Re$. Hence
+$Ie\subseteq J(R)e\subseteq J(R)$ and $M\cong Re/Ie$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:27.4}
+Let $R$ be a ring and let $I$ be a two-sided ideal of $R$ with
+$I\subseteq J(R)$. The following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item idempotents lift modulo $I$;
+  \item every direct summand of the left $R$-module $R/I$ has a projective
+        cover;
+  \item every finite orthogonal set of idempotents in $R/I$ lifts to an
+        orthogonal set of idempotents in $R$, and every complete finite
+        orthogonal set lifts to a complete orthogonal set.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a)$\Rightarrow$(b). A direct summand of ${}_R(R/I)$ is a direct summand of
+the regular module over $R/I$, so it is generated by an idempotent of $R/I$.
+Assuming (a), we can lift any such idempotent. It is therefore enough to show
+that if $e\in R$ is idempotent, then $(Re+I)/I$ has a projective cover over
+$R$. Now
+\[
+  (Re+I)/I\cong Re/(I\cap Re)=Re/Ie,
+\]
+so Lemma~\ref{lem:27.3} applies.
+
+(b)$\Rightarrow$(c). Let $g_1,\ldots,g_n$ be a complete orthogonal set of
+idempotents in $R/I$. Since $I\subseteq J(R)\ll R$, the natural map
+\[
+  \pi\colon R\longrightarrow R/I
+\]
+is a projective cover. By hypothesis, each direct summand
+$(R/I)(g_i+I)$ of $R/I$ has a projective cover. By
+Lemma~\ref{lem:27.2} and (7.2), there is a complete orthogonal set of
+idempotents $e_1,\ldots,e_n\in R$ such that
+\[
+  (Re_i+I)/I=(R/I)(g_i+I)\qquad(i=1,\ldots,n).
+\]
+The uniqueness part of (7.2.c) then gives $e_i+I=g_i+I$ for every $i$.
+
+(c)$\Rightarrow$(a). This is immediate.
+\end{proof}
+
+A ring $R$ is called \emph{semi-perfect} when $R/J(R)$ is semisimple and
+idempotents lift modulo $J(R)$. Local rings are semi-perfect. By (15.16) and
+(15.19), every left or right artinian ring is semi-perfect, and idempotent
+lifting follows from Proposition~\ref{prop:27.1}. In a semi-perfect ring the
+radical is the unique largest ideal that contains no nonzero idempotent
+(15.12).
+
+\begin{lemma}
+\label{lem:27.5}
+Let $f\colon M\to N$ be a superfluous epimorphism and let $p\colon P\to M$
+be an $R$-homomorphism. Then $p$ is a projective cover if and only if
+$f\circ p$ is a projective cover.
+\end{lemma}
+
+\begin{proof}
+It is enough to show that $p$ is a superfluous epimorphism if and only if
+$f\circ p$ is a superfluous epimorphism. Suppose first that $p$ and $f$ are
+superfluous epimorphisms. Then $f\circ p$ is surjective. If $h$ is a map with
+$f\circ p\circ h$ surjective, then $p\circ h$ is surjective, because $f$ is
+superfluous. Then $h$ is surjective, because $p$ is superfluous. Hence
+$f\circ p$ is superfluous.
+
+Conversely, suppose that $f\circ p$ is a superfluous epimorphism. Then
+$p$ is surjective by (5.15), and
+\[
+  \ker p\subseteq\ker(f\circ p)\ll P.
+\]
+Thus $p$ is a superfluous epimorphism.
+\end{proof}
+
+\lean{ModulesBook.Chapter7.isProjectiveCover_comp_iff}
+\leancaption{Lean proof of Lemma~\ref{lem:27.5} (composition with a superfluous epimorphism)}
+\begin{leancode}
+-- Lean proof of Lemma 27.5 (composition with a superfluous epimorphism).
+import Mathlib.Algebra.Module.Projective
+
+namespace ModulesBook.Chapter7
+
+variable {R P M N : Type*} [Ring R] [AddCommGroup P] [AddCommGroup M]
+  [AddCommGroup N] [Module R P] [Module R M] [Module R N]
+
+/-- A linear map is superfluous when it is onto and no proper submodule maps
+onto the whole target. -/
+def IsSuperfluous (f : P →ₗ[R] M) : Prop :=
+  LinearMap.range f = ⊤ ∧ ∀ K : Submodule R P, K.map f = ⊤ → K = ⊤
+
+/-- A projective cover is a projective module with a superfluous epimorphism. -/
+def IsProjectiveCover (p : P →ₗ[R] M) : Prop :=
+  Module.Projective R P ∧ IsSuperfluous p
+
+theorem isSuperfluous_comp {f : M →ₗ[R] N} {g : P →ₗ[R] M}
+    (hf : IsSuperfluous f) (hg : IsSuperfluous g) :
+    IsSuperfluous (f.comp g) := by
+  constructor
+  · rw [LinearMap.range_comp g f, hg.1, Submodule.map_top]
+    exact hf.1
+  · intro K hK
+    have hmap : (K.map g).map f = ⊤ := by
+      rw [← Submodule.map_comp g f K]
+      exact hK
+    exact hg.2 K (hf.2 (K.map g) hmap)
+
+theorem isSuperfluous_of_comp {f : M →ₗ[R] N} {g : P →ₗ[R] M}
+    (hf : IsSuperfluous f) (h : IsSuperfluous (f.comp g)) :
+    IsSuperfluous g := by
+  constructor
+  · by_contra hne
+    have hmap : (LinearMap.range g).map f = ⊤ := by
+      rw [← LinearMap.range_comp g f, h.1]
+    exact hne (hf.2 (LinearMap.range g) hmap)
+  · intro K hK
+    have hmap : K.map (f.comp g) = ⊤ := by
+      rw [Submodule.map_comp g f K, hK, Submodule.map_top]
+      exact hf.1
+    exact h.2 K hmap
+
+/-- Lemma 27.5: composing with a superfluous epimorphism does not change
+whether a map is a projective cover. -/
+theorem isProjectiveCover_comp_iff {f : M →ₗ[R] N}
+    (hf : IsSuperfluous f) (p : P →ₗ[R] M) :
+    IsProjectiveCover (f.comp p) ↔ IsProjectiveCover p := by
+  constructor
+  · intro h
+    exact ⟨h.1, isSuperfluous_of_comp hf h.2⟩
+  · intro h
+    exact ⟨h.1, isSuperfluous_comp hf h.2⟩
+
+end ModulesBook.Chapter7
+\end{leancode}
+
+\begin{theorem}
+\label{thm:27.6}
+For a ring $R$ the following statements are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is semi-perfect;
+  \item $R$ has a complete orthogonal set $e_1,\ldots,e_n$ of idempotents
+        with each $e_iRe_i$ a local ring;
+  \item every simple left $R$-module has a projective cover;
+  \item every finitely generated left $R$-module has a projective cover.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Throughout, write $J=J(R)$. For (a)$\Rightarrow$(b), assume that $R$ is
+semi-perfect. By Proposition~\ref{prop:27.4}, we can lift the idempotents
+(7.2) of a semisimple decomposition of $R/J$. This gives a complete
+orthogonal set $e_1,\ldots,e_n$ of idempotents in $R$ with each
+\[
+  Re_i/Je_i\cong (R/J)(e_i+J)
+\]
+simple. By (17.20), each $e_iRe_i$ is local.
+
+For (b)$\Rightarrow$(c), each $Re_i/Je_i$ is simple by (17.20) and has a
+projective cover by Lemma~\ref{lem:27.3}. Every simple left $R$-module is a
+factor of $R/J\cong Re_1/Je_1\oplus\cdots\oplus Re_n/Je_n$, so it is
+isomorphic to one of the modules $Re_i/Je_i$ (9.4).
+
+For (c)$\Rightarrow$(d), assume (c) and choose a complete set $\mathcal{P}$ of
+projective covers of simple left $R$-modules. By (17.9) and (8.9),
+$\mathcal{P}$ generates every left $R$-module. Let ${}_R M$ be finitely
+generated. Then there are $P_1,\ldots,P_n\in\mathcal{P}$ and an epimorphism
+\[
+  P=P_1\oplus\cdots\oplus P_n\twoheadrightarrow M.
+\]
+Since $f(JP)=JM$, there is an epimorphism
+\[
+  P_1/JP_1\oplus\cdots\oplus P_n/JP_n
+  \cong P/JP\longrightarrow M/JM.
+\]
+Each $P_i/JP_i$ is simple (17.19), so $M/JM$ is a finite direct sum of simple
+modules (9.4). By Lemma~\ref{lem:27.2}, $M/JM$ has a projective cover. Also
+$JM\ll M$ by Nakayama's lemma (15.13), so $M\to M/JM$ is a superfluous
+epimorphism. Lemma~\ref{lem:27.5} gives a projective cover of $M$.
+
+For (d)$\Rightarrow$(a), assume (d). Then every direct summand of $R/J$ has a
+projective cover, so idempotents lift modulo $J$ by
+Proposition~\ref{prop:27.4}. We show that $R/J$ is semisimple. Let
+$J\le K\le{}_R R$. Since the cyclic module $R/K$ has a projective cover,
+Lemma~\ref{lem:27.3} gives $R/K\cong Re/Ie$ for some left ideal
+$Ie\subseteq Je$. Then $J\cdot Re/Ie\cong J\cdot R/K=0$, so
+$Je=JRe\subseteq Ie$. Hence $Ie=Je$, and
+\[
+  R/K\cong Re/Je\cong (R/J)(e+J)
+\]
+is projective over $R/J$. Therefore $K/J$ is a direct summand of $R/J$, and
+$R/J$ is semisimple.
+\end{proof}
+
+\begin{corollary}
+\label{cor:27.7}
+Let $e_1,\ldots,e_n\in R$ be nonzero orthogonal idempotents with
+$1=e_1+\cdots+e_n$. Then $R$ is semi-perfect if and only if each $e_iRe_i$ is
+semi-perfect.
+\end{corollary}
+
+\begin{proof}
+If $R$ is semi-perfect, then by (4.15), (7.2) and condition (b) of
+Theorem~\ref{thm:27.6}, ${}_R R$ is a direct sum of modules with local
+endomorphism rings. By (12.7), every direct summand of ${}_R R$ has the same
+property. Hence $e_i$, which is the identity of
+$e_iRe_i\cong\operatorname{End}({}_R Re_i)$, satisfies condition (b) of
+Theorem~\ref{thm:27.6}. The converse is immediate: if each $e_i$ is a sum of
+idempotents satisfying that condition, so is $1=e_1+\cdots+e_n$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:27.8}
+Let $R$ be a semi-perfect ring. If ${}_R P$ is a nonzero finitely generated
+projective module, then $\operatorname{End}({}_R P)$ is semi-perfect. In
+particular, every ring Morita equivalent to $R$ is semi-perfect.
+\end{corollary}
+
+\begin{proof}
+Condition (c) of Theorem~\ref{thm:27.6} depends only on the category of left
+modules, so (21.6) and (21.8) give the second statement. On the other hand,
+$\operatorname{End}({}_R P)$ has the form $eSe$ for some ring $S$ Morita
+equivalent to $R$ and some idempotent $e\in S$. Hence
+Corollary~\ref{cor:27.7} applies.
+\end{proof}
+
+\begin{corollary}
+\label{cor:27.9}
+If $R$ is semi-perfect, then every factor ring of $R$ is semi-perfect.
+\end{corollary}
+
+\begin{proof}
+Condition (b) of Theorem~\ref{thm:27.6} passes to ring homomorphic images.
+\end{proof}
+
+\subsection*{Projective modules over semi-perfect rings}
+
+Let $R$ be semisimple. Then ${}_R\mathbf{Mod}$ has a minimal projective
+generator of the form
+\[
+  Re=Re_1\oplus\cdots\oplus Re_m,
+\]
+where $e=e_1+\cdots+e_m$ is an idempotent and $e_1,\ldots,e_m$ are pairwise
+orthogonal idempotents that represent a complete set of pairwise
+nonisomorphic simple $R$-modules. Then
+\(eRe\cong\operatorname{End}({}_R Re)\) is the ring direct sum of the division
+rings $e_1Re_1,\ldots,e_mRe_m$, and it is Morita equivalent to $R$. This is
+one form of the Wedderburn--Artin theorem. In this description, every left
+$R$-module has the form
+\[
+  M\cong (Re_1)^{(A_1)}\oplus\cdots\oplus (Re_m)^{(A_m)}
+\]
+for sets $A_1,\ldots,A_m$ that are unique up to cardinality.
+
+For a semi-perfect ring, the reduction of $R/J(R)$ lifts in part to $R$
+itself. A module ${}_R M$ is \emph{primitive} when $M\cong Re$ for some
+primitive idempotent $e\in R$. A set $e_1,\ldots,e_m$ of idempotents in $R$
+is \emph{basic} when it is pairwise orthogonal and
+$Re_1,\ldots,Re_m$ is a complete irredundant set of representatives of the
+primitive left $R$-modules.
+
+\begin{proposition}
+\label{prop:27.10}
+Let $R$ be semi-perfect with $J=J(R)$. Then every complete set of orthogonal
+primitive idempotents for $R$ contains a basic set. Moreover, for pairwise
+orthogonal primitive idempotents $e_1,\ldots,e_m\in R$ the following are
+equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $e_1,\ldots,e_m$ is a basic set of primitive idempotents for $R$;
+  \item $Re_1,\ldots,Re_m$ is an irredundant set of representatives of the
+        indecomposable projective left $R$-modules;
+  \item $Re_1/Je_1,\ldots,Re_m/Je_m$ is an irredundant set of
+        representatives of the simple left $R$-modules;
+  \item $e_1+J,\ldots,e_m+J$ generate the simple blocks in the block
+        decomposition of the semisimple ring $R/J$.
+\end{enumerate}
+Finally, these conditions are also equivalent to the analogous conditions
+for right $R$-modules.
+\end{proposition}
+
+\begin{proof}
+The equivalence of (a) and (c) follows from Proposition~\ref{prop:27.4} and
+(17.18). The equivalence of (c) and (d) follows from (13.7). Every primitive
+left $R$-module is indecomposable and projective. To prove the equivalence of
+(a) and (b), it is enough to show that every indecomposable projective
+$R$-module is primitive. Let ${}_R P$ be a nonzero projective module. Then
+$P\oplus P'\cong R^{(\Lambda)}$ for some $P'$ and some set $\Lambda$. By
+condition (b) of Theorem~\ref{thm:27.6} and by (4.15), $R^{(\Lambda)}$ is a
+direct sum of primitive modules with local endomorphism rings. Azumaya's
+theorem (12.6) therefore gives a primitive direct summand of $P$. Thus $P$ is
+indecomposable if and only if it is primitive.
+
+For the first statement, let $f_1,\ldots,f_n$ be a complete set of orthogonal
+primitive idempotents for $R$. By (17.20), their cosets are primitive modulo
+$J$, so they form a complete set of orthogonal primitive idempotents for the
+semisimple ring $R/J$. Such a complete set contains a basic set for $R/J$.
+The equivalence of (a) and (d), together with lifting modulo $J$, gives a
+basic set for $R$. The final assertion follows from the left-right symmetry
+of (d).
+\end{proof}
+
+\begin{theorem}
+\label{thm:27.11}
+Let $R$ be a semi-perfect ring and let $e_1,\ldots,e_m$ be a basic set of
+primitive idempotents for $R$. If ${}_R P$ is projective, then there are sets
+$A_1,\ldots,A_m$, unique up to cardinality and possibly empty, such that
+\[
+  P\cong (Re_1)^{(A_1)}\oplus\cdots\oplus(Re_m)^{(A_m)}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:27.6}, the regular module ${}_R R$ is a direct sum of
+primitive left $R$-modules. Thus there are sets $C_1,\ldots,C_m$ with
+\[
+  {}_R R\cong (Re_1)^{(C_1)}\oplus\cdots\oplus(Re_m)^{(C_m)}.
+\]
+Let $P$ be projective. Then $P\oplus P'\cong R^{(\Lambda)}$ for some set
+$\Lambda$ and some module $P'$. Hence
+\[
+  P\oplus P'\cong
+  (Re_1)^{(C_1\times\Lambda)}\oplus\cdots\oplus
+  (Re_m)^{(C_m\times\Lambda)}.
+\]
+By Theorem~\ref{thm:27.6}, each $e_iRe_i\cong\operatorname{End}({}_R Re_i)$
+is a local ring. The existence assertion now follows from the
+Crawley--J\'onsson--Warfield theorem (Theorem~\ref{thm:26.5}). The uniqueness
+assertion follows from Azumaya's theorem (12.6).
+\end{proof}
+
+\begin{theorem}
+\label{thm:27.12}
+The following statements about a ring $R$ are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is semi-perfect;
+  \item every projective left $R$-module has an indecomposable decomposition
+        that complements maximal direct summands;
+  \item every finitely generated projective left $R$-module has a
+        decomposition that complements direct summands;
+  \item the free left $R$-module $R^{(2)}$ has a decomposition that
+        complements direct summands.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a)$\Rightarrow$(b), use Theorem~\ref{thm:27.11} and Azumaya's theorem
+(12.6). In condition (b) of Theorem~\ref{thm:27.6}, each
+$e_iRe_i\cong\operatorname{End}({}_R Re_i)$ is local.
+
+For (b)$\Rightarrow$(c), let $P$ be finitely generated projective. Every
+direct summand of $P$ is a finite direct sum of indecomposable modules. Thus a
+decomposition of $P$ that complements maximal direct summands also
+complements all direct summands (12.2).
+
+The implication (c)$\Rightarrow$(d) is clear.
+
+For (d)$\Rightarrow$(a), assume (d). By (12.3), every direct summand of
+$R^{(2)}$ has a decomposition that complements direct summands. In
+particular, ${}_R R$ has such a decomposition, say
+\[
+  {}_R R=Re_1\oplus\cdots\oplus Re_n
+\]
+with each $Re_i$ indecomposable. Then
+\[
+  R\oplus R=Re_1\oplus Re_1\oplus\cdots\oplus Re_n\oplus Re_n
+\]
+is an indecomposable decomposition, and it complements direct summands by
+(12.5). Since each $Re_i$ appears at least twice, its endomorphism ring
+$e_iRe_i\cong\operatorname{End}({}_R Re_i)$ is local by (12.10). Hence $R$ is
+semi-perfect by Theorem~\ref{thm:27.6}.
+\end{proof}
+
+\subsection*{Projective covers of finitely generated modules}
+
+Let $R$ be semi-perfect with basic set $e_1,\ldots,e_m$ of primitive
+idempotents. A finitely generated projective module $P$ is determined up to
+isomorphism by nonnegative integers $k_1,\ldots,k_m$ with
+\[
+  P\cong (Re_1)^{(k_1)}\oplus\cdots\oplus(Re_m)^{(k_m)}.
+\]
+The decomposition is well behaved: by Theorem~\ref{thm:27.12}, it complements
+direct summands. For a finitely generated module $M$ that is not projective,
+the module $M/JM$ is still a finite direct sum of the simple modules
+$Re_i/Je_i$. This determines the projective cover of $M$.
+
+\begin{proposition}[Characterization of projective covers]
+\label{prop:27.13}
+Let $R$ be semi-perfect with basic set $e_1,\ldots,e_m$ of primitive
+idempotents, and let ${}_R M$ be finitely generated. Then $M/JM$ is finitely
+generated and semisimple, so there are unique nonnegative integers
+$k_1,\ldots,k_m$ such that
+\[
+  M/JM\cong (Re_1/Je_1)^{(k_1)}\oplus\cdots\oplus
+  (Re_m/Je_m)^{(k_m)}.
+\]
+Set
+\[
+  P=(Re_1)^{(k_1)}\oplus\cdots\oplus(Re_m)^{(k_m)}.
+\]
+Then $P$ is finitely generated projective, and there is a projective cover
+$P\to M\to 0$ if and only if $P/JP\cong M/JM$.
+\end{proposition}
+
+\begin{proof}
+The module $M/JM$ is finitely generated and semisimple, so (27.10.c) gives
+unique nonnegative integers $k_1,\ldots,k_m$ as in the statement. The module
+$P$ is finitely generated projective and $P/JP\cong M/JM$. By Nakayama's
+lemma (15.13), $JP\ll P$, so the natural epimorphism $P\to P/JP\to 0$ is a
+projective cover. Also $JM\ll M$ by (15.13). Hence Lemma~\ref{lem:27.5}
+gives a projective cover $P\to M\to 0$. Projective covers, when they exist,
+are unique up to isomorphism (17.17), so the stated condition is both
+necessary and sufficient.
+\end{proof}
+
+\subsection*{Basic rings and blocks}
+
+An idempotent $e$ of a semi-perfect ring $R$ is called a \emph{basic
+idempotent} when $e=e_1+\cdots+e_m$ is a sum of a basic set of primitive
+idempotents. Every basic set sums to a basic idempotent. If
+$e=e_1+\cdots+e_m$ and $f=f_1+\cdots+f_n$ are basic idempotents for $R$,
+then
+\[
+  Re=Re_1\oplus\cdots\oplus Re_n\cong Rf_1\oplus\cdots\oplus Rf_m=Rf,
+\]
+so $eRe\cong fRf$ as rings. A ring $S$ is a \emph{basic ring} for $R$ when
+$S\cong eRe$ for some basic idempotent $e\in R$. Thus each semi-perfect ring
+has a basic ring, unique up to isomorphism.
+
+\begin{proposition}
+\label{prop:27.14}
+A semi-perfect ring is Morita equivalent to its basic ring. Moreover, two
+semi-perfect rings are Morita equivalent if and only if their basic rings are
+isomorphic.
+\end{proposition}
+
+\begin{proof}
+Let $R$ be semi-perfect with basic idempotent $e$. By
+Proposition~\ref{prop:27.10} and (17.9), $Re$ is a progenerator for
+${}_R\mathbf{Mod}$. By (22.4), $R$ and
+$eRe\cong\operatorname{End}({}_R Re)$ are Morita equivalent. Thus $R$ and
+its basic ring are Morita equivalent.
+
+Conversely, suppose that $R$ and $S$ are equivalent semi-perfect rings. Let
+$F\colon {}_R\mathbf{Mod}\to {}_S\mathbf{Mod}$ be an equivalence. If
+$e=e_1+\cdots+e_m$ is a basic idempotent for $R$, then (27.10) and the
+results of Section 21 give
+\[
+  F(Re)\cong F(Re_1)\oplus\cdots\oplus F(Re_m),
+\]
+where $F(Re_1),\ldots,F(Re_m)$ is an irredundant set of representatives of
+the indecomposable projective left $S$-modules. If $f$ is a basic idempotent
+for $S$, then $F(Re)\cong Sf$, and (21.2) gives
+\[
+  eRe\cong\operatorname{End}({}_R Re)\cong
+  \operatorname{End}({}_S F(Re))\cong fSf.
+\]
+Thus the basic rings of $R$ and $S$ are isomorphic.
+\end{proof}
+
+A semi-perfect ring $R$ is a basic ring when $1$ is a basic idempotent for
+$R$. If $R$ is semi-perfect with basic idempotent $e=e_1+\cdots+e_m$, then
+$eRe$ is semi-perfect by Corollary~\ref{cor:27.7}, and it has exactly $m$
+isomorphism classes of indecomposable projective left modules, represented
+by $eRe_1,\ldots,eRe_m$. Thus $e$ is a basic idempotent for $eRe$. The basic
+ring of a semi-perfect ring is therefore a basic ring. Basic rings are
+canonical representatives of Morita equivalence classes of semi-perfect
+rings.
+
+\begin{proposition}
+\label{prop:27.15}
+Let $R$ be a semi-perfect ring. Then $R$ is a basic ring if and only if
+$R/J(R)$ is a direct sum of division rings.
+\end{proposition}
+
+\begin{proof}
+By (27.10)(a) and (c), an idempotent $e$ of $R$ is basic if and only if
+$e+J(R)$ is basic in $R/J(R)$. For a semisimple ring, a basic idempotent
+gives a decomposition into matrix rings over division rings. The ring is
+basic exactly when each block has size $1$, that is, when it is a direct sum
+of division rings.
+\end{proof}
+
+\subsection*{Central idempotents}
+
+Let $R$ be semi-perfect. There is a complete set $e_1,\ldots,e_n$ of pairwise
+orthogonal primitive idempotents, so $R=Re_1\oplus\cdots\oplus Re_n$, each
+$Re_i/Je_i$ is simple, and each $e_iRe_i$ is local. Since $1$ is a sum of
+primitive idempotents, $R$ has a block decomposition (7.9): there are unique
+orthogonal central idempotents $u_1,\ldots,u_r\in R$ with
+$1=u_1+\cdots+u_r$ and each $u_iRu_i$ indecomposable. Thus
+\[
+  R=u_1Ru_1\oplus\cdots\oplus u_rRu_r
+\]
+is a ring direct sum with indecomposable summands. These summands are the
+\emph{blocks} of $R$.
+
+For a primitive idempotent $e\in R$, there is exactly one $j$ with $eu_j\neq
+0$, and $eu_j\neq 0$ if and only if $eu_j=e$. Thus each primitive idempotent
+belongs to exactly one block. Also, two left modules $M_1,M_2$ over a
+semi-perfect ring $R$ have a common composition factor if and only if there
+is a primitive idempotent $e\in R$ that kills neither $M_1$ nor $M_2$
+(Exercise~\ref{exer:27.9}). This gives the following block theorem.
+
+\begin{theorem}
+\label{thm:27.16}
+Every semi-perfect ring $R$ has a block decomposition. If $e_1,\ldots,e_m$ is
+a basic set of idempotents for $R$, then two primitive idempotents $e$ and
+$f$ of $R$ belong to the same block if and only if there are idempotents
+$e_{i_1},\ldots,e_{i_l}$ in that basic set such that $Re\cong Re_{i_1}$,
+$Rf\cong Re_{i_l}$, and each consecutive pair $Re_{i_j},Re_{i_{j+1}}$
+($j=1,\ldots,l-1$) has a common composition factor.
+\end{theorem}
+
+\begin{proof}
+The existence of the block decomposition follows from (7.9) as above. The
+criterion for two primitive idempotents to lie in the same block follows by
+applying the common-composition-factor test to the representatives
+$Re_1,\ldots,Re_m$ and noting that blocks are indecomposable central
+summands.
+\end{proof}
+
+Let $R$ be semi-perfect and let $I$ be any two-sided ideal of $R$. Then
+$R/I$ is semi-perfect by Corollary~\ref{cor:27.9}, so it has a block
+decomposition. If $u$ is a central idempotent of $R$, then $u+I$ is a central
+idempotent of $R/I$. Thus each block factor of $R$ is a sum of blocks of
+$R/I$. In general the blocks of $R/I$ need not lift to blocks of $R$. For
+example, the ring of $n\times n$ upper triangular matrices over a field is
+indecomposable, while its quotient by its radical is a direct sum of $n$
+copies of the field (Exercise (7.15.3)). In that example $R/J^2$ is
+indecomposable, so central idempotents lift modulo $J^2$. More generally:
+
+\begin{proposition}
+\label{prop:27.17}
+Let $I$ be a two-sided ideal of a ring $R$ such that
+\[
+  \bigcap_{n=1}^{\infty}I^n=0.
+\]
+Let $e\in R$ be idempotent. Then $e\in\operatorname{Cen} R$ if and only if
+$e+I^2\in\operatorname{Cen}(R/I^2)$.
+\end{proposition}
+
+\begin{proof}
+It is enough to show that if $e=e^2\in R$ and $e+I^2$ is central in
+$R/I^2$, then $e$ is central in $R$. Suppose that $e$ is central modulo
+$I^2$. Then
+\[
+  eR(1-e)\subseteq I^2\qquad\text{and}\qquad eI\subseteq Ie+I^2.
+\]
+If $eR(1-e)\subseteq I^n$ for some $n\geq 2$, then
+\[
+  eR(1-e)\subseteq eI^n(1-e)\subseteq
+  (Ie+I^2)I^{n-1}(1-e)\subseteq
+  IeR(1-e)+I^{n+1}\subseteq I^{n+1}.
+\]
+By induction, $eR(1-e)\subseteq I^n$ for all $n\geq 1$. Similarly,
+$(1-e)Re\subseteq I^n$ for all $n$. The intersection hypothesis then gives
+$eR(1-e)=(1-e)Re=0$. Hence for every $x\in R$,
+\[
+  ex=exe=xe,
+\]
+so $e$ is central in $R$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:27.18}
+Let $R$ be semi-perfect with $J=J(R)$ and
+$\bigcap_{n=1}^{\infty}J^n=0$ (for example, let $R$ be left artinian). Then
+$R$ is indecomposable if and only if $R/J^2$ is indecomposable.
+\end{corollary}
+
+\begin{proof}
+A ring is indecomposable exactly when it has no nontrivial central
+idempotent. By Proposition~\ref{prop:27.17} with $I=J$, the central
+idempotents of $R$ correspond to the central idempotents of $R/J^2$. Hence
+one ring is indecomposable exactly when the other is.
+\end{proof}
+
+\begin{exercise}
+\label{exer:27.1}
+Let $I$ be a two-sided ideal of $R$ with $I\subseteq J(R)$ such that
+idempotents lift modulo $I$. Prove:
+\begin{enumerate}[label=(\arabic*)]
+  \item If $0\neq f=f^2\in R$, then idempotents lift modulo $fIf$ in the ring
+        $fRf$. Hint: if $g=fgf$ and $g-g^2\in fIf$, show that
+        $Rf/If=(Rf/If)(g+fI)\oplus(Rf/If)((1-g)+fI)$ and use the proof of
+        Proposition~\ref{prop:27.4}.
+  \item Countable orthogonal sets of idempotents can be lifted modulo $I$.
+        Hint: suppose $g_ig_j\in\delta_{ij}g_i+I$ and $e_1,\ldots,e_n$ are
+        orthogonal idempotents with $e_i\equiv g_i\pmod I$. Put
+        $f_n=1-(e_1+\cdots+e_n)$ and show that $f_ng_{n+1}f_n\equiv
+        g_{n+1}\pmod I$ up to the appropriate correction.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:27.2}
+Prove that for a ring $R$ with $J=J(R)$ the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item for every $n\geq 1$ and every direct summand $K$ of $(R/J)^{(n)}$,
+        there is a direct summand $P$ of $R^{(n)}$ such that
+        $(P+J^{(n)})/J^{(n)}\cong K$;
+  \item for every $n\geq 1$, every direct summand of $R^{(n)}/J^{(n)}$ has
+        a projective cover over $R$;
+  \item idempotents lift modulo $M_n(J)$ in each matrix ring $M_n(R)$;
+  \item idempotents lift modulo the radical of every ring Morita equivalent
+        to $R$.
+\end{enumerate}
+Question: is the statement ``idempotents lift modulo $J(R)$'' categorical?
+\end{exercise}
+
+\begin{exercise}
+\label{exer:27.3}
+By Lemma~\ref{lem:25.4} and Theorem~\ref{thm:27.6}, an injective module has a
+finite indecomposable decomposition if and only if its endomorphism ring is
+semi-perfect. Prove:
+\begin{enumerate}[label=(\arabic*)]
+  \item If ${}_R U_S$ defines a Morita duality, then $R$ and $S$ are
+        semi-perfect.
+  \item If $R$ is any ring and ${}_R E$ is injective with
+        $S=\operatorname{End}({}_R E)$, then idempotents lift modulo $J(S)$.
+        Hint: if $K=\ker(g-g^2)\le_{\mathrm{ess}}E$ (18.20), then
+        $E=E(K)\oplus E(K(1-g))$. Let $e$ and $1-e$ be the corresponding
+        idempotents.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:27.4}
+Let $R=\{m/n\in\mathbb{Q}\mid n\text{ is odd and }3\nmid n\}$.
+\begin{enumerate}[label=(\arabic*)]
+  \item Prove that $R$ is a ring and that $2R$ and $3R$ are the only maximal
+        ideals of $R$.
+  \item Show that $R/J(R)$ is semisimple, but idempotents do not lift modulo
+        $J(R)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:27.5}
+Show that every commutative semi-perfect ring is a basic ring and is
+isomorphic to a finite direct product of local rings.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:27.6}
+Prove that the following statements are equivalent.
+(a) $R$ is semi-perfect with local basic ring.
+(b) $R$ is semi-perfect and has, up to isomorphism, only one simple left
+module.
+(c) $R$ is Morita equivalent to a local ring.
+(d) $R$ is isomorphic to $M_n(S)$ for some local ring $S$ and some
+$n\geq 1$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:27.7}
+Calculate the basic ring of the ring of block upper triangular matrices with
+diagonal blocks of the form $M_{m_i\times m_i}(D)$ for a division ring $D$.
+Also show that this ring is indecomposable.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:27.8}
+Let $e$ be a basic idempotent in a semi-perfect ring $R$. Prove that $Re$ is
+isomorphic to a direct summand of every generator in ${}_R\mathbf{Mod}$.
+Conclude that $Re$ is the unique minimal generator up to isomorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:27.9}
+Let $e$ be an idempotent in $R$ such that $Re/J(R)e$ is simple (for example,
+let $e$ be primitive in a semi-perfect ring). Prove that ${}_R\mathbf{Mod}$
+has a composition factor isomorphic to $Re/J(R)e$ if and only if $eM\neq 0$.
+\end{exercise}
+
+\paragraph{Selected answers.}
+\begin{itemize}
+  \item \ref{exer:27.4}: in $R$, every element is a fraction with odd
+        denominator not divisible by $3$. The only maximal ideals are $2R$
+        and $3R$, so $J(R)=6R$. Then $R/J(R)\cong\mathbb{Z}/2\times
+        \mathbb{Z}/3$ is semisimple. The idempotent $(1,0)$ in the product
+        would lift to a solution of $e(e-1)\in6R$; no such element exists,
+        since $e(e-1)$ is always even.
+  \item \ref{exer:27.5}: commutativity makes every block a local ring; by
+        Proposition~\ref{prop:27.15}, the basic ring is a direct sum of
+        division rings? The idempotents of a commutative semi-perfect ring
+        are central, so its block decomposition splits it into local rings.
+  \item \ref{exer:27.8}: every generator admits a surjection from a free
+        module; compose with a projective cover of that free module, and use
+        that $Re$ is a direct summand of $R$ and the decomposition of
+        projectives in Theorem~\ref{thm:27.11}.
+\end{itemize}
+
+% PART3
+\section{Perfect rings}
+\label{sec:28}
+
+Two properties characterize semi-perfect rings: every finitely generated module
+has a projective cover, and every finitely generated projective module has a
+decomposition that complements direct summands. Without the restriction to
+finitely generated modules, the two resulting conditions are still
+equivalent. They characterize the perfect rings studied in this section.
+Unlike semi-perfect rings, perfect rings can be one-sided: we must distinguish
+left perfect and right perfect rings.
+
+\begin{example}[Perfect rings]
+\label{ex:28.1}
+Every field $K$ is left and right perfect: every vector space is free, so it
+is projective, and the identity map is a projective cover. Every left or
+right artinian ring is perfect (Corollary~\ref{cor:28.8}). The ring
+$\mathbb{Z}$ is not perfect. The Pr\"ufer group
+$\mathbb{Z}_{p^\infty}$ has no projective cover as a $\mathbb{Z}$-module.
+A projective module over $\mathbb{Z}$ is free, and no free module maps
+onto $\mathbb{Z}_{p^\infty}$ with a superfluous kernel.
+\end{example}
+
+\subsection*{T-nilpotence}
+
+A basic tool for perfect rings is a generalization of nilpotence. It first
+appears when we change a basis of a free module.
+
+\begin{lemma}
+\label{lem:28.1}
+Let $a_1,a_2,\ldots$ be a sequence in the ring $R$. Let $F$ be the free left
+$R$-module with free basis $x_1,x_2,\ldots$, let
+\[
+  y_n=x_n-a_nx_{n+1}\qquad(n\in\mathbb{N}),
+\]
+and let $G$ be the submodule of $F$ spanned by $y_1,y_2,\ldots$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $G$ is free with free basis $y_1,y_2,\ldots$;
+  \item $G=F$ if and only if for every $k\in\mathbb{N}$ there is $n\geq k$
+        such that $a_k\cdots a_n=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $n\geq k$ and let $r_k,\ldots,r_n\in R$. A direct computation gives
+\[
+  r_ky_k+\cdots+r_ny_n
+  =r_kx_k+(r_{k+1}-r_ka_k)x_{k+1}+\cdots+
+  (r_n-r_{n-1}a_{n-1})x_n-r_na_nx_{n+1}.
+\]
+If $r_ky_k+\cdots+r_ny_n=0$, the independence of the $x_i$ forces
+$r_k=r_{k+1}=\cdots=r_n=0$. Thus the elements $y_i$ are independent, and
+(1) holds.
+
+Suppose next that $x_k\in G$, say $x_k=r_1y_1+\cdots+r_ny_n$. Comparing
+coefficients of $x_k,\ldots,x_n$ gives $r_1=\cdots=r_{k-1}=0$, $r_k=1$,
+$r_{k+1}=r_ka_k$, and so on up to $r_n=r_{n-1}a_{n-1}$, together with
+$r_na_n=0$. Hence $a_k\cdots a_n=0$. This proves the necessity in (2). For
+the converse, note that for $k\leq n$,
+\[
+  x_k=y_k+a_ky_{k+1}+\cdots+(a_k\cdots a_{n-1})y_n+
+  (a_k\cdots a_n)x_{n+1}.
+\]
+Thus if $a_k\cdots a_n=0$, then $x_k\in G$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:28.2}
+With the hypotheses of Lemma~\ref{lem:28.1}, if $G$ is a direct summand of
+$F$, then the chain
+\[
+  a_1R\supseteq a_1a_2R\supseteq\cdots
+\]
+of principal right ideals terminates.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:28.1}(1), there is an isomorphism $F\to G$ sending $x_n$
+to $y_n$. Suppose the inclusion $G\to F$ splits. Then there is an
+endomorphism $s\in\operatorname{End}({}_R F)$ with $y_ns=x_n$ for every $n$.
+Write $x_ns=\sum_m c_{nm}x_m$ as a finite linear combination of the basis
+elements. Then $y_ns=(x_n-a_nx_{n+1})s=x_n$, so comparing coefficients gives
+relations among the $c_{nm}$. For some $k$, we have $c_{1n}=0$ for all
+$n\geq k$. For each $n\geq k$, these relations imply that
+\[
+  a_1\cdots a_{n-1}\in a_1\cdots a_nR.
+\]
+Thus the descending chain of principal right ideals terminates.
+\end{proof}
+
+A subset $I$ of a ring $R$ is \emph{left T-nilpotent} when every sequence
+$a_1,a_2,\ldots$ in $I$ has some $n$ with $a_1\cdots a_n=0$. The subset $I$
+is \emph{right T-nilpotent} when every sequence $a_1,a_2,\ldots$ in $I$ has
+some $n$ with $a_n\cdots a_1=0$. If $I$ is left or right T-nilpotent, then
+$I$ is nil: apply the definition to the constant sequence $a,a,a,\ldots$.
+Left T-nilpotence does not imply right T-nilpotence, even for ideals
+(Exercise (15.8)). Thus a nil ideal need not be T-nilpotent on either side.
+Also, Lemma~\ref{lem:28.1}(2) says that $y_1,y_2,\ldots$ is a free basis of
+$F$ if and only if each tail $a_k,a_{k+1},\ldots$ is left T-nilpotent.
+
+The importance of T-nilpotence is that the radical $J=J(R)$ is left
+T-nilpotent exactly when Nakayama's lemma (15.13) holds for all left modules,
+not only finitely generated ones.
+
+\begin{lemma}
+\label{lem:28.3}
+Let $J$ be a left ideal in a ring $R$. The following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $J$ is left T-nilpotent;
+  \item $JM\neq M$ for every nonzero left $R$-module $M$;
+  \item $JM\ll M$ for every nonzero left $R$-module $M$;
+  \item $JF\ll F$ for the countably generated free module
+        $F=R^{(\mathbb{N})}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a)$\Rightarrow$(b). Suppose that $JM=M\neq 0$. Let $\mathcal{S}$ be the set
+of finite sequences $a_1,\ldots,a_n$ in $J$ such that
+$a_1\cdots a_n\notin\operatorname{ann}_R(M)$? More directly, let
+$\mathcal{S}$ consist of the finite sequences $a_1,\ldots,a_n$ in $J$ with
+$a_1\cdots a_nM\neq 0$. Since $JM=M\neq 0$, there are sequences of length
+one in $\mathcal{S}$. If $a_1\cdots a_n\in\mathcal{S}$, then
+\[
+  0\neq a_1\cdots a_nM=a_1\cdots a_nJM,
+\]
+so there is $a_{n+1}\in J$ with $a_1\cdots a_na_{n+1}\in\mathcal{S}$.
+Induction produces a sequence $a_1,a_2,\ldots$ in $J$ with
+$a_1\cdots a_n\neq 0$ for all $n$, contradicting left T-nilpotence.
+
+(b)$\Rightarrow$(c). Let $K<M$ be a proper submodule. By (b),
+$J(M/K)\neq M/K$. Since $(JM+K)/K=J(M/K)$, we get $JM+K\neq M$. Thus
+$JM\ll M$.
+
+(c)$\Rightarrow$(d) is immediate.
+
+(d)$\Rightarrow$(a). Let $F=R^{(\mathbb{N})}$ have basis
+$x_1,x_2,\ldots$, let $a_1,a_2,\ldots$ be a sequence in $J$, and let
+$G=\sum_{n=1}^{\infty}R(x_n-a_nx_{n+1})$ be as in Lemma~\ref{lem:28.1}.
+Then $G+JF=F$. Assuming (d), this implies $G=F$. By
+Lemma~\ref{lem:28.1}(2), there is $n$ with $a_1\cdots a_n=0$.
+\end{proof}
+
+\subsection*{Bass's Theorem P}
+
+A ring $R$ is \emph{left perfect} (respectively \emph{right perfect}) when
+every left (respectively right) $R$-module has a projective cover. By
+Theorem~\ref{thm:27.6}, left perfect and right perfect rings are semi-perfect.
+Right perfect rings need not be left perfect (Exercise~\ref{exer:28.2}). The
+following theorem of Bass describes left perfect rings.
+
+\begin{theorem}[Bass, Theorem P]
+\label{thm:28.4}
+Let $R$ be a ring with radical $J=J(R)$. The following statements are
+equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is left perfect;
+  \item $R/J$ is semisimple and $J$ is left T-nilpotent;
+  \item $R/J$ is semisimple and every nonzero left $R$-module contains a
+        maximal submodule;
+  \item every flat left $R$-module is projective;
+  \item $R$ satisfies the minimum condition for principal right ideals;
+  \item $R$ contains no infinite orthogonal set of idempotents, and every
+        nonzero right $R$-module contains a minimal submodule.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a)$\Rightarrow$(c), suppose that $R$ is left perfect. Then $R/J$ is
+semisimple by Theorem~\ref{thm:27.6}. If ${}_R M\neq 0$, there is a
+projective module $P$ with a superfluous submodule $K\ll P$ and an
+isomorphism $M\cong P/K$. Since $P$ is projective, it has a maximal
+submodule $L$ (17.14). Since $K\ll P$, we have $K\subseteq L$. Thus $L/K$
+is a maximal submodule of $P/K\cong M$.
+
+For (c)$\Rightarrow$(b), note that $J$ annihilates every simple module. If
+(c) holds, then $JM\neq M$ whenever ${}_R M\neq 0$. Hence (b) follows from
+Lemma~\ref{lem:28.3}.
+
+For (b)$\Rightarrow$(a), assume (b). Then $R$ is semi-perfect by
+Theorem~\ref{thm:27.6} and Proposition~\ref{prop:27.1}. Let ${}_R M\neq 0$.
+Then $M/JM$ is semisimple, so by (27.10.c) there is an indexed set
+$(e_\alpha)_{\alpha\in A}$ of primitive idempotents in $R$ with
+\[
+  \bigoplus_{\alpha\in A}Re_\alpha/Je_\alpha\cong M/JM.
+\]
+Put $P=\bigoplus_{\alpha\in A}Re_\alpha$. Since $J$ is left T-nilpotent,
+Lemma~\ref{lem:28.3} gives $JP\ll P$ and $JM\ll M$. Hence
+Lemma~\ref{lem:27.5} gives a projective cover $P\to M$.
+
+For (a)$\Rightarrow$(d), assume (a). Let ${}_R U$ be flat and let
+$f\colon P\to U$ be a projective cover. Then $K=\ker f\ll P$, so by (9.13)
+and (17.10) we have $K\subseteq JP$. Since ${}_R P$ and ${}_R U$ are flat,
+the maps
+\[
+  \mu_1\colon J\otimes_R P\to JP,\qquad
+  \mu_2\colon J\otimes_R U\to JU
+\]
+are isomorphisms (19.17). The diagram
+\[
+  \begin{tikzcd}
+    J\otimes_R K \arrow[r] \arrow[d] & J\otimes_R P \arrow[r] \arrow[d, "\mu_1"'] & J\otimes_R U \arrow[d, "\mu_2"] \\
+    K \arrow[r] & P \arrow[r, "f"'] & U
+  \end{tikzcd}
+\]
+commutes. Since the bottom row is exact and $\mu_1,\mu_2$ are
+isomorphisms, we obtain
+\[
+  K=\ker f=\ker(f|_{JP})=\mu_1(\operatorname{Im}(J\otimes_R K))=JK.
+\]
+Thus $JK=K$. Since (a)$\Leftrightarrow$(b), Lemma~\ref{lem:28.3} gives
+$K=0$. Hence $f$ is an isomorphism and $U\cong P$ is projective.
+
+For (d)$\Rightarrow$(e), every descending chain of principal right ideals has
+the form
+\[
+  a_1R\supseteq a_1a_2R\supseteq\cdots
+\]
+for a sequence $a_1,a_2,\ldots$ in $R$. Given such a sequence, let $G$ and
+$F$ be the modules of Lemma~\ref{lem:28.1}. By Lemma~\ref{lem:28.2}, it is
+enough to show that $F/G$ is flat. By Lemma~\ref{lem:28.1}, the sequence
+\[
+  y_1,\ldots,y_n,x_{n+1},x_{n+2},\ldots
+\]
+is a free basis of $F$. Thus each
+submodule $G_n=\sum_{i=1}^{n}Ry_i$ is a direct summand of $F$, and each
+quotient $F/G_n$ is free and hence flat. Since $G=\bigcup_{n=1}^{\infty}G_n$,
+Exercise (19.11) and the symmetric version of (19.18) show that $F/G$ is
+flat.
+
+For (e)$\Rightarrow$(f), assume (e). Then $R$ contains no infinite orthogonal
+set of idempotents: if $e_1,e_2,\ldots$ are nonzero orthogonal idempotents,
+then
+\[
+  (1-e_1)R\supsetneq(1-e_1-e_2)R\supsetneq\cdots
+\]
+is a strictly descending chain of principal right ideals. Suppose that
+$0\neq x\in M$ and that $xR$ contains no simple submodule. Since $xR$ is not
+simple, there is $a_1\in R$ with
+$xR\supsetneq xa_1R\supsetneq 0$ such that $xa_1R$ contains no simple
+submodule. Inductively, there is a sequence $a_1,a_2,\ldots$ in $R$ with
+\[
+  xa_1\cdots a_{n-1}R\supsetneq xa_1\cdots a_nR\supsetneq 0.
+\]
+Then
+\[
+  a_1R\supsetneq a_1a_2R\supsetneq\cdots
+\]
+contradicts (e).
+
+For (f)$\Rightarrow$(b), assume (f). Let $a_1,a_2,\ldots$ be a sequence in
+$J$ with $a_1\cdots a_n\neq 0$ for all $n$. By the maximal principle, choose
+a right ideal $I\le R_R$ maximal with respect to
+$a_1\cdots a_n\notin I$ for all $n$. Then $R/I$ is a nonzero right
+$R$-module, so by (f) there is a right ideal $K$ with $I<K\le R_R$ and $K/I$
+simple. By maximality, there is $n$ with $a_1\cdots a_n\in K$. Then
+$a_1\cdots a_na_{n+1}\in K\setminus I$. Since $K/I$ is simple, there is
+$r\in R$ with
+\[
+  a_1\cdots a_{n+1}-a_{n+1}r\in I.
+\]
+But $a_{n+1}\in J$, so $1-a_{n+1}r$ is invertible. This contradicts
+$a_1\cdots a_n\notin I$. Thus $J$ is left T-nilpotent. In particular, $J$
+is nil, so idempotents lift modulo $J$ by Proposition~\ref{prop:27.1}.
+Since $R$ contains no infinite orthogonal set of idempotents, it contains a
+complete orthogonal set $e_1,\ldots,e_n$ of primitive idempotents (10.14 and
+Exercise (10.11)). Because idempotents lift modulo $J$, these idempotents are
+primitive modulo $J$ by Proposition~\ref{prop:27.4} and (17.18). By (f),
+each $(e_iR+J)/J$ contains a minimal right ideal of $R/J$. Minimal right
+ideals of a ring with zero radical are direct summands (15.10 and Exercise
+(13.8)), so each $(e_iR+J)/J$ is simple. Hence $R/J$ is semisimple.
+\end{proof}
+
+\begin{remark}
+\label{rem:28.5}
+Lemma~\ref{lem:28.3} and the proof of (f)$\Rightarrow$(b) above show that for
+a ring $R$:
+\begin{enumerate}[label=(\arabic*)]
+  \item if every left $R$-module has a maximal submodule, then $J(R)$ is left
+        T-nilpotent;
+  \item if every right $R$-module has a minimal submodule, then $J(R)$ is
+        left T-nilpotent.
+\end{enumerate}
+The $\mathbb{Z}$-modules $\mathbb{Z}_{p^\infty}$ and $\mathbb{Z}$ show that
+the reverse statements of (1) and (2) fail. Also, by Theorem~\ref{thm:28.4}:
+\begin{enumerate}[label=(\arabic*), start=3]
+  \item if $R$ is left perfect with $J=J(R)$, then for all modules ${}_R M$
+        and $N_R$, $\operatorname{Rad} M=JM\ll M$ and
+        $\operatorname{Soc} N=N(J)\le_{\mathrm{ess}}N$.
+\end{enumerate}
+There are rings whose modules all satisfy $\operatorname{Rad} M=JM\ll M$ that
+are not left perfect. If $\operatorname{Soc} N=N(J)\le_{\mathrm{ess}}N$ for
+all right modules $N_R$, then $R$ is left perfect by (15.17) and part (2)
+above.
+\end{remark}
+
+\begin{corollary}
+\label{cor:28.6}
+If $R$ is left perfect, then the endomorphism ring of every finitely generated
+projective left $R$-module is left perfect. In particular, every ring Morita
+equivalent to $R$ is left perfect.
+\end{corollary}
+
+\begin{proof}
+The property ``left perfect'' is categorical (21.6). If ${}_R P$ is finitely
+generated projective, then there is a ring $S$ and an idempotent $e\in S$
+with $R\cong S$ and $\operatorname{End}({}_R P)\cong eSe$. By condition (b)
+of Theorem~\ref{thm:28.4}, $eSe$ is left perfect.
+\end{proof}
+
+\begin{corollary}
+\label{cor:28.7}
+If $R$ is left perfect, then every factor ring of $R$ is left perfect.
+\end{corollary}
+
+\begin{proof}
+If $I$ is a two-sided ideal of $R$, then $R/J(R)$ is semisimple and
+$J(R/I)=(J(R)+I)/I$ is left T-nilpotent (Exercise (9.9)). Hence
+Theorem~\ref{thm:28.4} applies to $R/I$.
+\end{proof}
+
+A ring $R$ is \emph{semi-primary} when $R/J(R)$ is semisimple and $J(R)$ is
+nilpotent. Every semi-primary ring is both left and right perfect. The class
+of semi-primary rings contains all left and right artinian rings. The ring
+\[
+  R=\begin{bmatrix}\mathbb{Q}&\mathbb{R}\\0&\mathbb{Q}\end{bmatrix}
+\]
+of $2\times2$ upper triangular real matrices with rational diagonal entries is
+semi-primary, but it is neither left nor right artinian.
+
+\begin{corollary}
+\label{cor:28.8}
+Every semi-primary ring, and hence every left or right artinian ring, is
+perfect.
+\end{corollary}
+
+\begin{proof}
+If $J(R)$ is nilpotent, then it is left T-nilpotent: any product of more
+than its nilpotency index factors is zero. Thus Theorem~\ref{thm:28.4}
+applies. For artinian rings, $J(R)$ is nilpotent by (15.19).
+\end{proof}
+
+By (15.13), direct sums of injective left $R$-modules are injective if and
+only if $R$ is left noetherian. Right artinian rings are left perfect and
+right coherent, since they are right noetherian (15.20). Their flat modules
+coincide with their projective modules by (28.4.d). Chase's theorem (19.20)
+therefore gives a partial dual to (18.13).
+
+\begin{corollary}
+\label{cor:28.9}
+If $R$ is right artinian, then every direct product of projective left
+$R$-modules is projective.
+\end{corollary}
+
+\begin{proof}
+A right artinian ring is right noetherian, hence right coherent. It is also
+left perfect by Corollary~\ref{cor:28.8}. Chase's theorem (19.20) says that
+every direct product of projective left $R$-modules is projective exactly
+when $R$ is left perfect and right coherent.
+\end{proof}
+
+There are counterparts of Corollary~\ref{cor:27.7} for perfect and semi-primary
+rings. They follow from the next lemma.
+
+\begin{lemma}
+\label{lem:28.10}
+Let $e_1,\ldots,e_n$ be a complete orthogonal set of idempotents for $R$,
+and let $I$ be a two-sided ideal of $R$. Then $I$ is left T-nilpotent
+(respectively nilpotent) if and only if each $e_iIe_i$ is left T-nilpotent
+(respectively nilpotent).
+\end{lemma}
+
+\begin{proof}
+One direction is clear. Conversely, suppose that $I$ is not left
+T-nilpotent. Then there is a sequence $a_1,a_2,\ldots$ in $I$ with
+$a_1\cdots a_n\neq 0$ for all $n$. Let $\mathcal{S}$ be the set of finite
+sequences $x_1,\ldots,x_m$ in $\{e_1,\ldots,e_n\}$ such that
+$a_1x_1a_2x_2\cdots a_mx_m\neq 0$ for every $m$. Since
+$1=e_1+\cdots+e_n$, the set $\mathcal{S}$ is nonempty, and every sequence in
+$\mathcal{S}$ has a proper extension in $\mathcal{S}$. Hence there is an
+infinite sequence $x_1,x_2,\ldots$ in $\{e_1,\ldots,e_n\}$ such that every
+product
+\[
+  a_1x_1a_2x_2\cdots a_mx_m
+\]
+is nonzero. Some $e_j$ occurs infinitely often among the $x_k$, so $e_jIe_j$
+is not left T-nilpotent. The nilpotent version is similar.
+\end{proof}
+
+By Corollary~\ref{cor:27.7} and Theorem~\ref{thm:27.6}, we now get:
+
+\begin{proposition}
+\label{prop:28.11}
+Let $e_1,\ldots,e_n$ be a complete orthogonal set of idempotents in a ring
+$R$. Then $R$ is left perfect (respectively right perfect, semi-primary) if
+and only if each $e_iRe_i$ is left perfect (respectively right perfect,
+semi-primary).
+\end{proposition}
+
+\begin{proof}
+Apply Corollary~\ref{cor:27.7} and Lemma~\ref{lem:28.10} to $J(R)$.
+\end{proof}
+
+\begin{example}
+\label{ex:28.2}
+The semi-primary non-artinian ring
+\[
+  R=\begin{bmatrix}\mathbb{Q}&\mathbb{Q}\\0&\mathbb{Q}\end{bmatrix}
+\]
+shows that the last results need care. It is hereditary, hence right
+coherent, so the converse of Corollary~\ref{cor:28.9} fails. It also has a
+complete orthogonal set of idempotents $e_1,e_2$ with
+$e_1Re_1\cong e_2Re_2\cong\mathbb{Q}$, so there is no artinian analogue of
+Proposition~\ref{prop:28.11}.
+\end{example}
+
+\subsection*{Projective modules over perfect rings}
+
+Let $R$ be left perfect. Then $R$ is semi-perfect, so it has a basic set
+$e_1,\ldots,e_m$ of primitive idempotents such that
+$Re_1/Je_1,\ldots,Re_m/Je_m$ contains exactly one copy of each simple left
+$R$-module (27.10). Let $M$ be a left $R$-module. Then $M/JM$ is semisimple,
+so there are sets $A_1,\ldots,A_m$, unique up to cardinality, such that
+\[
+  M/JM\cong(Re_1/Je_1)^{(A_1)}\oplus\cdots\oplus
+  (Re_m/Je_m)^{(A_m)}.
+\]
+Set
+\[
+  P=(Re_1)^{(A_1)}\oplus\cdots\oplus(Re_m)^{(A_m)}.
+\]
+Then $P/JP\cong M/JM$, $P$ is projective, $JP\ll P$, and $JM\ll M$ by
+Lemma~\ref{lem:28.3}. Hence Lemma~\ref{lem:27.5} gives a projective cover
+$P\to M\to 0$. By uniqueness of projective covers (17.17), we have:
+
+\begin{proposition}
+\label{prop:28.13}
+Let $R$ be left perfect with basic set $e_1,\ldots,e_m$ of primitive
+idempotents. Let ${}_R M$ be a left $R$-module. Let $A_1,\ldots,A_m$ be sets
+and let
+\[
+  P=(Re_1)^{(A_1)}\oplus\cdots\oplus(Re_m)^{(A_m)}.
+\]
+Then there is a projective cover $P\to M\to 0$ if and only if
+\[
+  M/JM\cong(Re_1/Je_1)^{(A_1)}\oplus\cdots\oplus
+  (Re_m/Je_m)^{(A_m)}.
+\]
+\end{proposition}
+
+\begin{proof}
+This is the argument just given, using Theorem~\ref{thm:27.6},
+Lemma~\ref{lem:28.3}, Lemma~\ref{lem:27.5}, and the uniqueness of
+projective covers (17.17).
+\end{proof}
+
+For a basic set $e_1,\ldots,e_m$ of a left perfect ring $R$, the projective
+left modules are the modules of the form $\bigoplus_i(Re_i)^{(A_i)}$, and the
+projective right modules are the modules of the form
+$\bigoplus_i(e_iR)^{(B_i)}$. The next theorem says that the induced
+decomposition of a projective left module complements direct summands.
+
+\begin{theorem}
+\label{thm:28.14}
+The following statements about a ring $R$ are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is left perfect;
+  \item every projective left $R$-module has a decomposition that complements
+        direct summands;
+  \item the countably generated free module $F=R^{(\mathbb{N})}$ has a
+        decomposition that complements direct summands.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a)$\Rightarrow$(b), let $J=J(R)$ and assume that $R$ is left perfect.
+Let ${}_R P$ be projective. Since $R$ is semi-perfect, $P$ decomposes as
+$P=\bigoplus_{\alpha\in A}P_\alpha$ into primitive submodules. For each
+submodule $H\le P$, put
+\[
+  \bar H=(H+JP)/JP.
+\]
+Each $\bar P_\alpha\cong P_\alpha/JP_\alpha$ is simple (27.10). Suppose that
+$P=U\oplus V$. Since $P$ is semisimple modulo $JP$ and
+$\bar P=\bar U\oplus\bar V$, (9.2) gives a subset $B\subseteq A$ such that
+\[
+  \bar P=\bar U\oplus\Bigl(\bigoplus_{\beta\in B}\bar P_\beta\Bigr).
+\]
+We claim that this decomposition lifts. Indeed,
+$P=U+\bigl(\bigoplus_{\beta\in B}P_\beta\bigr)+JP$, and $JP\ll P$ by
+Lemma~\ref{lem:28.3}, so
+\[
+  P=U+\Bigl(\bigoplus_{\beta\in B}P_\beta\Bigr).
+\]
+Put $L=\bigoplus_{\beta\in B}P_\beta$. Since $U$ and $L$ are direct summands
+of $P$, we have $JU=U\cap JP$ and $JL=L\cap JP$. Therefore
+\[
+  U\cap L\subseteq JP\cap U\cap L=JU\cap JL.
+\]
+The natural map $U\times L\to U+L=P$ is surjective, so it splits. Its kernel
+is $K=\{(u,-u)\mid u\in U\cap L\}\le J(U\times L)$. Since
+$J(U\times L)\ll U\times L$, we get $K=0$, hence $U\cap L=0$. Thus
+$P=U\oplus L$, and the decomposition of $P$ into the modules $P_\alpha$
+complements direct summands.
+
+The implication (b)$\Rightarrow$(c) is clear.
+
+For (c)$\Rightarrow$(a), let $F$ be the free left $R$-module with basis
+$x_1,x_2,\ldots$, and suppose that $F\cong R^{(\mathbb{N})}$ has a
+decomposition that complements direct summands. Then so does
+$R^{(\mathbb{N})}$, and by (12.3) so does $R^{(2)}$. Thus $R$ is
+semi-perfect by Theorem~\ref{thm:27.12}. Let $e_1,\ldots,e_n$ be a complete
+orthogonal set of primitive idempotents of $R$. Let $a_1,a_2,\ldots$ be a
+sequence in $J$, and let $y_k=x_k-a_kx_{k+1}$ and
+$G=\sum_{k=1}^{\infty}Ry_k\le F$ as in Lemmas~\ref{lem:28.1} and
+\ref{lem:28.2}. The sequences $a_1,0,a_3,0,\ldots$ and
+$0,a_2,0,a_4,\ldots$ satisfy the condition of Lemma~\ref{lem:28.1}(2).
+Hence both $y_1,x_2,y_3,x_4,\ldots$ and $x_1,y_2,x_3,y_4,\ldots$ are free
+bases for $F$. Thus $F$ has an indecomposable decomposition
+\[
+  F=\Bigl(\bigoplus_{k=1}^{\infty}\bigoplus_{j=1}^{n}R e_jy_{2k-1}\Bigr)
+   \oplus\Bigl(\bigoplus_{k=1}^{\infty}\bigoplus_{j=1}^{n}R e_jx_{2k}\Bigr),
+\]
+which must complement direct summands by (12.5). Also
+$\bigoplus_{k=1}^{\infty}Ry_{2k-1}$ is a direct summand. Therefore there are
+left ideals $I_1,I_2,\ldots$, each of the form
+$R(e_{i_1}+\cdots+e_{i_l})$ or $0$, such that
+\[
+  F=\Bigl(\bigoplus_{k=1}^{\infty}Ry_{2k}\Bigr)
+   \oplus\Bigl(\bigoplus_{k=1}^{\infty}I_{2k-1}y_{2k-1}\Bigr)
+   \oplus\Bigl(\bigoplus_{k=1}^{\infty}I_{2k}x_{2k}\Bigr).
+\]
+We claim that the sum of the first two terms is
+$G=\bigoplus_{k=1}^{\infty}Ry_k$. Applying the projections $p_k$ of
+$F=\bigoplus_{k=1}^{\infty}Rx_k$ to this decomposition gives
+\[
+  Rx_{2k+1}=p_{2k+1}(F)=p_{2k+1}(Ry_{2k})\oplus
+  p_{2k+1}(I_{2k+1}y_{2k+1})\oplus p_{2k+1}(I_{2k}x_{2k})
+  =(Ra_{2k}+I_{2k+1})x_{2k+1}.
+\]
+Thus $R=Ra_{2k}+I_{2k+1}$. Since $Ra_{2k}\subseteq J\ll R$, we must have
+$I_1=I_3=\cdots=R$. Therefore $G$ is a direct summand of $F$. By
+Lemma~\ref{lem:28.2}, there are $n\in\mathbb{N}$ and $r\in R$ with
+$a_1\cdots a_n=a_1\cdots a_na_{n+1}r$. Since $1-a_{n+1}r$ is invertible, it
+follows that $a_1\cdots a_n=0$. Thus $J$ is left T-nilpotent, and
+Theorem~\ref{thm:28.4} shows that $R$ is left perfect.
+\end{proof}
+
+Since a left or right perfect ring that is left noetherian is left artinian
+(15.23), Theorem~\ref{thm:25.6} and Theorem~\ref{thm:28.14} give:
+
+\begin{corollary}
+\label{cor:28.15}
+A ring $R$ is left artinian if and only if each of its injective left modules
+and each of its projective left modules has a decomposition that complements
+direct summands.
+\end{corollary}
+
+\begin{proof}
+If $R$ is left artinian, then $R$ is left noetherian and left perfect
+(Corollary~\ref{cor:28.8}). Hence Theorem~\ref{thm:25.6} applies to injective
+modules and Theorem~\ref{thm:28.14} applies to projective modules. Conversely,
+if every injective and every projective left module has such a
+decomposition, then $R$ is left noetherian by Theorem~\ref{thm:25.6} and left
+perfect by Theorem~\ref{thm:28.14}. By (15.23), $R$ is left artinian.
+\end{proof}
+
+\begin{exercise}
+\label{exer:28.1}
+Let ${}_R F$ be a free module with basis $x_1,x_2,\ldots$. This basis gives
+a ring isomorphism $\varphi\colon\operatorname{End}({}_R F)\to
+\mathbb{RFM}_{\mathbb{N}}(R)$, the ring of row-finite matrices over $R$.
+Consider the two $\mathbb{N}\times\mathbb{N}$ matrices over $R$
+\[
+  A=\begin{pmatrix}
+    1&a_1&0&0&\cdots\\
+    0&1&a_2&0&\cdots\\
+    0&0&1&a_3&\cdots\\
+    \vdots&&&&\ddots
+  \end{pmatrix},
+  \qquad
+  B=\begin{pmatrix}
+    1&0&0&0&\cdots\\
+    -a_1&1&0&0&\cdots\\
+    0&-a_2&1&0&\cdots\\
+    \vdots&&&&\ddots
+  \end{pmatrix}.
+\]
+Then $A,B\in\mathbb{RFM}_{\mathbb{N}}(R)$. Let $\varphi(s)=A$.
+\begin{enumerate}[label=(\arabic*)]
+  \item Use $AB=BA=1$ to prove Lemma~\ref{lem:28.1}.
+  \item Prove that $\operatorname{Im}s$ is a direct summand of $F$ if and
+        only if $A$ has a right inverse in $\mathbb{RFM}_{\mathbb{N}}(R)$.
+  \item Use (2) to prove Lemma~\ref{lem:28.2}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:28.2}
+Let $R$ be the ring of all $\mathbb{N}\times\mathbb{N}$ lower triangular
+matrices over a field $\mathbb{Q}$ that are constant on the diagonal and
+have only finitely many nonzero entries off the diagonal. Prove that $R$ is
+left perfect but not right perfect. Hint: see Exercise (15.8).
+\end{exercise}
+
+\begin{exercise}
+\label{exer:28.3}
+Let $J=J(R)$ and let ${}_R P$ be projective. Prove that $JP\ll P$ if and only
+if $P/JP$ has a projective cover.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:28.4}
+Prove that $R$ is left perfect if and only if every semisimple left
+$R$-module has a projective cover. Hint: apply Theorem~\ref{thm:27.6},
+Lemma~\ref{lem:28.3}, and Exercise~\ref{exer:28.3}.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:28.5}
+Verify the assertions of Remark~\ref{rem:28.5}. For the last one, try
+\[
+  R=K\mathbf{1}_V+\operatorname{Soc}(\operatorname{End}(V_K)),
+\]
+where $V_K$ is an infinite dimensional vector space.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:28.6}
+Prove that $R$ is left perfect if and only if $R/J$ is semisimple and every
+factor ring of $R$ has a nonzero right socle.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:28.7}
+Prove that $R$ is left artinian if and only if every factor ring of $R$ is
+left finitely cogenerated. Hint: by Exercise~\ref{exer:28.6}, $R$ is right
+perfect; in such a ring $r=r^{2}$ implies $r=0$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:28.8}
+Prove that if ${}_R U_S$ defines a Morita duality and $R$ is left or right
+perfect, then $R$ is left artinian. Hint: if $R$ is left perfect, let
+$I\le S_S$ and use (24.7) to show that $(S/I)^*$ is finitely generated;
+then apply (24.5).
+\end{exercise}
+
+\begin{exercise}
+\label{exer:28.9}
+Prove that for a left perfect ring $R$ with $J=J(R)$ the following are
+equivalent: (a) $R/J^2$ is right artinian; (b) $J/J^2$ is a finitely
+generated right $R$-module; (c) $R$ is right artinian.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:28.10}
+Construct a right perfect ring with radical $J$ such that
+$\bigcap_{n=1}^{\infty}J^n\neq 0$. Hint: modify Exercise (15.8).
+\end{exercise}
+
+\begin{exercise}
+\label{exer:28.11}
+Prove the assertions of Example~\ref{ex:28.2}.
+\end{exercise}
+
+\paragraph{Selected answers.}
+\begin{itemize}
+  \item \ref{exer:28.3}: If $JP\ll P$, then the natural map $P\to P/JP$ is
+        a projective cover. Conversely, if $q\colon P\to P/JP$ is a
+        projective cover, then any proper submodule $K<P$ satisfies
+        $q(K)\neq P/JP$, so $K+JP\neq P$; hence $JP\ll P$.
+  \item \ref{exer:28.4}: A semisimple module is a direct sum of simple modules. If
+        each simple module has a projective cover, take the direct sum of
+        these covers; it is a projective cover by Lemma~\ref{lem:28.3}. The
+        converse uses that a projective cover of the sum of all simple
+        modules tests left T-nilpotence of $J$.
+  \item \ref{exer:28.9}: (a)$\Rightarrow$(b) is immediate from
+        $J(J/J^2)=J^2/J^2=0$. For (b)$\Rightarrow$(c), write
+        $J=j_1R+\cdots+j_kR+J^2$ and use the left T-nilpotence of $J$ to
+        show that $J^n$ is finitely generated on the right for every $n$.
+\end{itemize}
+
+\section{Modules with perfect endomorphism rings}
+\label{sec:29}
+
+Earlier we saw that under certain finiteness conditions nil one-sided ideals
+are nilpotent. In this final section we study more such conditions. As a
+consequence we show that every module of finite length has a semi-primary
+endomorphism ring. Then we use the results of Section~28 to characterize the
+finitely generated modules $M$ for which each direct sum $M^{(A)}$ has a
+decomposition that complements direct summands. These results also show that
+every direct sum of copies of a module of finite length has such a
+decomposition.
+
+A ring $R$ has the \emph{maximum condition for right annihilators} when every
+nonempty set of right annihilators $r_R(A)$ ($A\subseteq R$) has a maximal
+element. Equivalently, every increasing chain
+\[
+  r_R(A_1)\subseteq r_R(A_2)\subseteq\cdots
+\]
+of right annihilators has finite length (Exercise (10.9)). This is also
+equivalent to the minimum condition for left annihilators (24.5).
+
+\begin{example}[Annihilator conditions over a finite-dimensional algebra]
+\label{ex:29.1}
+Let $K$ be a field and let $R$ be a finite-dimensional $K$-algebra. Every
+descending chain of right ideals in $R$ stabilizes, since each right ideal is
+a finite-dimensional $K$-subspace. Hence the minimum condition for right
+annihilators holds. Similarly the maximum condition for left annihilators
+holds. More generally, these conditions hold in every left or right artinian
+ring.
+\end{example}
+
+\begin{proposition}
+\label{prop:29.1}
+Let $R$ have the maximum condition for right annihilators. If $I$ is a right
+T-nilpotent one-sided ideal of $R$, then $I$ is nilpotent.
+\end{proposition}
+
+\begin{proof}
+Let $I$ be a one-sided ideal that is not nilpotent. The hypothesis on right
+annihilators implies that for some $n\in\mathbb{N}$,
+\[
+  r_R(I^n)=r_R(I^{n+1})=\cdots.
+\]
+Since $I$ is not nilpotent, $I^{n+1}\neq 0$, so there is
+$x_1\in I\setminus r_R(I^n)$. Then $x_1\notin r_R(I^{n+1})$, and hence
+$I^{n+1}x_1\neq 0$. Repeating this argument produces a sequence
+$x_1,x_2,\ldots$ in $I$ with
+\[
+  x_k\cdots x_1\in I\setminus r_R(I^n)
+\]
+for every $k$. In particular, $I$ is not right T-nilpotent.
+\end{proof}
+
+The following theorem is due to Small and Fisher.
+
+\begin{theorem}
+\label{thm:29.2}
+Let ${}_R M$ be either artinian or noetherian. Then every nil one-sided ideal
+of $\operatorname{End}({}_R M)$ is nilpotent.
+\end{theorem}
+
+\begin{proof}
+Suppose first that ${}_R M$ is artinian, and let $S=\operatorname{End}({}_R
+M)$. Since $M_S$ is faithful, each right annihilator of $S$ has the form
+$r_S(K)$ for some submodule $K\le {}_R M$. Since ${}_R M$ is artinian, $S$
+satisfies the maximum condition for right annihilators (24.3). Let $I$ be a
+nil one-sided ideal of $S$. Let $\mathcal{C}$ be the set of all first terms
+$s_1$ of sequences $s_1,s_2,\ldots$ in $I$ such that the products
+$s_1,s_2s_1,\ldots$ are all nonzero. By Proposition~\ref{prop:29.1}, it is
+enough to prove that $\mathcal{C}=0$. Suppose on the contrary that
+$\mathcal{C}\neq 0$. Since ${}_R M$ is artinian, there is
+$s_1\in\mathcal{C}$ for which $Ms_1$ is minimal in
+$\{Ms\mid s\in\mathcal{C}\}$. Then $\mathcal{C}s_1\cap\mathcal{C}\neq 0$,
+so there is $s_2\in\mathcal{C}$ for which $Ms_2$ is minimal in
+$\{Ms_1 s\mid s\in\mathcal{C}\}$. Notice that $Ms_2s_1=Ms_1$. Continuing by
+induction gives a sequence $s_1,s_2,\ldots$ in $\mathcal{C}$ such that for
+each $n$, the space $Ms_n$ is minimal in
+\[
+  \{Ms_1s_{n-1}\cdots s_1 s\mid s\in\mathcal{C}\}.
+\]
+In particular, if $n\geq m$, then $Ms_ns_{n-1}\cdots s_m=Ms_m$.
+
+For each $n$, set
+\[
+  p_n=s_1+s_2s_1+\cdots+s_ns_{n-1}\cdots s_1.
+\]
+Then $Mp_n=Ms_1=Mp_m$ for all $m$ and $n$. Given $n$ and $x\in M$, there is
+$x'\in M$ with $x'p_{n+1}=xp_n$. Thus $x=x-x'p_{n+1}+xp_n$? Clearing
+denominators gives
+\[
+  M=\ker p_n+\operatorname{Im}s_{n+1}.
+\]
+If $n\geq m$ and $s_m p_n\neq 0$, then for every $k\geq m$ the equality
+$Ms_k\cdots s_mp_n=Ms_mp_n$ holds, so
+$s_k\cdots s_mp_ns_n\cdots s_m\cdots s_1=s_k\cdots s_mp_n\neq 0$. The
+minimality of $Ms_m$ then implies $Ms_ms_n\cdots s_m=Ms_m\neq 0$, which
+contradicts the nilpotence of $s_n\cdots s_m$. Therefore $s_m p_n=0$ for
+$n\geq m$, that is,
+\[
+  \ker p_n\supseteq\operatorname{Im}s_m\qquad(n\geq m).
+\]
+Using modularity (2.5), one obtains by induction
+\[
+  \ker p_n=\bigoplus_{m=1}^{n}\operatorname{Im}s_m.
+\]
+Since ${}_R M$ is artinian, there is $n$ with
+$\sum_{m=1}^{n}\ker p_m\le\ker p_{n+1}$. But by the inclusion above,
+$\ker p_{n+1}\supseteq\sum_{m=1}^{n}\operatorname{Im}s_m$, which forces
+$\ker p_{n+1}=M$, a contradiction. The proof for noetherian ${}_R M$ is dual
+and is omitted.
+\end{proof}
+
+\begin{corollary}
+\label{cor:29.3}
+Every module of finite length has a semi-primary endomorphism ring.
+\end{corollary}
+
+\begin{proof}
+Let ${}_R M$ have finite length $n$, and let $S=\operatorname{End}({}_R M)$.
+By (12.8), (12.9), and Theorem~\ref{thm:27.6}, $S$ is semi-perfect. By
+Theorem~\ref{thm:29.2}, it is enough to show that $J(S)$ is nil. Let
+$a\in J(S)$. Fitting's lemma (11.7) gives
+\[
+  M=\operatorname{Im}a^n\oplus\ker a^n.
+\]
+The restriction of $a^n$ to $\operatorname{Im}a^n$ is an automorphism, so
+there is $s\in S$ with $sa^n$ equal to the identity on
+$\operatorname{Im}a^n$. Since $1_M-sa$ is invertible in $S$ (15.3), we get
+\[
+  \operatorname{Im}a^n\le\ker(1_M-sa)=0.
+\]
+Thus $a^n=0$ and $J(S)$ is nil.
+\end{proof}
+
+To study decompositions of direct sums of copies of a finitely generated
+module, we show next that such direct sums behave like free modules over the
+endomorphism ring.
+
+\begin{lemma}
+\label{lem:29.4}
+Let $M$ be a finitely generated left $R$-module with endomorphism ring
+$S=\operatorname{End}({}_R M)$. Let ${}_S\mathbf{P}$ denote the category of
+projective left $S$-modules, and let $\mathcal{M}_S$ denote the category of
+direct summands of direct sums of copies of $M$. Then the functors
+\[
+  M\otimes_S - \colon {}_S\mathbf{P}\longrightarrow\mathcal{M}_S,
+  \qquad
+  \operatorname{Hom}_R(M,-)\colon \mathcal{M}_S\longrightarrow{}_S\mathbf{P}
+\]
+are inverse category equivalences.
+\end{lemma}
+
+\begin{proof}
+The functors $(M\otimes_S-)$ and $\operatorname{Hom}_R(M,-)$ preserve direct
+sums (19.10 and Exercise (16.3)), so they define functors between the stated
+categories. For instance, a split exact sequence
+\[
+  0\to N\xrightarrow{\;\oplus\;}M^{(\Lambda)}
+  \xrightarrow{\;\oplus\;}N'\to 0
+\]
+goes to the split exact sequence
+\[
+  0\to\operatorname{Hom}_R(M,N)\xrightarrow{\;\oplus\;}
+  \operatorname{Hom}_R(M,M^{(\Lambda)})\xrightarrow{\;\oplus\;}
+  \operatorname{Hom}_R(M,N')\to 0
+\]
+(16.2), whose middle term is isomorphic to $S^{(\Lambda)}$. For each
+$N\in\mathcal{M}_S$, define
+\[
+  \eta_N\colon M\otimes_S\operatorname{Hom}_R(M,N)\to N,\qquad
+  m\otimes y\mapsto y(m).
+\]
+This is a natural transformation
+$\eta\colon M\otimes_S\operatorname{Hom}_R(M,-)\to 1_{\mathcal{M}_S}$.
+Since ${}_R M$ is finitely generated, the functor
+$M\otimes_S\operatorname{Hom}_R(M,-)$ preserves direct sums (19.10 and
+Exercise (16.3)). It is therefore enough to check that $\eta_M$ is an
+isomorphism (Exercise (20.17)). This follows from (19.6), because
+$\operatorname{Hom}_R(M_S,M)=S$. On the other hand, for each projective
+module $P\in{}_S\mathbf{P}$, define
+\[
+  \nu_P\colon P\to\operatorname{Hom}_R(M,(M\oplus_S P)),\qquad
+  \nu_P(p)\colon m\mapsto m\otimes p.
+\]
+This gives a natural isomorphism
+\[
+  \nu\colon 1_{\mathbf{P}}\to
+  \operatorname{Hom}_R(M,(M\otimes_S-)),
+\]
+since $\nu_{S}$ is the canonical isomorphism
+$S\to\operatorname{Hom}_R(M,M\otimes_S S)$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:29.5}
+Let $M$ be a finitely generated left $R$-module. Then the following are
+equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $M^{(A)}$ has a decomposition that complements direct summands for
+        every set $A$;
+  \item $M^{(\mathbb{N})}$ has a decomposition that complements direct
+        summands;
+  \item $\operatorname{End}({}_R M)$ is left perfect.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under the equivalence of Lemma~\ref{lem:29.4}, $M^{(A)}$ corresponds to the
+free left $S$-module $S^{(A)}$. Moreover, if $N$ corresponds to $P$ under
+such an equivalence, then $N$ has a decomposition that complements direct
+summands if and only if $P$ does (Exercise (21.11.2)). Thus
+Theorem~\ref{thm:28.14} gives the equivalence of (a), (b), and (c).
+\end{proof}
+
+\begin{corollary}
+\label{cor:29.6}
+Let $M=\bigoplus_{\alpha\in A}M_\alpha$ be an indecomposable decomposition
+such that each term has finite length and the modules $M_\alpha$ represent
+only finitely many isomorphism classes. Then this decomposition complements
+direct summands.
+\end{corollary}
+
+\begin{proof}
+If each $M_\alpha$ is isomorphic to one of $M'_1,\ldots,M'_n$, then $M$ is
+isomorphic to a direct summand of
+\[
+  (M'_1\oplus\cdots\oplus M'_n)^{(A)}.
+\]
+The module $M'_1\oplus\cdots\oplus M'_n$ has a perfect, indeed semi-primary,
+endomorphism ring by Corollary~\ref{cor:29.3}. Thus the corollary follows
+from Theorem~\ref{thm:29.5} and (12.3).
+\end{proof}
+
+Every module over a semisimple ring has a decomposition that complements
+direct summands. In this chapter we also saw the following result. Every
+injective and every projective left $R$-module has a decomposition that
+complements direct summands if and only if $R$ is left artinian
+(Corollary~\ref{cor:28.15}). A ring $R$ is of \emph{finite module type} when
+there are $R$-modules $M_1,\ldots,M_n$ of finite length such that every
+$R$-module is isomorphic to a direct sum of copies of the $M_i$. By
+Corollary~\ref{cor:29.6}, every module over a ring of finite module type has
+a decomposition that complements direct summands. Such a ring need not be
+semisimple (Exercise~\ref{exer:29.5}).
+
+\begin{exercise}
+\label{exer:29.1}
+Prove that if ${}_R E$ is injective and noetherian, then
+$S=\operatorname{End}({}_R E)$ is semi-primary. Hint: by
+Exercise~\ref{exer:27.3}, $S$ is semi-perfect; then use (18.20) and
+Theorem~\ref{thm:29.2}.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:29.2}
+Let $R$ satisfy the maximum condition for left annihilators and the maximum
+condition for right annihilators. Prove that every nil one-sided ideal of $R$
+is nilpotent. Hint: there is $n$ such that every chain of annihilators has
+length at most $n$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:29.3}
+Prove that the left perfect ring of Exercise~\ref{exer:28.2} has the maximum
+condition for right annihilators, but that not every left T-nilpotent ideal
+in it is nilpotent.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:29.4}
+Let $R$ be the polynomial ring over $\mathbb{Z}/2\mathbb{Z}$ in countably
+many indeterminates $x_1,x_2,\ldots$. Let $J$ be the ideal generated by
+$\{x_i^2\mid i\geq 1\}$. Prove that $S=R/J$ has a non-nilpotent ideal $J$
+each element of which is nilpotent of nilpotency index $2$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:29.5}
+Let $R$ be the ring of upper triangular $2\times2$ matrices over a field, and
+let
+\[
+  e=\begin{bmatrix}1&0\\0&0\end{bmatrix}\in R.
+\]
+Prove that every left $R$-module $M$ has a decomposition $M=E\oplus S$ with
+$E\cong Re^{(A)}$ and $S$ semisimple. Conclude that $R$ is a non-semisimple
+ring of finite module type. Hint: consider a maximal independent subset of
+$\{Rex\mid x\in M,\ J(R)ex\neq 0\}$.
+\end{exercise}
+
+\paragraph{Selected answers.}
+\begin{itemize}
+  \item \ref{exer:29.2}: any descending chain of right annihilators in $R$
+        has length at most $n$. If $I$ is a nil one-sided ideal that is not
+        nilpotent, the proof of Proposition~\ref{prop:29.1} produces a
+        strictly decreasing sequence of right annihilators of length $n+2$.
+  \item \ref{exer:29.4}: in $S$, the ideal $J$ is generated by the images of
+        $x_i^2$. Every element of $J$ has square zero because the
+        characteristic is $2$ and $x_ix_j$ terms vanish in
+        $(x_i^2+\cdots+x_m^2)^2$. But $J$ is not nilpotent: the product of
+        $x_1^2,x_2^2,\ldots,x_n^2$ is nonzero for every $n$.
+  \item \ref{exer:29.5}: the simple modules of the upper triangular matrix
+        ring are the two one-dimensional modules. The module $Re$ is
+        projective and has a simple socle, and every module splits into a
+        direct sum of copies of $Re$ and semisimple summands.
+\end{itemize}
+
+\section*{Notes}
+\label{sec:7.notes}
+
+The Faith--Walker theorems of Section~\ref{sec:25} are from Faith's paper on
+injective modules over noetherian rings. A second source is the
+Faith--Walker description of noetherian rings by direct sums of small
+injectives. The decomposition theorem for direct sums of countably generated
+modules with local endomorphism rings is due to Crawley, J\'onsson, and
+Warfield. It extends Kaplansky's theorem on projective modules over local
+rings. Bass introduced
+perfect rings and proved Theorem~\ref{thm:28.4}. The Small--Fisher theorem on
+nil ideals of endomorphism rings of artinian or noetherian modules appears in
+Section~\ref{sec:29}. The reader may consult Anderson and Fuller
+\cite[Chapter 7]{modules} for references and further results.

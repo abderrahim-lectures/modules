@@ -1,0 +1,3597 @@
+\chapter{Rings, Modules and Homomorphisms}
+\label{chap:1}
+
+This chapter starts the study of rings and their modules. A ring acts on an
+abelian group in the same way that a field acts on a vector space. Each such
+action is called a module. Modules generalize vector spaces and abelian
+groups. They also give a natural way to study a ring through its
+representations. We follow Anderson and Fuller \cite[Chapter 1]{modules}.
+
+Section~\ref{sec:1.1} reviews rings, ideals and ring homomorphisms. It also
+lists the examples that we use later. Section~\ref{sec:1.2} introduces
+modules and submodules. Section~\ref{sec:1.3} studies homomorphisms of
+modules, exact sequences and the isomorphism theorems.
+Section~\ref{sec:1.4} presents categories of modules and endomorphism
+rings.
+
+Throughout, a ring is associative and has a multiplicative identity $1$.
+All rings are unital unless we say otherwise. All modules are left modules
+unless we name the side.
+
+\section{Rings and ring homomorphisms}
+\label{sec:1.1}
+
+The integers $\mathbb{Z}$ form a ring under the usual addition and
+multiplication. The integers modulo $n$ form a ring $\mathbb{Z}_n$ for each
+$n \ge 1$. The ring $M_2(\mathbb{Q})$ of $2 \times 2$ matrices with rational
+entries is a ring that is not commutative. These examples suggest the axioms
+for a general ring.
+
+\subsection*{Rings and subrings}
+
+\begin{definition}[Ring]
+\label{def:ring}
+A \emph{ring} is a system $(R, +, \cdot, 0, 1)$ with a set $R$, two binary
+operations $+$ and $\cdot$, and elements $0, 1 \in R$. It satisfies three
+conditions. First, $(R, +, 0)$ is an abelian group. Second, $(R, \cdot, 1)$
+is a monoid. Third, multiplication distributes over addition on both sides.
+A ring is \emph{commutative} when its multiplication is commutative.
+\end{definition}
+
+We often write $ab$ for $a \cdot b$. We also write $1_R$ and $1_S$ for the
+identities of rings $R$ and $S$ when we need to distinguish them. A ring
+without an identity can be embedded in a ring with an identity; see
+Exercise~\ref{exer:1.1}.
+
+Let $R$ be a ring. An element $a \in R$ is \emph{has the left cancellation property} when
+$ax = ay$ implies $x = y$ for all $x, y \in R$. It has a nonzero right
+annihilator when $ab = 0$ for some $b \ne 0$. It is \emph{left invertible} when
+there is an element $a' \in R$ with $a' a = 1$. The right versions and the
+two-sided versions have the obvious meanings.
+
+An \emph{integral domain} is a ring in which every nonzero element has the
+cancellation property. Equivalently, it has no nonzero elements with
+product zero. An integral
+domain need not be commutative. A \emph{division ring} is a ring in which
+every nonzero element is invertible. Every division ring is an integral
+domain. A commutative division ring is a \emph{field}.
+
+The ring $\mathbb{Z}$ is an integral domain. The field $\mathbb{Q}$ is its
+field of fractions. Every commutative integral domain has a field of
+fractions, built in the same way.
+
+\begin{definition}[Subring]
+\label{def:subring}
+Let $R$ and $S$ be rings. We say that $S$ is a \emph{subring} of $R$ when
+$S \subseteq R$, the set $S$ is a subgroup of $(R, +)$, and $S$ is a submonoid
+of $(R, \cdot)$. In particular, $S$ contains $1_R$. We also call $R$ an
+\emph{overring} of $S$, and we write $S \le R$.
+\end{definition}
+
+For example, the constant functions form a field inside the ring of all
+continuous functions $\mathbb{R} \to \mathbb{R}$. The integers form a
+subring of the rational numbers. Every subring of an integral domain is again an
+integral domain. A larger ring that contains an integral domain need not be one. For
+instance, the ring of continuous functions $\mathbb{R} \to \mathbb{R}$ has
+nonzero elements with product zero.
+
+\subsection*{Ring homomorphisms}
+
+We require all ring homomorphisms to preserve the identities. This choice
+keeps the theory simple.
+
+\begin{definition}[Ring homomorphism]
+\label{def:ring-hom}
+Let $R$ and $S$ be rings. A function $\varphi \colon R \to S$ is a
+\emph{ring homomorphism} when
+\[
+  \varphi(a + b) = \varphi(a) + \varphi(b),\qquad
+  \varphi(ab) = \varphi(a)\varphi(b),\qquad
+  \varphi(1_R) = 1_S
+\]
+for all $a, b \in R$.
+\end{definition}
+
+For example, the map $n \mapsto n + m\mathbb{Z}$ is a ring homomorphism from
+$\mathbb{Z}$ to $\mathbb{Z}_m$. The map $a + bi \mapsto a - bi$ is a ring
+homomorphism from $\mathbb{C}$ to itself.
+
+The composition of two ring homomorphisms is a ring homomorphism. The
+identity map $1_R \colon R \to R$ is a ring homomorphism. A bijective ring
+homomorphism is a \emph{ring isomorphism}. If it exists, we write
+$R \cong S$.
+
+We now state the first basic criterion for an isomorphism.
+
+\begin{proposition}
+\label{prop:ring-iso-inverse}
+Let $R$ and $S$ be rings and let $\varphi \colon R \to S$ be a ring
+homomorphism. Then $\varphi$ is an isomorphism if and only if there are
+functions $\psi, \psi' \colon S \to R$ such that
+\[
+  \psi \circ \varphi = 1_R \qquad\text{and}\qquad
+  \varphi \circ \psi' = 1_S.
+\]
+If these conditions hold, then $\psi = \psi'$ is a ring isomorphism.
+\end{proposition}
+
+\lean{ModulesBook.Chapter1.ringHom_bijective_iff_isIso}
+\leancaption{Lean proof of Proposition~\ref{prop:ring-iso-inverse} (a bijective ring homomorphism has an inverse ring homomorphism)}
+\begin{leancode}
+-- Lean proof: a bijective ring homomorphism has an inverse ring homomorphism.
+import Mathlib.Algebra.Ring.Equiv
+namespace ModulesBook.Chapter1
+universe u
+
+/-- Proposition 1.1: a ring homomorphism is bijective if and only if it
+has a two-sided inverse ring homomorphism. -/
+theorem ringHom_bijective_iff_isIso {R S : Type u} [Ring R] [Ring S]
+    (f : R →+* S) :
+    Function.Bijective f ↔
+      ∃ g : S →+* R, g.comp f = RingHom.id R ∧ f.comp g = RingHom.id S := by
+  constructor
+  · intro hf
+    let e : R ≃+* S := RingEquiv.ofBijective f hf
+    refine ⟨e.symm.toRingHom, ?_, ?_⟩
+    · ext x
+      exact e.symm_apply_apply x
+    · ext y
+      exact e.apply_symm_apply y
+  · rintro ⟨g, hgf, hfg⟩
+    have hleft : ∀ x : R, g (f x) = x := by
+      intro x
+      have hx := RingHom.congr_fun hgf x
+      simpa only [RingHom.comp_apply, RingHom.id_apply] using hx
+    have hright : ∀ y : S, f (g y) = y := by
+      intro y
+      have hy := RingHom.congr_fun hfg y
+      simpa only [RingHom.comp_apply, RingHom.id_apply] using hy
+    constructor
+    · intro x y hxy
+      rw [← hleft x, ← hleft y, hxy]
+    · intro y
+      exact ⟨g y, hright y⟩
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+\begin{proof}
+Suppose first that $\varphi$ is an isomorphism, so it is a bijection. Let
+$\psi \colon S \to R$ be its inverse function. Then
+$\psi \circ \varphi = 1_R$ and $\varphi \circ \psi = 1_S$. We check that
+$\psi$ is a ring homomorphism. Let $s, s' \in S$. Then
+\[
+  \varphi(\psi(ss')) = ss' = \varphi(\psi(s))\varphi(\psi(s'))
+  = \varphi(\psi(s)\psi(s')).
+\]
+Since $\varphi$ is injective, we get $\psi(ss') = \psi(s)\psi(s')$. The
+same argument shows that $\psi(s + s') = \psi(s) + \psi(s')$. Also
+$\varphi(\psi(1_S)) = 1_S = \varphi(1_R)$, so $\psi(1_S) = 1_R$. Thus
+$\psi$ is a ring isomorphism.
+
+Conversely, suppose functions $\psi, \psi'$ exist as in the statement. The
+equality $\psi \circ \varphi = 1_R$ shows that $\varphi$ is injective. The
+equality $\varphi \circ \psi' = 1_S$ shows that $\varphi$ is onto.
+Hence $\varphi$ is an isomorphism. Now let $s \in S$. Then
+\[
+  \psi(s) = \psi(\varphi(\psi'(s))) = (\psi \circ \varphi)(\psi'(s))
+  = \psi'(s).
+\]
+So $\psi = \psi'$.
+\end{proof}
+
+Subrings behave well under ring homomorphisms, as the next result says.
+
+\begin{proposition}
+\label{prop:subring-image-pre-image}
+Let $R$ and $S$ be rings and let $\varphi \colon R \to S$ be a ring
+homomorphism. For each subring $R' \le R$, its image $\varphi(R')$ is a
+subring of $S$, and the restriction $\varphi|_{R'} \colon R' \to
+\varphi(R')$ is a ring homomorphism that is onto. For each subring
+$S' \le S$, its pre-image $\varphi^{-1}(S')$ is a subring of $R$, and the
+restriction $\varphi|_{\varphi^{-1}(S')}$ is a ring homomorphism.
+\end{proposition}
+
+\lean{ModulesBook.Chapter1.image_subring_of_ringHom}
+\lean{ModulesBook.Chapter1.preimage_subring_of_ringHom}
+\leancaption{Lean proof of Proposition~\ref{prop:subring-image-pre-image} (images and preimages of subrings)}
+\begin{leancode}
+-- Lean proof: images and preimages of subrings under a ring homomorphism.
+import Mathlib.Algebra.Ring.Subring.Basic
+namespace ModulesBook.Chapter1
+universe u
+
+/-- Proposition 1.2 (images): the image of a subring under a ring
+homomorphism is a subring of the target ring. -/
+theorem image_subring_of_ringHom {R S : Type u} [Ring R] [Ring S]
+    (f : R →+* S) (R' : Subring R) :
+    ∃ S' : Subring S, (S' : Set S) = f '' (R' : Set R) :=
+  ⟨R'.map f, Subring.coe_map f R'⟩
+
+/-- Proposition 1.2 (preimages): the preimage of a subring under a ring
+homomorphism is a subring of the source ring. -/
+theorem preimage_subring_of_ringHom {R S : Type u} [Ring R] [Ring S]
+    (f : R →+* S) (S' : Subring S) :
+    ∃ R' : Subring R, (R' : Set R) = f ⁻¹' (S' : Set S) :=
+  ⟨S'.comap f, Subring.coe_comap S' f⟩
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+\begin{proof}
+Let $R' \le R$. The image $\varphi(R')$ contains $1_S = \varphi(1_R)$.
+It is closed under addition, multiplication and additive inverse elements because
+$\varphi$ preserves these operations. So it is a subring of $S$. The map
+$\varphi|_{R'}$ is a ring homomorphism because its domain is a subring of
+$R$ and $\varphi$ preserves the operations. It is onto by definition
+of the image.
+
+Let $S' \le S$. The pre-image $\varphi^{-1}(S')$ contains $1_R$ because
+$\varphi(1_R) = 1_S \in S'$. If $a, b \in \varphi^{-1}(S')$, then
+$\varphi(a + b) = \varphi(a) + \varphi(b) \in S'$ and
+$\varphi(ab) = \varphi(a)\varphi(b) \in S'$. Also
+$\varphi(-a) = -\varphi(a) \in S'$. So the pre-image is a subring of $R$.
+The restriction of $\varphi$ to it is a ring homomorphism.
+\end{proof}
+
+\subsection*{Ideals and factor rings}
+
+Like structure preserving maps in general, ring homomorphisms are controlled
+by equivalence relation relations. For rings, these relations come from ideals.
+
+\begin{definition}[Ideal and simple ring]
+\label{def:ideal}
+A subset $I$ of a ring $R$ is a \emph{two-sided ideal} when $I$ is an
+additive subgroup of $R$ and $axb \in I$ for all $x \in I$ and all
+$a, b \in R$. The ideals $\{0\}$ and $R$ are the \emph{trivial ideals}. An
+ideal different from $R$ is \emph{proper}. The ideal $\{0\}$ is also written
+$0$. A ring $R$ is \emph{simple} when its only ideals are $0$ and $R$.
+\end{definition}
+
+For example, $n\mathbb{Z} = \{an \mid a \in \mathbb{Z}\}$ is an ideal of
+$\mathbb{Z}$ for each $n \ge 0$. Every division ring is simple. Every
+commutative simple ring is a field. Simple rings need not be division rings,
+and division rings need not be commutative; the Hamilton ring in
+Exercise~\ref{exer:1.6} give an example. Also, every finite division ring is
+a field by Wedderburn's theorem. Consequently, every finite integral domain
+is a field.
+
+An ideal $I$ is all of $R$ exactly when $1 \in I$. Indeed, if $1 \in I$,
+then $a = a \cdot 1 \cdot 1 \in I$ for each $a \in R$. If $a \in R$ has a
+left inverse $a'$, then $1 = a'a1 \in I$ whenever $a \in I$. So an ideal
+that contains a left invertible element equals $R$.
+
+The ideals of a ring form a complete lattice under inclusion. We call it the
+\emph{ideal lattice} of $R$. We prove its basic properties later in
+Proposition~\ref{prop:submodule-lattice}.
+
+Let $\varphi \colon R \to S$ be a ring homomorphism. Its image and kernel are
+\[
+  \operatorname{Im}\varphi = \{\varphi(x) \mid x \in R\},\qquad
+  \operatorname{Ker}\varphi = \{x \in R \mid \varphi(x) = 0\}.
+\]
+By Proposition~\ref{prop:subring-image-pre-image}, the image is a subring of
+$S$. The kernel is a proper ideal of $R$. The kernel determines the classes
+of the homomorphism because
+\[
+  \varphi(a) = \varphi(b) \iff a - b \in \operatorname{Ker}\varphi.
+\]
+
+\begin{proposition}
+\label{prop:ring-surj-inj}
+Let $R$ and $S$ be rings and let $\varphi \colon R \to S$ be a ring
+homomorphism. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\varphi$ is onto $S$ if and only if $\operatorname{Im}\varphi = S$;
+  \item $\varphi$ is injective if and only if $\operatorname{Ker}\varphi = 0$.
+\end{enumerate}
+\end{proposition}
+
+\lean{ModulesBook.Chapter1.ringHom_injective_iff_ker_eq_bot}
+\leancaption{Lean proof of Proposition~\ref{prop:ring-surj-inj}(2) (a ring homomorphism is injective if and only if its kernel is zero)}
+\begin{leancode}
+-- Lean proof: a ring homomorphism is injective iff its kernel is zero.
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+namespace ModulesBook.Chapter1
+universe u
+
+/-- Proposition 1.3 (2): a ring homomorphism is injective if and only if
+its kernel is the zero ideal. -/
+theorem ringHom_injective_iff_ker_eq_bot {R S : Type u} [Ring R] [Ring S]
+    (f : R →+* S) :
+    Function.Injective f ↔ RingHom.ker f = ⊥ :=
+  RingHom.injective_iff_ker_eq_bot f
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+\begin{proof}
+Part (1) is the definition of being onto. For part (2), assume that
+$\varphi$ is injective and let $x \in \operatorname{Ker}\varphi$. Then
+$\varphi(x) = 0 = \varphi(0)$, so $x = 0$. Hence
+$\operatorname{Ker}\varphi = 0$. Conversely, suppose that
+$\operatorname{Ker}\varphi = 0$ and that $\varphi(x) = \varphi(y)$. Then
+$\varphi(x - y) = 0$, so $x - y \in \operatorname{Ker}\varphi$. Thus
+$x - y = 0$, and $x = y$.
+\end{proof}
+
+The next theorem is the ring version of the factor theorem.
+
+\begin{theorem}[Factor theorem for rings]
+\label{thm:ring-factor}
+Let $R$, $S$ and $S'$ be rings. Let $\varphi \colon R \to S$ and
+$\varphi' \colon R \to S'$ be ring homomorphisms with $\varphi'$ onto.
+Put $K = \operatorname{Ker}\varphi$ and $K' = \operatorname{Ker}\varphi'$.
+If $K' \subseteq K$, then there is a unique ring homomorphism
+$\psi \colon S' \to S$ such that $\psi \circ \varphi' = \varphi$.
+Moreover, $\psi$ is injective if and only if $K = K'$.
+\end{theorem}
+
+\lean{ModulesBook.Chapter1.ringFactorTheorem}
+\leancaption{Lean proof of Theorem~\ref{thm:ring-factor} (the factor theorem for rings)}
+\begin{leancode}
+-- Lean proof: the factor theorem for rings.
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+namespace ModulesBook.Chapter1
+universe u
+
+/-- Theorem 1.4 (the factor theorem for rings): a ring homomorphism with
+surjective comparison map factors uniquely through the comparison map when
+the kernel is contained in the kernel of the homomorphism. -/
+theorem ringFactorTheorem {R S S' : Type u} [Ring R] [Ring S] [Ring S']
+    (f : R →+* S) (f' : R →+* S') (hf' : Function.Surjective f')
+    (hker : RingHom.ker f' ≤ RingHom.ker f) :
+    ∃! ψ : S' →+* S, ψ.comp f' = f := by
+  let ψ : S' →+* S := (RingHom.liftOfSurjective (f := f') hf') ⟨f, hker⟩
+  refine ⟨ψ, ?_, ?_⟩
+  · exact RingHom.liftOfSurjective_comp (f := f') hf' ⟨f, hker⟩
+  · intro φ hφ
+    exact RingHom.eq_liftOfSurjective (f := f') hf' f hker φ hφ
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+\begin{proof}
+Assume that $K' \subseteq K$. Let $x', y' \in S'$. Since $\varphi'$ is
+onto, there are $x, y \in R$ with $\varphi'(x) = x'$ and
+$\varphi'(y) = y'$. Suppose that $x' = y'$. Then
+\[
+  \varphi'(x - y) = \varphi'(x) - \varphi'(y) = x' - y' = 0.
+\]
+So $x - y \in K' \subseteq K$, and hence $\varphi(x - y) = 0$. Thus
+$\varphi(x) = \varphi(y)$. This shows that there is a well defined function
+$\psi \colon S' \to S$ with $\psi(\varphi'(x)) = \varphi(x)$ for all
+$x \in R$.
+
+We check that $\psi$ is a ring homomorphism. For $x, y \in R$,
+\[
+  \psi(x' + y') = \psi(\varphi'(x) + \varphi'(y)) = \psi(\varphi'(x + y))
+  = \varphi(x + y) = \varphi(x) + \varphi(y) = \psi(x') + \psi(y').
+\]
+The same computation works for multiplication, and
+$\psi(\varphi'(1_R)) = \varphi(1_R) = 1_S$. So $\psi$ is a ring
+homomorphism.
+
+The equality $\psi \circ \varphi' = \varphi$ holds by construction. Since
+$\varphi'$ is onto, a homomorphism $\psi$ with this property is
+unique. Finally, Proposition~\ref{prop:ring-surj-inj} gives that $\psi$ is
+injective if and only if $\operatorname{Ker}\psi = 0$. Also
+\[
+  \operatorname{Ker}\psi = \varphi'(K),
+\]
+so $\operatorname{Ker}\psi = 0$ exactly when $K \subseteq K'$. Together with
+$K' \subseteq K$, this means $K = K'$.
+\end{proof}
+
+Let $I$ be a proper ideal of $R$. The relation
+\[
+  a \equiv b \pmod I \iff a - b \in I
+\]
+is an equivalence relation on $R$ that respects addition and multiplication. The class of $a$ is
+$a + I = \{a + x \mid x \in I\}$. The set $R/I$ of all classes is a ring
+under
+\[
+  (a + I) + (b + I) = (a + b) + I,\qquad
+  (a + I)(b + I) = (ab) + I,
+\]
+with identities $0 + I$ and $1 + I$. We call $R/I$ the \emph{factor ring} of
+$R$ modulo $I$. The natural map $\pi_I \colon R \to R/I$ given by
+$\pi_I(a) = a + I$ is a ring homomorphism that is onto with kernel $I$.
+
+\begin{corollary}
+\label{cor:ring-first-iso}
+Let $R$ and $S$ be rings and let $\varphi \colon R \to S$ be a
+ring homomorphism that is onto with kernel $K = \operatorname{Ker}\varphi$. Then there is
+a unique isomorphism $\psi \colon R/K \to S$ such that
+$\psi \circ \pi_K = \varphi$.
+\end{corollary}
+
+\lean{ModulesBook.Chapter1.ring_firstIso}
+\leancaption{Lean proof of Corollary~\ref{cor:ring-first-iso} (the first isomorphism theorem for rings)}
+\begin{leancode}
+-- Lean proof: the first isomorphism theorem for rings.
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+namespace ModulesBook.Chapter1
+universe u
+
+/-- Corollary 1.5 (the first isomorphism theorem for rings): a surjective
+ring homomorphism induces an isomorphism from the factor ring by its kernel
+onto its target. -/
+theorem ring_firstIso {R S : Type u} [Ring R] [Ring S]
+    (f : R →+* S) (hf : Function.Surjective f) :
+    ∃ e : (R ⧸ RingHom.ker f) ≃+* S,
+      ∀ x : R, e (Ideal.Quotient.mk _ x) = f x :=
+  ⟨f.quotientKerEquivOfSurjective hf,
+    fun x => f.quotientKerEquivOfSurjective_apply_mk hf x⟩
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+\begin{proof}
+Apply Theorem~\ref{thm:ring-factor} to $\pi_K \colon R \to R/K$ and
+$\varphi \colon R \to S$. The map $\pi_K$ is onto with kernel $K$.
+The kernel of $\varphi$ is also $K$. So we get a unique ring homomorphism
+$\psi \colon R/K \to S$ with $\psi \circ \pi_K = \varphi$. The theorem also
+says that $\psi$ is injective because the two kernels are equal. The map
+$\psi$ is onto because $\varphi$ is onto. Hence $\psi$ is an
+isomorphism.
+\end{proof}
+
+A ring $R$ is simple if and only if every ring homomorphism from $R$ to a
+ring is injective. This follows from the factor theorem and
+Corollary~\ref{cor:ring-first-iso}.
+
+\subsection*{Some special rings and constructions}
+
+We collect several examples and constructions that we use later.
+
+\begin{example}[The integers and residue rings]
+\label{ex:integers}
+We write $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$ for the
+integers, the rational numbers, the reals and the complex numbers with their usual
+ring structures. They are commutative integral domains, and $\mathbb{Q}$,
+$\mathbb{R}$ and $\mathbb{C}$ are fields. Every ideal of $\mathbb{Z}$ has
+the form $\mathbb{Z}n$ for a unique $n \ge 0$. For $n \ge 1$, let $[a]_n$
+be the least positive remainder of $a$ modulo $n$. This is the unique
+element of $\{0, 1, \dots, n - 1\}$ in the class $a + \mathbb{Z}n$. The
+set $\mathbb{Z}_n$ is a ring under addition and multiplication modulo $n$.
+The map $r_n \colon \mathbb{Z} \to \mathbb{Z}_n$, $a \mapsto [a]_n$, is a
+ring homomorphism that is onto with kernel $\mathbb{Z}n$. Thus
+$\mathbb{Z}_n \cong \mathbb{Z}/\mathbb{Z}n$ by
+Corollary~\ref{cor:ring-first-iso}.
+\end{example}
+
+\begin{example}[Polynomial rings]
+\label{ex:polynomial-rings}
+Let $R$ be a ring. We write $R[X_1, \dots, X_n]$ for the ring of all
+polynomials over $R$ in the commuting variables $X_1, \dots, X_n$. The
+constant polynomials form a subring that is isomorphic to $R$. We identify
+$R$ with this subring. Then
+\[
+  R[X_1][X_2]\cdots[X_n] = R[X_1, X_2, \dots, X_n].
+\]
+The formal definition of polynomial rings appears in
+Exercise~\ref{exer:1.16}. The basic properties of the evaluation map are in
+Exercise~\ref{exer:1.17}.
+\end{example}
+
+\begin{example}[Products and function rings]
+\label{ex:products-function-rings}
+Let $(R_\alpha)_{\alpha \in A}$ be a non-empty indexed set of rings and let
+\[
+  R = \prod_{\alpha \in A} R_\alpha
+\]
+be the Cartesian product of the underlying sets. Define operations
+in each coordinate by
+\[
+  (r + s)(\alpha) = r(\alpha) + s(\alpha),\qquad
+  (rs)(\alpha) = r(\alpha)s(\alpha)
+\]
+for $r, s \in R$ and $\alpha \in A$. Then $R$ is a ring with identities
+$0(\alpha) = 0$ and $1(\alpha) = 1$. It is the \emph{Cartesian product} of
+the rings $(R_\alpha)_{\alpha \in A}$. The canonical projections
+$\pi_\alpha \colon R \to R_\alpha$ are ring homomorphisms that are onto. The
+canonical injections $\iota_\alpha \colon R_\alpha \to R$ preserve addition
+and multiplication. When $A$ has at least two elements, they do not
+preserve the identity, so they are not ring homomorphisms.
+
+A special case is a function ring. Let $A$ be a non-empty set and let $R$ be
+a ring. Let $R^A$ be the set of all functions $A \to R$. Pointwise
+addition and multiplication make $R^A$ a ring. Its identities are the
+constant functions $0$ and $1$. This is the product of copies of $R$ indexed
+by $A$.
+\end{example}
+
+\begin{definition}[Subring generated by a set]
+\label{def:generated-subring}
+Let $R$ be a ring and let $A \subseteq R$. The intersection of all subrings
+of $R$ that contain $A$ is a subring of $R$. We call it the \emph{subring
+of $R$ generated by $A$}.
+\end{definition}
+
+The subring generated by $A$ is the smallest subring of $R$ that contains
+$A$. For example, $0$, $\{0\}$ and $\{1\}$ all generate the same subring in
+any ring $R$. Also, $\{0\}$ and $\{1\}$ generate the subring that is the
+image of the unique ring homomorphism $\mathbb{Z} \to R$. This subring is
+therefore isomorphic to a factor ring of $\mathbb{Z}$.
+
+\begin{definition}[Center]
+\label{def:center}
+The \emph{center} of a ring $R$ is
+\[
+  \operatorname{Cen} R = \{r \in R \mid rx = xr \text{ for all } x \in R\}.
+\]
+We say that an element $r \in R$ is \emph{central} when $r \in
+\operatorname{Cen} R$.
+\end{definition}
+
+The center is a commutative subring of $R$. A ring $R$ is commutative if
+and only if $\operatorname{Cen} R = R$. The center need not be a maximal
+commutative subring. For instance, in a matrix ring a larger commutative
+subring can contain the center. If $A \subseteq \operatorname{Cen} R$, then
+the subring generated by $A$ also lies in the center.
+
+\begin{definition}[Algebra]
+\label{def:algebra}
+Let $R$ be a ring, let $K$ be a commutative ring, and let
+$\varphi \colon K \to \operatorname{Cen} R$ be a ring homomorphism. The
+system $(R, K, \varphi)$ is a \emph{$K$-algebra}. We often suppress
+$\varphi$ and call $R$ a $K$-algebra.
+\end{definition}
+
+For example, the real numbers form an $\mathbb{R}$-algebra and a
+$\mathbb{Q}$-algebra. More generally, if $K$ is a field and $\varphi$ is a
+ring homomorphism into the center, then $R$ is a $K$-vector space. It also
+satisfies
+\[
+  a(ab) = a(ab) = (aa)b
+\]
+for all $a \in K$ and $a, b \in R$; in standard notation,
+$\alpha(xy) = (\alpha x)y = x(\alpha y)$ for $\alpha \in K$ and
+$x, y \in R$. A ring homomorphism $\theta \colon R \to R'$ between
+$K$-algebras is a \emph{$K$-algebra homomorphism} when
+$\theta(\varphi(\alpha)x) = \varphi'(\alpha)\theta(x)$ for all
+$\alpha \in K$ and $x \in R$.
+
+\begin{definition}[Opposite ring and anti-homomorphism]
+\label{def:opposite-ring}
+Let $R$ be a ring. Its \emph{opposite ring} $R^{\mathrm{op}}$ has the same
+underlying set and the same addition as $R$. Its multiplication is
+$r * s = sr$. A function $\varphi \colon R \to S$ between rings is a
+\emph{ring anti-homomorphism} when it is an additive group homomorphism,
+$\varphi(1) = 1$, and $\varphi(ab) = \varphi(b)\varphi(a)$.
+\end{definition}
+
+The opposite ring $R^{\mathrm{op}}$ is a ring with the same identity as
+$R$. Also $\operatorname{Cen} R = \operatorname{Cen} R^{\mathrm{op}}$, and
+$R$ is commutative if and only if $R = R^{\mathrm{op}}$. A function
+$\varphi \colon R \to S$ is a ring anti-homomorphism if and only if the same
+function $\varphi \colon R^{\mathrm{op}} \to S$ is a ring homomorphism.
+
+\begin{definition}[Matrix rings]
+\label{def:matrix-rings}
+Let $R$ be a ring and let $\Gamma$ and $\Lambda$ be non-empty sets. A
+\emph{$\Gamma \times \Lambda$-matrix over $R$} is a function
+$A \colon \Gamma \times \Lambda \to R$. We write $A = [a_{\alpha\beta}]$,
+where $a_{\alpha\beta} = A(\alpha, \beta)$. The matrix is \emph{row finite}
+when each row has at most finitely many nonzero entries. It is \emph{column
+finite} when each column has at most finitely many nonzero entries. We write
+$M_{\Gamma \times \Lambda}(R)$ for the set of all such matrices. We write
+$M_n(R)$ when $\Gamma = \Lambda = \{1, \dots, n\}$. The subsets of row
+finite and column finite matrices are written ${}_{RF}M_{\Gamma \times
+\Lambda}(R)$ and ${}_{CF}M_{\Gamma \times \Lambda}(R)$.
+\end{definition}
+
+Addition of matrices is point by point: $[a_{\alpha\beta}] +
+[b_{\alpha\beta}] = [a_{\alpha\beta} + b_{\alpha\beta}]$, and the zero
+matrix $[0]$ is the identity of this group. If $A = [a_{\alpha\beta}]$ is
+$\Gamma \times \Lambda$ and $B = [b_{\beta\gamma}]$ is
+$\Lambda \times \Omega$, then the matrix product $AB$ has entries
+\[
+  (AB)_{\alpha\gamma} = \sum_{\beta \in \Lambda} a_{\alpha\beta}
+  b_{\beta\gamma}.
+\]
+This sum has at most finitely many nonzero terms when $A$ is row finite or
+$B$ is column finite. The identity matrix $I_\Gamma = [\delta_{\alpha\beta}]$
+is both row finite and column finite.
+
+\begin{proposition}
+\label{prop:matrix-ring}
+Let $R$ be a ring and let $\Gamma$ be a non-empty set. With point by point
+addition and matrix multiplication, ${}_{RF}M_\Gamma(R)$ and
+${}_{CF}M_\Gamma(R)$ are rings.
+\end{proposition}
+
+\begin{proof}
+We check the row finite case; the column finite case is similar. The set
+${}_{RF}M_\Gamma(R)$ is an abelian group under point-by-point addition. The
+product of two row finite matrices is row finite. Fix $\alpha$. Each of the
+finitely many nonzero entries $a_{\alpha\beta}$ contributes a row with
+finitely many nonzero entries in $B$. So only finitely many $\gamma$ give a
+nonzero entry. Matrix multiplication is associative and
+distributes over addition; this follows by rearranging the finite sums. The
+identity matrix $I_\Gamma$ is row finite and satisfies $I_\Gamma A = A I_\Gamma
+= A$.
+\end{proof}
+
+When $\Gamma = \{1, \dots, m\}$ and $\Lambda = \{1, \dots, n\}$ are finite,
+every matrix is both row finite and column finite. We write $M_{m \times n}(R)$
+and $M_n(R)$ for the sets of matrices. A subset $K$ of $M_n(R)$ is an ideal
+if and only if $K = M_n(I) = \{[a_{ij}] \mid a_{ij} \in I\}$ for an ideal
+$I$ of $R$; see Exercise~\ref{exer:1.8}. Thus $I \mapsto M_n(I)$ is an
+isomorphism between the ideal lattice structures of $R$ and $M_n(R)$. In particular,
+$M_n(R)$ is simple if and only if $R$ is simple.
+
+When $\Gamma$ is linearly ordered, a matrix $A = [a_{\alpha\beta}]$ is
+\emph{upper triangular} when $a_{\alpha\beta} = 0$ for all $\alpha > \beta$.
+It is \emph{lower triangular} when $a_{\alpha\beta} = 0$ for all
+$\alpha < \beta$. The upper triangular row finite matrices form a subring,
+and the upper triangular column finite matrices form a subring. The same
+holds for lower triangular matrices.
+
+The next family of rings is central to all later work.
+
+\begin{definition}[Endomorphism rings]
+\label{def:endomorphism-rings}
+Let $A$ be an abelian group written additively. An \emph{endomorphism} of
+$A$ is a group homomorphism $f \colon A \to A$. Let $\operatorname{End}(A)$
+be the set of all endomorphisms of $A$. Addition is defined by
+$(f + g)(a) = f(a) + g(a)$, and multiplication is composition.
+\end{definition}
+
+With these operations, $\operatorname{End}(A)$ is a ring when $A \ne 0$,
+with identity $1_A$. Since functions can be written on the left or on the
+right, there are two endomorphism rings. The ring $\operatorname{End}^l(A)$
+acts on the left, so $f(a)$ is the value of $f$ at $a$. The ring
+$\operatorname{End}^r(A)$ acts on the right, so the value is $(a)f$. These
+rings are opposite to each other: $\operatorname{End}^l(A) =
+(\operatorname{End}^r(A))^{\mathrm{op}}$. For example, the ring
+$\operatorname{End}(\mathbb{Z})$ is isomorphic to $\mathbb{Z}$: every
+endomorphism of $\mathbb{Z}$ is multiplication by a unique integer.
+
+Every ring is isomorphic to a subring of an endomorphism ring of an abelian
+group. This is the analogue of Cayley's theorem for groups; see
+Exercise~\ref{exer:1.10}.
+
+\begin{definition}[Idempotents]
+\label{def:idempotents}
+Let $R$ be a ring. An element $e \in R$ is an \emph{idempotent} when
+$e^2 = e$. It is a \emph{central idempotent} when it lies in the center of
+$R$.
+\end{definition}
+
+For instance, $0$ and $1$ are idempotents in every ring. If $e$ is
+idempotent, then so is $1 - e$, because
+\[
+  (1 - e)^2 = 1 - e - e + e^2 = 1 - e - e + e = 1 - e.
+\]
+If $e$ is central, then $1 - e$ is also central. An idempotent $e$ in the
+matrix ring $M_n(R)$ can be built from a block: take $a_{ij} = 1$ for
+$i = j \le m$ and $a_{ij} = 0$ otherwise.
+
+Each nonzero idempotent $e$ of $R$ determines a ring
+\[
+  eRe = \{exe \mid x \in R\}
+\]
+with addition and multiplication from $R$. Its identity is $e = e1e$. If
+$e \ne 1$, then $eRe$ is not a subring of $R$ because it has a different
+identity. If $e$ is central, then the map $r_e \colon R \to eRe$,
+$r_e(x) = exe$, is a ring homomorphism that is onto with kernel
+$(1 - e)R(1 - e)$.
+
+For example, let $R = \prod_{\alpha \in A} R_\alpha$ be a product of rings
+and fix $\alpha \in A$. Let $e_\alpha$ be the element that is $1$ in the
+$\alpha$-th coordinate and $0$ elsewhere. Then $e_\alpha$ is a central
+idempotent of $R$, and $e_\alpha R e_\alpha \cong R_\alpha$.
+
+\begin{definition}[Nilpotent elements and sets]
+\label{def:nilpotent}
+Let $R$ be a ring. An element $x \in R$ is \emph{nilpotent} when $x^n = 0$
+for some natural number $n$. The least such $n$ is the \emph{nilpotency
+index} of $x$. A subset $A \subseteq R$ is \emph{nilpotent} when there is
+an integer $n > 0$ with $x_1 x_2 \cdots x_n = 0$ for every sequence
+$x_1, \dots, x_n$ in $A$. A subset $A$ is \emph{nil} when each of its
+elements is nilpotent.
+\end{definition}
+
+The only element that is both idempotent and nilpotent is $0$. If $x^n = 0$,
+then $1 - x$ is invertible, because
+\[
+  (1 - x)(1 + x + \cdots + x^{n-1}) = 1
+  \quad\text{and}\quad
+  (1 + x + \cdots + x^{n-1})(1 - x) = 1.
+\]
+Every strictly upper triangular matrix in $M_n(R)$ is nilpotent with
+nilpotent index at most $n$. Every nilpotent subset is nil, but a nil
+subset need not be nilpotent; see Exercise~\ref{exer:1.14}. The behaviour of
+idempotents and nilpotent elements tells us a lot about a ring. A nonzero
+idempotent acts as the identity on its ring $eRe$. Nilpotent elements are
+weaker; a commutative ring with no nonzero nilpotent elements is embedded in a
+product of fields (Exercise 15.14 of the original book).
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:1.1}
+Let $(R, +, \cdot, 0)$ satisfy all ring axioms except the existence of a
+multiplicative identity. Prove that there is a ring $(R, +, \cdot, 0, 1)$
+in which $(R, +, \cdot, 0)$ is an ideal. Hint: on $R \times \mathbb{Z}$,
+define addition and multiplication by
+$(r, n) + (s, m) = (r + s, n + m)$ and
+$(r, n)(s, m) = (rs + mr + ns, nm)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.2}
+(1) Prove that a ring in which every nonzero element is has the left cancellation property
+is an integral domain. Prove that a ring in which every nonzero element is
+left invertible is a division ring.
+(2) Prove that every finite integral domain is a division ring.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.3}
+Let $a \in R$ for a ring $R$. Prove that if $a$ has more than one left
+inverse, then it has infinitely many. Hint: let
+$A = \{a' \in R \mid a'a = 1\}$. Fix $a_0 \in A$ and show that
+$a' \mapsto aa' - 1 + a_0$ injects $A$ into a proper subset of itself.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.4}
+Show that the matrix $\begin{bmatrix} 6 & i \\ 2 & j \end{bmatrix}$ in a
+suitable matrix ring over $\mathbb{R}$ is left invertible but does not
+have the right cancellation property. (Take the ring of column finite matrices over $\mathbb{R}$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.5}
+Let $R$ and $S$ be rings and let $\varphi \colon R \to S$ be a ring
+homomorphism that is onto. Prove that if $a \in R$ is invertible, central,
+idempotent or nilpotent, respectively, then so is $\varphi(a)$ in $S$.
+Discuss the converse statements.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.6}
+Let $H$ be the subset of $M_2(\mathbb{C})$ of matrices
+\[
+  q = \begin{bmatrix} a + ib & c + id \\ -c + id & a - ib \end{bmatrix}
+\]
+with $a, b, c, d \in \mathbb{R}$. Show that $H$ is a subring of
+$M_2(\mathbb{C})$. Consider the elements
+\[
+  1 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix},\quad
+  i = \begin{bmatrix} i & 0 \\ 0 & -i \end{bmatrix},\quad
+  j = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix},\quad
+  k = \begin{bmatrix} 0 & i \\ i & 0 \end{bmatrix}
+\]
+in $H$. Show that every typical element of $H$ has the form
+$q = a1 + bi + cj + dk$. Show that if $q \ne 0$, then $q$ is invertible.
+Deduce that $H$ is a noncommutative division ring. It is the ring of
+Hamilton ring.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.7}
+Let $K$ be a field. Prove that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M_n(K)$ is a simple ring.
+  \item In the ring ${}_{CF}M_\Gamma(K)$, the set $T$ of matrices that
+        have only finitely many nonzero rows is a nontrivial ideal.
+  \item ${}_{CF}M_\Gamma(K)$ has exactly one nontrivial ideal.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.8}
+Let $R$ be a ring and let $n > 1$. For each ideal $I$ of $R$, set
+$M_n(I) = \{[a_{ij}] \in M_n(R) \mid a_{ij} \in I\}$.
+(1) Prove that $I \mapsto M_n(I)$ is an isomorphism from the ideal lattice
+of $R$ onto the ideal lattice of $M_n(R)$.
+(2) Prove that $M_n(R)/M_n(I) \cong M_n(R/I)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.9}
+Let $R$ be a ring and $A \subseteq R$. Put
+$\operatorname{Cen}_R(A) = \{x \in R \mid ax = xa \text{ for all } a \in A\}$.
+Prove that:
+(1) $\operatorname{Cen}_R(A)$ is a subring of $R$.
+(2) $A$ is a maximal commutative subring of $R$ if and only if
+$A = \operatorname{Cen}_R(A)$.
+(3) If $x \in \operatorname{Cen}_R(A)$ is invertible in $R$, then its
+inverse lies in $\operatorname{Cen}_R(A)$.
+(4) Infer that the center of a simple ring is a field.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.10}
+Let $R^+$ be the additive group of a ring $R$. For each $r \in R$, define
+$\lambda_r, \rho_r \colon R \to R$ by $\lambda_r(x) = rx$ and
+$\rho_r(x) = xr$. Write $\lambda_r$ as a left operator and $\rho_r$ as a
+right operator. (1) Prove that $r \mapsto \lambda_r$ is an injective ring
+homomorphism into $\operatorname{End}^l(R^+)$ and that
+$r \mapsto \rho_r$ is an injective ring homomorphism into
+$\operatorname{End}^r(R^+)$. (2) Prove that if $R^+$ is cyclic, then $R$ is
+commutative and both maps are isomorphisms.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.11}
+Let $R$ be a ring. Prove that there is a unique ring homomorphism
+$\chi \colon \mathbb{Z} \to R$. Its kernel has the form $\mathbb{Z}n$ for
+a unique $n \ge 0$; this $n$ is the \emph{characteristic} of $R$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.12}
+(1) Let $R$ be a ring generated by $A \subseteq R$ and let
+$\varphi \colon R \to S$ be a ring homomorphism. Prove that
+$\operatorname{Im}\varphi$ is the subring of $S$ generated by
+$\varphi(A)$.
+(2) Let $\chi \colon \mathbb{Z} \to R$ be the map of
+Exercise~\ref{exer:1.11}. Deduce that $\operatorname{Im}\chi$ is the
+subring generated by $\{1\}$. Infer that the characteristic of an integral
+domain is $0$ or a prime.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.13}
+A ring is a \emph{Boolean ring} when each of its elements is idempotent.
+Prove that:
+(1) Every Boolean ring $R$ is commutative and $a = -a$ for all $a \in R$.
+(2) Every subring and every factor ring of a Boolean ring is a Boolean
+ring.
+(3) Every simple Boolean ring is isomorphic to $\mathbb{Z}_2$.
+(4) If $A$ is a set and $R$ is a Boolean ring, then $R^A$ is a Boolean
+ring.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.14}
+Let $p$ be a prime. Prove that for each natural number $n$ the ideals of
+$\mathbb{Z}_{p^n}$ form a chain and that each proper ideal is nilpotent.
+Show that the product $R = \prod_{n > 1} \mathbb{Z}_{p^n}$ has a nil ideal
+that is not nilpotent.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.15}
+Let $G$ be a non-empty set and let $R$ be a ring. A function $f \colon G \to
+R$ is \emph{zero almost always} when its support
+$\operatorname{Supp} f = \{x \in G \mid f(x) \ne 0\}$ is finite. Let
+$R(G)$ be the set of all such functions. Suppose that $G$ is a monoid
+with identity $e$ with product written $xy$. For $f, g \in R(G)$, define
+$(fg)(x) = \sum_{yz = x} f(y)g(z)$.
+(1) Prove that $R(G)$ is a ring with identity the function
+$\delta(e) \colon x \mapsto \delta_{ex}$. This ring is the \emph{monoid
+ring} (or \emph{group ring}) of $G$ over $R$, written $RG$.
+(2) For each $r \in R$ and each $x \in G$, define $\alpha(r)$ and
+$\varepsilon(x)$ in $RG$. Prove that $\alpha$ is an injective ring
+homomorphism $R \to RG$ and that $\varepsilon$ is an injective monoid
+homomorphism $G \to RG$.
+(3) Prove that each nonzero $f \in R(G)$ has a unique expression
+$f = r_1 x_1 + \cdots + r_n x_n$ with $r_i \ne 0$ and distinct $x_i \in G$.
+(4) Let $S$ be a ring with a ring homomorphism $\varphi \colon R \to S$
+and a monoid homomorphism $\theta \colon G \to S$ such that
+$\varphi(r)\theta(x) = \theta(x)\varphi(r)$ for all $r \in R$ and
+$x \in G$. Prove that there is a unique ring homomorphism
+$\psi \colon RG \to S$ with $\psi \circ \alpha = \varphi$ and
+$\psi \circ \varepsilon = \theta$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.16}
+Let $\mathbb{N}_0 = \{0, 1, 2, \dots\}$ be the additive monoid of
+non-negative integers. Let $R$ be a ring and let $R[X] = R\mathbb{N}_0$,
+with $X = \varepsilon(1)$ as in Exercise~\ref{exer:1.15}.
+(1) Prove that in $R[X]$, if $n \in \mathbb{N}_0$, then
+$\varepsilon(n) = X^n$. Infer that each nonzero $f \in R[X]$ has a unique
+expression $f = r_0 + r_1 X + \cdots + r_n X^n$ with $r_n \ne 0$. The
+number $n$ is the \emph{degree} of $f$; the zero polynomial has degree
+$-\infty$. The elements $r_i$ are the \emph{coefficients} of $f$, and
+$r_n$ is the \emph{leading coefficient}.
+(2) Prove that if $R$ is commutative, then so is $R[X]$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.17}
+Let $S$ be a ring and let $R$ be a subring of $S$. Let $x \in S$ such that
+$rx = xr$ for all $r \in R$. Prove that there is a unique ring
+homomorphism $\psi \colon R[X] \to S$ such that
+$\psi(r_0 + r_1 X + \cdots + r_n X^n) = r_0 + r_1 x + \cdots + r_n x^n$
+for all $r_0, \dots, r_n \in R$. Prove also that the image of $\psi$ is the
+subring of $S$ generated by $R \cup \{x\}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.18}
+Let $\mathbb{N}_0^n$ be the $n$-fold Cartesian product of $\mathbb{N}_0$.
+Under addition in each coordinate it is a commutative monoid. Let $R$ be a
+ring. Prove that the monoid ring $R\mathbb{N}_0^n$ is isomorphic to the
+iterated polynomial ring $R[X_1][X_2]\cdots[X_n]$. We denote this ring by
+$R[X_1, X_2, \dots, X_n]$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Exercise \ref{exer:1.1}.} Let $S = R \times \mathbb{Z}$ with the
+stated operations. The identity is $(0, 1)$. The map $r \mapsto (r, 0)$ is
+injective and identifies $R$ with an ideal of $S$. Check the axioms in each
+coordinate.
+
+\textbf{Exercise \ref{exer:1.2}.} (1) If every nonzero element has the
+left cancellation property, then $ab = 0$ with $b \ne 0$ gives $ab = a0$ and $a = 0$. So
+there are no nonzero elements with product zero. For left the property of being invertible, if $a \ne 0$
+has a left inverse $a'$, then $a'a = 1$. Since $a' \ne 0$ too, it has a left
+inverse $a''$. Then $a = (a''a')a = a''(a'a) = a''$, so $aa' = 1$.
+(2) If $R$ is finite and $a \ne 0$, the maps $x \mapsto ax$ are injective,
+hence bijective. So $ax = 1$ for some $x$.
+
+\textbf{Exercise \ref{exer:1.3}.} Let $A = \{a' \in R \mid a'a = 1\}$ and
+fix $a_0 \in A$. The map $a' \mapsto aa' - 1 + a_0$ sends $A$ into $A$:
+\[
+  (aa' - 1 + a_0)a = a(a'a) - a + a_0a = a - a + 1 = 1.
+\]
+It is injective and its image omits $a_0$ when $a$ has more than one left
+inverse. Hence $A$ is infinite.
+
+\textbf{Exercise \ref{exer:1.8}.} (1) If $J$ is an ideal of $M_n(R)$, let
+$I$ be the set of all entries of elements of $J$. The matrix units show
+that $I$ is an ideal of $R$ and that $J = M_n(I)$. (2) The map
+$[a_{ij}] + M_n(I) \mapsto [a_{ij} + I]$ is a ring
+homomorphism that is onto with kernel $M_n(I)$.
+
+\textbf{Exercise \ref{exer:1.11}.} Define $\chi(n) = n \cdot 1_R$. The
+integer ring is the free ring on one generator, so this map is a ring
+homomorphism and is unique. Its kernel is an ideal of $\mathbb{Z}$, hence
+of the form $\mathbb{Z}n$.
+
+\textbf{Exercise \ref{exer:1.13}.} (1) From $(a + a)^2 = a + a$ we get
+$a^2 + 2a + a^2 = a + a$, so $a + a = 0$. From $(a - b)^2 = a - b$ and
+$a = -a$, $b = -b$, we get $ab = ba$. (3) A simple Boolean ring has no
+nonzero proper ideal; the ideal generated by $a$ is $Ra$, so every nonzero
+$a$ is $1$; hence the ring is $\mathbb{Z}_2$.
+
+\textbf{Exercise \ref{exer:1.16}.} (1) The element $X = \varepsilon(1)$
+satisfies $X^n = \varepsilon(n)$ because $\varepsilon$ is a monoid
+homomorphism. A nonzero element of $R(\mathbb{N}_0)$ has finite support, so
+it is a finite sum $\sum r_n X^n$. Uniqueness follows from the uniqueness
+in Exercise~\ref{exer:1.15}(3). (2) If $R$ is commutative, then
+$X$ commutes with $R$ by definition of the monoid ring, and products of
+polynomials are commutative.
+
+\textbf{Exercise \ref{exer:1.17}.} Define $\psi(\sum r_i X^i) = \sum r_i x^i$.
+This is well defined by the uniqueness in Exercise~\ref{exer:1.16}. The
+relation $rx = xr$ makes $\psi$ multiplicative. It is the unique ring
+homomorphism with $\psi|_R = 1_R$ and $\psi(X) = x$. Its image contains $R$
+and $x$, and is contained in the subring generated by $R \cup \{x\}$.
+
+\section{Modules and submodules}
+\label{sec:1.2}
+
+A vector space over a field is an abelian group with scalar multiplication by
+the field. The same idea works over any ring. The simplest example is the
+ring itself: its elements act on its additive group by multiplication. The
+abelian groups are exactly the modules over $\mathbb{Z}$.
+
+\begin{example}[Modules from rings and fields]
+\label{ex:module-examples}
+Let $D$ be a division ring. A left $D$-module is a left vector space over
+$D$. If $V$ is an $n$-dimensional vector space over a field $K$, then the
+ring $M_n(K)$ acts on $V$ by linear transformations. With column vectors,
+$V$ is a left $M_n(K)$-module. With row vectors, $V$ is a right
+$M_n(K)$-module. For a ring $R$, the additive group of $R$ is a left
+$R$-module by left multiplication and a right $R$-module by right
+multiplication. These are the \emph{regular modules} of $R$. Finally,
+every abelian group is a $\mathbb{Z}$-module in a unique way, with scalar
+multiplication $(n, x) \mapsto nx$.
+\end{example}
+
+\begin{definition}[Left module]
+\label{def:left-module}
+Let $R$ be a ring. A \emph{left $R$-module} is a pair $(M, \lambda)$ with an
+abelian group $M$ written additively and a map
+$\lambda \colon R \to \operatorname{End}^l(M)$ that is a ring
+homomorphism. For $a \in R$ and $x \in M$ we write $ax = \lambda(a)(x)$.
+Thus
+\[
+  a(x + y) = ax + ay,\qquad (ab)x = a(bx),\qquad
+  (a + b)x = ax + bx,\qquad 1x = x
+\]
+for all $a, b \in R$ and $x, y \in M$.
+\end{definition}
+
+When the ring is clear, we call $M$ a left $R$-module. A given abelian
+group can carry more than one left $R$-module structure. We suppress
+$\lambda$ when no ambiguity is possible.
+
+\begin{definition}[Right module]
+\label{def:right-module}
+A \emph{right $R$-module} is an abelian group $M$ with a map from $R$ to
+$\operatorname{End}^r(M)$ that is a ring homomorphism. We write the scalar
+multiplication as $(x, a) \mapsto xa$. It satisfies
+\[
+  (x + y)a = xa + ya,\qquad x(ab) = (xa)b,\qquad
+  x(a + b) = xa + xb,\qquad x1 = x
+\]
+for all $a, b \in R$ and $x, y \in M$.
+\end{definition}
+
+Right $R$-modules are the same as left $R^{\mathrm{op}}$-modules; see
+Exercise~\ref{exer:2.1}. Hence, if $R$ is commutative, right and left
+$R$-modules are the same objects.
+
+For example, $\mathbb{Q}$ is a left $\mathbb{Z}$-module. The map
+$(n, q) \mapsto nq$ is the only $\mathbb{Z}$-module structure on the
+abelian group $\mathbb{Q}$. If $S$ is a ring and $\varphi \colon R \to S$
+is a ring homomorphism, then $S$ is a left $R$-module by
+$r \cdot s = \varphi(r)s$ and a right $R$-module by $s \cdot r =
+s\varphi(r)$. This extends the usual view of a field $S$ as a vector space
+over each subfield $R$.
+
+The Cartesian product of modules also carries a module structure. If
+$M_1, \dots, M_n$ are left $R$-modules, then $M_1 \times \cdots \times M_n$
+is a left $R$-module with operations
+\[
+  (x_1, \dots, x_n) + (y_1, \dots, y_n)
+  = (x_1 + y_1, \dots, x_n + y_n),
+\]
+\[
+  r(x_1, \dots, x_n) = (rx_1, \dots, rx_n).
+\]
+We call it the \emph{Cartesian product module} of $M_1, \dots, M_n$.
+
+The module axioms are close to the vector space axioms. One difference is
+important: for a general module, $ax = 0$ can hold with $a \ne 0$ and
+$x \ne 0$. For example, in $\mathbb{Z}_6$ as a $\mathbb{Z}$-module, we
+have $2 \cdot 3 = 0$.
+
+\begin{definition}[Bimodule]
+\label{def:bimodule}
+Let $R$ and $S$ be rings. An abelian group $M$ is a \emph{left $R$-,
+right $S$-bimodule} when it is a left $R$-module and a right $S$-module
+satisfying
+\[
+  r(xs) = (rx)s
+\]
+for all $r \in R$, $s \in S$ and $x \in M$. We write ${}_R M_S$. A
+\emph{left $R$- left $S$-bimodule} satisfies $r(sx) = s(rx)$ instead. We
+write ${}_{R\text{-}S}M$ in that case.
+\end{definition}
+
+For example, the ring $R$ is a bimodule ${}_R R_R$ under its left and
+right multiplication. The identity $a(xb) = (ax)b$ is associativity in $R$.
+Also, every left $R$-module is a left $R$-, right $\mathbb{Z}$-bimodule,
+because every abelian group is a $\mathbb{Z}$-module. A left $R$-, left
+$S$-bimodule is the same as a left $R$-, right $S^{\mathrm{op}}$-bimodule.
+
+\subsection*{Linear combinations and submodules}
+
+Let $M$ be a left $R$-module. A subgroup $N$ of $M$ is a \emph{submodule}
+when $N$ is closed under scalar multiplication. Thus $N$ is itself a left
+$R$-module. A subgroup of $M$ can be an $R$-module in its own right without
+being an $R$-submodule of $M$; see Exercise~\ref{exer:2.2}.
+
+If $X \subseteq M$ and $A \subseteq R$, then an element of the form
+\[
+  a_1 x_1 + \cdots + a_n x_n
+\]
+with $x_i \in X$ and $a_i \in A$ is an \emph{$A$-linear combination} of
+$X$. We write $AX$ for the set of all such combinations.
+
+\begin{proposition}
+\label{prop:span-submodule}
+Let $M$ be a left $R$-module and let $X$ be a non-empty subset of $M$. Then
+$RX$ is an $R$-submodule of $M$.
+\end{proposition}
+
+\begin{proof}
+The set of $R$-linear combinations of $X$ is closed under addition and
+negation. It remains to check scalar multiplication. For $a \in R$,
+\[
+  a(r_1 x_1 + \cdots + r_n x_n)
+  = (ar_1)x_1 + \cdots + (ar_n)x_n,
+\]
+which is again an $R$-linear combination of $X$. So $RX$ is a submodule.
+\end{proof}
+
+The subset $\{0\}$ of $M$ is a submodule. We call it the \emph{zero
+submodule} and write $0$. We agree that $R0 = 0$. The next result
+determines submodules by closure under linear combinations.
+
+\begin{proposition}
+\label{prop:submodule-test}
+Let $M$ be a left $R$-module and let $N$ be a non-empty subset of $M$. The
+following statements are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $N$ is a submodule of $M$;
+  \item $RN = N$;
+  \item $ax + by \in N$ for all $a, b \in R$ and all $x, y \in N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Assume (a). Then $N$ is closed under scalar multiplication, so $RN
+\subseteq N$. Also $x = 1x \in RN$ for $x \in N$ because $1 \in R$. So
+$N \subseteq RN$, and $RN = N$. Thus (a) implies (b).
+
+Assume (b). Let $a, b \in R$ and $x, y \in N$. Then $ax$ and $by$ lie in
+$RN = N$. Since $N$ is a subgroup, $ax + by \in N$. Thus (b) implies (c).
+
+Assume (c). Taking $a = b = 1$ gives that $N$ is closed under addition.
+Taking $a = -1$ and $b = 0$ gives that $N$ is closed under negation. Taking
+$b = 0$ gives $ax \in N$ for every $a \in R$ and $x \in N$. Since $N$ is
+non-empty, it is a subgroup and a submodule. Thus (c) implies (a).
+\end{proof}
+
+Similar statements hold for right modules and for bimodules. For a bimodule
+${}_R M_S$, a subset $N$ is a sub-bimodule exactly when $N = RNS$. This
+holds exactly when $N$ contains all sums $rxs + r'x's'$ with $x, x' \in N$.
+
+The submodules of $M$ form a complete lattice under inclusion. We write
+$N \le M$ when $N$ is a submodule of $M$. Let $\mathcal{L}(M)$ be the set
+of all submodules of $M$. For submodules $L, N \le M$, we have $L \le N$
+exactly when $L \subseteq N$. The smallest element is $0$ and the largest
+is $M$. The intersection of any non-empty family of submodules is a
+submodule. So $\mathcal{L}(M)$ is a complete lattice.
+
+The join of two submodules is their sum. For non-empty subsets
+$M_1, \dots, M_n$ of $M$, let
+\[
+  M_1 + \cdots + M_n
+  = \{x_1 + \cdots + x_n \mid x_i \in M_i \text{ for } i = 1, \dots, n\}.
+\]
+
+\begin{lemma}
+\label{lem:sum-submodule}
+Let $M$ be a left $R$-module and let $M_1, \dots, M_n$ be submodules of
+$M$. Then $M_1 + \cdots + M_n$ is a submodule of $M$. It is the set of all
+$R$-linear combinations of $M_1 \cup \cdots \cup M_n$.
+\end{lemma}
+
+\begin{proof}
+Each sum $x_1 + \cdots + x_n$ is an $R$-linear combination of elements of
+$M_1 \cup \cdots \cup M_n$. Conversely, every $R$-linear combination of
+such elements can be grouped into one summand from each $M_i$. So the two
+sets are equal. The set of linear combinations is a submodule by
+Proposition~\ref{prop:span-submodule}.
+\end{proof}
+
+For a family $\mathcal{A}$ of submodules of $M$, the \emph{sum}
+$\sum \mathcal{A}$ is the set of all $R$-linear combinations of
+$\bigcup \mathcal{A}$. This is a submodule by
+Proposition~\ref{prop:span-submodule}. It is the least upper bound of
+$\mathcal{A}$ in $\mathcal{L}(M)$. If $\mathcal{A} = \{M_\alpha \mid
+\alpha \in A\}$, we also write $\sum_\alpha M_\alpha$. Each element of this
+sum is a finite sum $x_{\alpha_1} + \cdots + x_{\alpha_n}$ with
+$x_{\alpha_i} \in M_{\alpha_i}$.
+
+For submodules $H, K, L$ of $M$, we have
+\[
+  H \cap (K + L) \supseteq (H \cap K) + (H \cap L).
+\]
+The inclusion can be strict, so $\mathcal{L}(M)$ need not be a
+distributive lattice. However, if $H \le K$, then the lattice satisfies
+the modular law
+\[
+  H \cap (K + L) = K + (H \cap L).
+\]
+Indeed, if $h \in H \cap (K + L)$, write $h = k + l$ with $k \in K$ and
+$l \in L$. Since $h \in H \subseteq K$, we get $l = h - k \in H \cap L$.
+So $h = k + l \in K + (H \cap L)$.
+
+\begin{proposition}
+\label{prop:submodule-lattice}
+Let $M$ be a left $R$-module. Then the set $\mathcal{L}(M)$ of submodules of
+$M$ is a complete modular lattice under $\le$. For a non-empty family
+$\mathcal{A}$ of submodules, its join is $\sum \mathcal{A}$ and its meet
+is $\bigcap \mathcal{A}$. For submodules $K, L \le M$, the join is $K + L$
+and the meet is $K \cap L$. If $H \le K$, then
+$H \cap (K + L) = K + (H \cap L)$.
+\end{proposition}
+
+\begin{proof}
+We checked above that $\mathcal{L}(M)$ is a complete lattice. The formula
+for joins follows from Lemma~\ref{lem:sum-submodule}. The formula for meets
+holds because an intersection of submodules is a submodule. The modular
+law was checked just before the proposition.
+\end{proof}
+
+Modules over fields have a very regular lattice of submodules. For example, the
+submodules of a one-dimensional vector space are $0$ and the whole space.
+In general, modules can have much more complicated submodule structure.
+
+Given a subset $X \subseteq M$, the intersection of all submodules of $M$
+that contain $X$ is the smallest submodule containing $X$. We call it the
+\emph{submodule spanned by $X$}.
+
+\begin{proposition}
+\label{prop:spanned-equals-RX}
+Let $M$ be a left $R$-module and let $X \subseteq M$. Then the submodule of
+$M$ spanned by $X$ equals $RX$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:span-submodule}, $RX$ is a submodule of $M$. Since
+$1 \in R$, we have $X \subseteq RX$. Let $N$ be any submodule of $M$ that
+contains $X$. By Proposition~\ref{prop:submodule-test}, $N$ contains every
+$R$-linear combination of $X$. So $RX \subseteq N$. Thus $RX$ is the
+smallest submodule containing $X$.
+\end{proof}
+
+The next Lean block formalizes this result.
+
+\lean{ModulesBook.Chapter1.span_eq_iInf}
+\leancaption{Lean proof of Proposition~\ref{prop:spanned-equals-RX} (the spanned submodule is an intersection)}
+\begin{leancode}
+-- Lean proof of Proposition: the submodule spanned by a set is the intersection of all submodules that contain it.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.LinearAlgebra.Span.Defs
+
+namespace ModulesBook.Chapter1
+
+theorem span_eq_iInf {R M : Type u} [Ring R] [AddCommGroup M] [Module R M]
+    (X : Set M) :
+    Submodule.span R X =
+      ⨅ (N : Submodule R M) (_ : X ⊆ N), N := by
+  refine le_antisymm ?_ ?_
+  · exact le_iInf fun N => le_iInf fun hX => Submodule.span_le.mpr hX
+  · exact iInf_le_of_le (Submodule.span R X)
+      (iInf_le_of_le (Submodule.subset_span) le_rfl)
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+If $M = \sum_{\alpha \in A} M_\alpha$ for submodules $M_\alpha$, we say
+that the submodules $M_\alpha$ \emph{span} $M$. If $RX = M$, we say that
+$X$ spans $M$, and we call $X$ a \emph{spanning set} for $M$. A module is
+\emph{finitely spanned} when it has a finite spanning set. It is
+\emph{cyclic} when it has a spanning set with one element. Thus a cyclic
+left $R$-module has the form $Rx$ for some $x \in M$, and
+\[
+  Rx = \{rx \mid r \in R\}.
+\]
+For example, the regular modules ${}_R R$ and $R_R$ are cyclic. Every
+module is spanned by its cyclic submodules.
+
+\begin{proposition}
+\label{prop:span-cyclic}
+If $X$ is a spanning set for a left $R$-module $M$, then
+\[
+  M = \sum_{x \in X} Rx.
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:spanned-equals-RX}, $M = RX$. Each element of $RX$
+has the form $r_1 x_1 + \cdots + r_n x_n$ with $x_i \in X$. So it lies in
+$\sum_{x \in X} Rx$. The reverse inclusion holds because $Rx \subseteq M$
+for each $x$.
+\end{proof}
+
+A module $M$ is \emph{simple} when $M \ne 0$ and $M$ has no nontrivial
+submodules. Every simple module is cyclic: if $x \ne 0$ in $M$, then $Rx$
+is a nonzero submodule, so $Rx = M$. A nonzero module is simple exactly
+when each of its nonzero elements spans it. For example, an abelian group
+is a simple $\mathbb{Z}$-module exactly when it is isomorphic to
+$\mathbb{Z}_p$ for some prime $p$.
+
+In the submodule lattice, the module itself is the only maximal submodule of
+itself. The interesting submodules are the maximal proper submodules and
+the minimal nonzero submodules. We use the following convention:
+\begin{itemize}
+  \item \emph{maximal submodule} means maximal proper submodule;
+  \item \emph{minimal submodule} means minimal nonzero submodule.
+\end{itemize}
+Thus $M$ is simple (and nonzero) exactly when $M$ is minimal and $0$ is
+maximal. Maximal submodules need not exist. For example, the abelian group
+$\mathbb{Z}$ has no minimal subgroup. However, every finitely spanned
+module has enough maximal submodules.
+
+\begin{theorem}[Maximal submodule theorem]
+\label{thm:maximal-submodule}
+Let $M$ be a nonzero left $R$-module with a finite spanning set. Then every
+proper submodule of $M$ is contained in a maximal submodule. In particular,
+$M$ has a maximal submodule.
+\end{theorem}
+
+\begin{proof}
+Let $K$ be a proper submodule of $M$. Since $M$ is finitely spanned, we can
+write
+\[
+  M = K + Rx_1 + \cdots + Rx_n
+\]
+for some $x_1, \dots, x_n \in M$. Choose such a sequence with minimal
+length $n$. Let
+\[
+  L = K + Rx_2 + \cdots + Rx_n.
+\]
+Then $L$ is a proper submodule of $M$. Otherwise, $M = L$, and the shorter
+sequence $x_2, \dots, x_n$ would span $M$ over $K$.
+
+Let $\mathcal{P}$ be the set of all proper submodules of $M$ that contain
+$L$. This set is non-empty because $L \in \mathcal{P}$. A submodule $N$
+that contains $L$ lies in $\mathcal{P}$ exactly when $x_1 \notin N$. We
+apply the maximal principle to $\mathcal{P}$. Let $\mathcal{C}$ be a
+non-empty chain in $\mathcal{P}$ and let $V = \bigcup \mathcal{C}$. We
+claim that $V$ is a submodule. Let $a, b \in R$ and $x, y \in V$. Then
+$x \in N_x$ and $y \in N_y$ for some $N_x, N_y \in \mathcal{C}$. Since
+$\mathcal{C}$ is a chain, we may assume $N_x \subseteq N_y$. Then
+$ax + by \in N_y \subseteq V$ by Proposition~\ref{prop:submodule-test}. So
+$V$ is a submodule. Also $x_1 \notin V$, because $x_1 \notin N$ for every
+$N \in \mathcal{C}$. Thus $V \in \mathcal{P}$ is an upper bound of
+$\mathcal{C}$.
+
+By the maximal principle, $\mathcal{P}$ has a maximal element $N$. Any
+strictly larger submodule of $M$ is not in $\mathcal{P}$, so it contains
+$x_1$. For such a submodule $P$, we have
+\[
+  P \supseteq N + Rx_1 \supseteq L + Rx_1 = M.
+\]
+So $P = M$. Thus $N$ is a maximal submodule of $M$ containing $K$. Taking
+$K = 0$ gives the final statement.
+\end{proof}
+
+If ${}_R M_S$ is a bimodule and $x \in M$, then the cyclic submodule
+generated by $x$ is $RxS = (Rx)S$. It need not consist only of elements
+$rxs$; see Exercise~\ref{exer:2.3}.
+
+\subsection*{Factor modules}
+
+Let $M$ be a left $R$-module and let $K \le M$. The set of classes
+\[
+  M/K = \{x + K \mid x \in M\}
+\]
+is a left $R$-module under
+\[
+  (x + K) + (y + K) = (x + y) + K,\qquad
+  a(x + K) = ax + K.
+\]
+The zero element is $K = 0 + K$, and $-(x + K) = -x + K$. We call $M/K$
+the \emph{factor module} of $M$ modulo $K$. For a bimodule ${}_R M_S$ and a
+sub-bimodule $K$, the factor group $M/K$ is a bimodule with
+$r(x + K)s = rxs + K$.
+
+Let $\pi_K \colon M \to M/K$ be the natural map $\pi_K(x) = x + K$. It is
+an onto $R$-homomorphism with kernel $K$. For a submodule $H \ge K$, the
+image $\pi_K(H) = H/K$ is a submodule of $M/K$. For a submodule $T$ of
+$M/K$, the pre-image $\pi_K^{-1}(T) = \{x \in M \mid x + K \in T\}$ is a
+submodule of $M$ that contains $K$.
+
+\begin{proposition}
+\label{prop:factor-lattice}
+Let $M$ be a left $R$-module and let $K \le M$. Then the lattice of
+submodules of the factor module $M/K$ is isomorphic to the lattice of
+submodules of $M$ that contain $K$. The isomorphism is given by the
+inverse maps
+\[
+  H \longmapsto H/K = \{x + K \mid x \in H\}
+\]
+and
+\[
+  T \longmapsto \pi_K^{-1}(T) = \{x \in M \mid x + K \in T\}.
+\]
+\end{proposition}
+
+\begin{proof}
+We have $\pi_K^{-1}(\pi_K(H)) = H$ for every submodule $H$ of $M$ that
+contains $K$. Indeed, if $x + K = h + K$ with $h \in H$, then $x - h \in
+K \subseteq H$, so $x \in H$. Also $\pi_K(\pi_K^{-1}(T)) = T$ for every
+submodule $T$ of $M/K$. Both maps preserve inclusion. So they are inverse
+order isomorphisms between the two lattice structures.
+\end{proof}
+
+\begin{corollary}
+\label{cor:factor-simple}
+A factor module $M/K$ is simple if and only if $K$ is a maximal submodule
+of $M$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:factor-lattice}, the submodules of $M/K$ correspond
+to the submodules of $M$ that contain $K$. So $M/K$ has exactly the two
+submodules $0$ and $M/K$ exactly when $K$ is a maximal proper submodule of
+$M$.
+\end{proof}
+
+\subsection*{Change of rings}
+
+A module over one ring can become a module over another ring through a ring
+homomorphism. Let $M$ be a left $S$-module with structure map
+$\lambda \colon S \to \operatorname{End}^l(M)$. Let $\varphi \colon R \to S$
+be a ring homomorphism. Then
+\[
+  \lambda \circ \varphi \colon R \to \operatorname{End}^l(M)
+\]
+is a ring homomorphism. It gives $M$ a left $R$-module structure with
+\[
+  rx = \varphi(r)x \qquad (r \in R,\ x \in M).
+\]
+If $S'$ is a subring of $S$, the inclusion $S' \to S$ gives every
+$S$-module an $S'$-module structure in the same way. Thus from
+$\varphi \colon R \to S$ and a left $S$-module $M$ we obtain the modules
+${}_S M$, ${}_R M$, ${}_{\varphi(R)} M$ and $M_{S'}$. Each submodule of
+one of these is a submodule of the next one. The submodule lattice of each
+is a subset of the next lattice.
+
+\begin{proposition}
+\label{prop:change-rings}
+Let $\varphi \colon R \to S$ be a ring homomorphism and let $M$ be an
+abelian group that is both a left $R$-module and a left $S$-module with
+$rm = \varphi(r)m$ for all $r \in R$ and $m \in M$. Then, as lattice structures,
+\[
+  \mathcal{L}({}_S M) \subseteq \mathcal{L}({}_R M)
+  = \mathcal{L}({}_{\varphi(R)} M).
+\]
+\end{proposition}
+
+\begin{proof}
+An $S$-submodule of $M$ is closed under all scalar actions $sm$, so
+it is closed under $rm = \varphi(r)m$. Hence it is an $R$-submodule. So
+$\mathcal{L}({}_S M) \subseteq \mathcal{L}({}_R M)$. The map
+$\varphi \colon R \to \varphi(R)$ is a ring homomorphism that is onto, so
+every element of $\varphi(R)$ is $\varphi(r)$ for some $r \in R$. Thus
+being closed under $R$ and being closed under $\varphi(R)$ are the same
+condition. Therefore $\mathcal{L}({}_R M) = \mathcal{L}({}_{\varphi(R)} M)$.
+\end{proof}
+
+The inclusions in Proposition~\ref{prop:change-rings} can be strict. In a
+one-dimensional $\mathbb{R}$-vector space there are $\mathbb{Q}$-subspaces
+that are not $\mathbb{R}$-subspaces.
+
+Let $M$ be a left $R$-module with structure map
+$\lambda \colon R \to \operatorname{End}^l(M)$. The kernel
+\[
+  K = \operatorname{Ker}\lambda = \{a \in R \mid ax = 0 \text{ for all } x \in M\}
+\]
+is a two-sided ideal of $R$. We call it the \emph{annihilator} of $M$ in
+$R$. If $K = 0$, then $M$ is a \emph{faithful} left $R$-module. By the
+factor theorem for rings, every ideal $I \subseteq K$ gives a unique ring
+homomorphism $\mu \colon R/I \to \operatorname{End}^l(M)$ with
+$\mu \circ \pi_I = \lambda$. Thus $M$ has a natural left $R/I$-module
+structure, with $(a + I)x = ax$.
+
+\begin{corollary}
+\label{cor:annihilator-lattice}
+Let $M$ be a left $R$-module and let $I$ be an ideal of $R$ contained in
+the annihilator of $M$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item a subgroup of $M$ is an $R$-submodule if and only if it is an
+        $R/I$-submodule; the two lattices of submodules coincide;
+  \item $M$ is faithful as a left $R/I$-module if and only if $I$ is the
+        annihilator of $M$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part (1) follows from Proposition~\ref{prop:change-rings} applied to
+$\pi_I \colon R \to R/I$, because $\pi_I$ is onto and $M$ has the induced
+$R$-structure. For part (2), the annihilator in $R/I$ of $M$ is the image
+of the annihilator $K$ of $M$ in $R$ under $\pi_I$. Its kernel is $I$. So
+the annihilator in $R/I$ is zero exactly when $K \subseteq I$. Since we
+assume $I \subseteq K$, this is the same as $I = K$.
+\end{proof}
+
+For example, let $M$ be a finite nonzero $\mathbb{Z}$-module. Its
+annihilator in $\mathbb{Z}$ is a proper ideal $\mathbb{Z}k$. Here $k$ is
+the least positive integer with $kx = 0$ for all $x \in M$. Then $M$ is a
+module over $\mathbb{Z}/\mathbb{Z}k \cong \mathbb{Z}_k$. If $k = p$ is
+prime, then $\mathbb{Z}_p$ is a field, and $M$ is a $\mathbb{Z}_p$-vector
+space. Its subgroups are exactly its $\mathbb{Z}_p$-subspaces.
+
+\begin{example}[Rings as bimodules]
+\label{ex:regular-bimodule}
+Let $R$ be a ring. Its additive group is both a left $R$-module and a
+right $R$-module via multiplication. Since $a(xb) = (ax)b$, the ring $R$
+is a bimodule ${}_R R_R$. When we speak of $R$ as a module over itself,
+we mean this \emph{regular} module structure. A non-empty subset $I$ of
+$R$ is a two-sided ideal exactly when $I$ is a submodule of ${}_R R_R$.
+This is equivalent to $I = RIR$.
+
+The submodules of ${}_R R$ are the \emph{left ideals} of $R$, and the
+submodules of $R_R$ are the \emph{right ideals}. Thus a non-empty set $I$
+is a left ideal exactly when $I = RI$. A left, right or two-sided cyclic
+ideal is usually called \emph{principal}. The left, right and two-sided
+ideals each form a complete lattice under inclusion. Maximal and minimal
+ideals have the same meaning as for submodules. If $A \subseteq R$ is
+non-empty, then $RA$, $AR$ and $RAR$ are the left ideal, right ideal and
+two-sided ideal of $R$ generated by $A$. For an ideal $I$ of $R$, the
+lattice of left ideals of $R/I$ is isomorphic to the lattice of left ideals
+of $R$ that contain $I$.
+\end{example}
+
+\subsection*{Annihilators}
+
+Let $M$ be a left $R$-module. For $X \subseteq M$, the \emph{left
+annihilator} of $X$ in $R$ is
+\[
+  I_R(X) = \{r \in R \mid rx = 0 \text{ for all } x \in X\}.
+\]
+For $A \subseteq R$, the \emph{right annihilator} of $A$ in $M$ is
+\[
+  r_M(A) = \{x \in M \mid ax = 0 \text{ for all } a \in A\}.
+\]
+For a singleton $\{x\}$ or $\{a\}$, we write $I_R(x)$ or $r_M(a)$. We
+say that $A$ lies in the annihilator of $X$ when $A \subseteq I_R(X)$.
+
+\begin{proposition}
+\label{prop:annihilator}
+Let ${}_R M_S$ be a bimodule, let $X \subseteq M$ and let $A \subseteq R$.
+Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $I_R(X)$ is a left ideal of $R$;
+  \item $r_M(A)$ is a submodule of $M_S$.
+\end{enumerate}
+Moreover, if $X$ is a submodule of ${}_R M$, then $I_R(X)$ is an ideal of
+$R$. If $A$ is a right ideal of $R$, then $r_M(A)$ is a submodule of
+${}_R M_S$. If $R$ is commutative, then $I_R(X)$ is an ideal and
+$r_M(A)$ is a submodule of ${}_R M_S$.
+\end{proposition}
+
+\begin{proof}
+We prove (2). Let $x, y \in r_M(A)$ and let $s, s' \in S$. For each
+$a \in A$, the bimodule identity gives
+\[
+  a(xs + ys') = a(xs) + a(ys') = (ax)s + (ay)s' = 0.
+\]
+Also $0 \in r_M(A)$. So $r_M(A)$ is a submodule of $M_S$ by
+Proposition~\ref{prop:submodule-test}. The proof of (1) is similar: if
+$r, r' \in I_R(X)$ and $a \in R$, then $(ar + r')x = a(rx) + r'x = 0$ for
+$x \in X$. So $I_R(X)$ is a left ideal.
+
+If $X$ is an $R$-submodule and $r \in I_R(X)$, then for $a \in R$ and
+$x \in X$ we have $x a \in X$, so $(ra)x = r(xa) = 0$. Thus $ra \in
+I_R(X)$, and $I_R(X)$ is two-sided. The other statements follow in the
+same way.
+\end{proof}
+
+The next Lean block formalizes the annihilator definition and this
+proposition.
+
+\lean{ModulesBook.Chapter1.leftAnnihilator}
+\leancaption{Lean definition: left annihilator}
+\begin{leancode}
+-- Lean definition: the left annihilator of a subset of a module.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Lattice
+
+namespace ModulesBook.Chapter1
+
+def leftAnnihilator (R M : Type u) [Ring R] [AddCommGroup M] [Module R M]
+    (X : Set M) : Submodule R R where
+  carrier := {r : R | ∀ x ∈ X, r • x = 0}
+  zero_mem' := by
+    intro x _hx
+    exact zero_smul R x
+  add_mem' := by
+    intro r s hr hs x hx
+    rw [add_smul, hr x hx, hs x hx, add_zero]
+  smul_mem' := by
+    intro a r hr x hx
+    rw [smul_eq_mul, mul_smul, hr x hx, smul_zero]
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+\lean{ModulesBook.Chapter1.leftAnnihilator_isTwoSided}
+\leancaption{Lean proof of Proposition~\ref{prop:annihilator} (the annihilator of a submodule is two-sided)}
+\begin{leancode}
+-- Lean proof of Proposition: the left annihilator of a submodule is a two-sided ideal.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+
+namespace ModulesBook.Chapter1
+
+def leftAnnihilator (R M : Type u) [Ring R] [AddCommGroup M] [Module R M]
+    (X : Set M) : Submodule R R where
+  carrier := {r : R | ∀ x ∈ X, r • x = 0}
+  zero_mem' := by
+    intro x _hx
+    exact zero_smul R x
+  add_mem' := by
+    intro r s hr hs x hx
+    rw [add_smul, hr x hx, hs x hx, add_zero]
+  smul_mem' := by
+    intro a r hr x hx
+    rw [smul_eq_mul, mul_smul, hr x hx, smul_zero]
+
+theorem leftAnnihilator_isTwoSided {R M : Type u} [Ring R] [AddCommGroup M]
+    [Module R M] (N : Submodule R M) :
+    Ideal.IsTwoSided (leftAnnihilator R M (N : Set M)) where
+  mul_mem_of_left := by
+    intro a b ha
+    change ∀ x ∈ N, (a * b) • x = 0
+    intro x hx
+    rw [mul_smul]
+    have hbx : b • x ∈ N := N.smul_mem b hx
+    exact ha (b • x) hbx
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+\begin{proposition}
+\label{prop:annihilator-order}
+Let $M$ be a left $R$-module, let $X, Y \subseteq M$ and let $A, B
+\subseteq R$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $X \subseteq Y$ implies $I_R(X) \supseteq I_R(Y)$, and
+        $A \subseteq B$ implies $r_M(A) \supseteq r_M(B)$;
+  \item $X \subseteq r_M I_R(X)$ and $A \subseteq I_R r_M(A)$;
+  \item $I_R(X) = I_R r_M I_R(X)$ and $r_M(A) = r_M I_R r_M(A)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (1) is immediate: a larger set imposes more equations. For part (2),
+if $x \in X$, then every $r \in I_R(X)$ satisfies $rx = 0$, so
+$x \in r_M(I_R(X))$. The other inclusion is similar. For part (3), apply
+part (2) to $I_R(X)$ to get $I_R(X) \subseteq I_R r_M I_R(X)$. Then apply
+part (1) to $X \subseteq r_M I_R(X)$ to get
+$I_R(X) \supseteq I_R r_M I_R(X)$. Hence equality holds. The second
+equality is proved in the same way.
+\end{proof}
+
+If ${}_R M_S$ is a bimodule, the maps $I_R$ and $r_M$ reverse inclusion
+between the left ideals of $R$ and the right $S$-submodules of $M$. They
+need not be bijective, and they need not preserve joins and meets in
+general. However, they behave well with arbitrary sums and intersections of
+subgroups.
+
+\begin{proposition}
+\label{prop:annihilator-sums}
+Let $M$ be a left $R$-module. Let $(K_\alpha)_{\alpha \in A}$ and
+$(I_\alpha)_{\alpha \in A}$ be subgroups of the additive groups of $M$ and
+$R$, respectively. Then
+\begin{enumerate}[label=(\arabic*)]
+  \item $I_R\left(\sum_\alpha K_\alpha\right)
+        = \bigcap_\alpha I_R(K_\alpha)$ and
+        $r_M\left(\sum_\alpha I_\alpha\right)
+        = \bigcap_\alpha r_M(I_\alpha)$;
+  \item $\sum_\alpha I_R(K_\alpha) \subseteq
+        I_R\left(\bigcap_\alpha K_\alpha\right)$ and
+        $\sum_\alpha r_M(I_\alpha) \subseteq
+        r_M\left(\bigcap_\alpha I_\alpha\right)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), suppose that $r \in R$ lies in
+$I_R(\sum_\alpha K_\alpha)$. Then $r x = 0$ for all $x \in K_\alpha$
+and all $\alpha$. Conversely, if $r x = 0$ for all $x \in K_\alpha$ and
+all $\alpha$, then $r$ sends every finite sum from the $K_\alpha$ to $0$. So the two sides are equal. The proof for $r_M$ is similar.
+
+For (2), we have $\bigcap_\alpha K_\alpha \subseteq K_\beta$ for each
+$\beta$. By Proposition~\ref{prop:annihilator-order}(1), we get
+$I_R(K_\beta) \subseteq I_R(\bigcap_\alpha K_\alpha)$ for each $\beta$.
+Since $I_R(\bigcap_\alpha K_\alpha)$ is a left ideal by
+Proposition~\ref{prop:annihilator}, it contains the sum of the
+$I_R(K_\beta)$. The proof for $r_M$ is similar.
+\end{proof}
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:2.1}
+Let $R$ be a ring and let $R^{\mathrm{op}}$ be its opposite ring. Write
+$r * s = sr$ for multiplication in $R^{\mathrm{op}}$.
+(1) Let $M$ be a left $R$-module. Define $* \colon M \times R^{\mathrm{op}}
+\to M$ by $x * r = rx$. Prove that $M$ is a right $R^{\mathrm{op}}$-module
+under this operation; we write $M^{\mathrm{op}}$ for it.
+(2) Let $S$ be a second ring and let $M$ be a left $R$-, left $S$-bimodule.
+Prove that with the operation of part (1), $M$ is a left $S$-, right
+$R^{\mathrm{op}}$-bimodule.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.2}
+(1) Let $M$ be a nonzero abelian group, $L = \operatorname{End}^l(M)$ and
+$R = \operatorname{End}^r(M)$. Consider $M$ as a left $L$-module and as a
+right $R$-module. Show that it is a bimodule exactly when $L$ is
+commutative.
+(2) Let $V$ be a nonzero complex vector space. Let ${}_{\mathbb{C}} V$ be
+the usual left $\mathbb{C}$-vector space. Define a second scalar
+multiplication $(\alpha, x) \mapsto \bar{\alpha} x$, where $\bar{\alpha}$
+is the complex conjugate of $\alpha$. Prove that neither of these two
+$\mathbb{C}$-vector spaces is a subspace of the other. Prove also that the
+two scalar actions do not form a bimodule.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.3}
+Let $R$ be a ring and $x \in R$. Prove that the ideal of $R$ generated by
+$x$ is the set of all finite sums $r_1 x s_1 + \cdots + r_n x s_n$ with
+$n \in \mathbb{N}$ and $r_i, s_i \in R$. Give an example showing that
+$\{rxs \mid r, s \in R\}$ need not be an ideal. Hint: consider
+$M_2(\mathbb{Q})$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.4}
+Let $M$ be a left $R$-module, let $A, B \subseteq R$ and let
+$X \subseteq M$. Prove that:
+(1) $AX \subseteq M$, and $AX$ is a submodule when $A$ is a left ideal of
+$R$;
+(2) $A(BX) = (AB)X$;
+(3) $A\left(\sum_\gamma X_\gamma\right) =
+\sum_\gamma A X_\gamma$ whenever each $X_\gamma$ is a subgroup of $M$;
+(4) $\left(\sum_\gamma A_\gamma\right)X =
+\sum_\gamma A_\gamma X$ whenever each $A_\gamma$ is a subgroup of $R$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.5}
+(1) Let $I$ be a left ideal and $J$ a two-sided ideal of $R$. Prove that
+if $I$ and $J$ are nil (or nilpotent), then the left ideal $I + J$ is also
+nil (or nilpotent).
+(2) Prove that if $I$ is a left ideal of $R$, then $I$ is nilpotent if and
+only if $IR$ is nilpotent. Deduce that the sum of two nilpotent left
+ideals is nilpotent.
+(3) Let $\mathcal{F}$ be a set of nilpotent left ideals of $R$. Prove
+that $\sum \mathcal{F}$ is a nil left ideal.
+(4) Let $\mathcal{F}$ be a set of nil ideals in $R$. Prove that
+$\sum \mathcal{F}$ is a nil ideal.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.6}
+These are Hasse diagrams of three finite partially ordered sets.
+(1) Prove that if a lattice $L$ contains a subset closed under joins and
+meets with diagram (ii) or (iii), then $L$ is not modular (or not
+distributive). Conversely, prove that a non-modular lattice contains such a
+subset like (ii). A non-distributive lattice must contain a copy of (ii) or
+(iii).
+(2) Let $L$ be a modular lattice and let $a, b, c \in L$ with $a \le b$.
+Prove that if $a \vee c = b \vee c$ and $a \wedge c = b \wedge c$, then
+$a = b$.
+(3) Prove that a lattice $L$ is distributive if and only if
+$a \vee (b \wedge c) = (a \vee b) \wedge (a \vee c)$ for all $a, b, c \in L$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.7}
+(1) Sketch the Hasse diagrams of the lattice of submodules of each
+$\mathbb{Z}$-module $\mathbb{Z}_8$, $\mathbb{Z}_{24}$, $\mathbb{Z}_{15}$
+and $\mathbb{Z}_{30}$. Use the tests above to decide whether any of these
+are distributive.
+(2) Let $R$ be the ring of all $2 \times 2$ upper triangular matrices over
+the field $\mathbb{Z}_2$. Sketch the diagrams of the lattice of
+submodules of ${}_R R$, of $R_R$ and of ${}_R R_R$.
+(3) Which of these modules are spanned by their minimal submodules?
+(4) For each module in (1) and (2), find the intersection of the maximal
+submodules.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.8}
+Let $p$ be a positive prime. Let
+$M = \{a/p^n \in \mathbb{Q} \mid a \in \mathbb{Z},\ n \in \mathbb{N}\}$.
+This is an additive subgroup of $\mathbb{Q}$ that contains $\mathbb{Z}$.
+Denote the factor group $M/\mathbb{Z}$ by $\mathbb{Z}_{p^\infty}$.
+(1) Prove that for each $x \in \mathbb{Z}_{p^\infty}$ and each nonzero
+$m \in \mathbb{Z}$, there is $y \in \mathbb{Z}_{p^\infty}$ with $x = my$.
+(2) Prove that every proper subgroup of $\mathbb{Z}_{p^\infty}$ is cyclic
+and is generated by $1/p^n$ for some $n$. Deduce that the lattice of
+subgroups of $\mathbb{Z}_{p^\infty}$ is a well-ordered chain and that
+$\mathbb{Z}_{p^\infty}$ has no maximal subgroup.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.9}
+Let $M$ be a nonzero module, let $N$ be a proper submodule and let
+$x \in M \setminus N$. Prove that:
+(1) $M$ has a submodule $K$ maximal with respect to $N \le K$ and
+$x \notin K$;
+(2) if $M = Rx + N$, then $M$ has a maximal submodule $K$ with $N \le K$
+and $x \notin K$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.10}
+Let $I$ and $M$ be proper ideals of a ring $R$. Prove that:
+(1) $M$ is a maximal ideal if and only if $R/M$ is a simple ring;
+(2) $R$ has a maximal ideal that contains $I$;
+(3) $R$ has at least one maximal ideal.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.11}
+Let $R$ be a commutative ring. A proper ideal $P$ of $R$ is \emph{prime}
+when $ab \in P$ implies $a \in P$ or $b \in P$. Prove that:
+(1) a proper ideal $P$ is prime if and only if the factor ring $R/P$ is an
+integral domain. In particular, every maximal ideal is prime.
+(2) There are chains of prime ideals of arbitrary length. Hint: consider
+$\mathbb{Z}[X_1, \dots, X_n]$.
+(3) If $x^n = x$ for each $x \in R$ for some $n \in \mathbb{N}$, then
+every prime ideal is maximal.
+(4) Every prime ideal of $R$ contains a minimal prime ideal.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.12}
+A commutative ring is a \emph{local ring} when it has a unique maximal
+ideal. Prove that:
+(1) every commutative ring whose ideal lattice is a chain is a local ring.
+Give an example of a commutative local ring whose ideal lattice is not a
+chain.
+(2) Let $p \in \mathbb{Z}$ be a prime and let
+$\mathbb{Z}_{(p)} = \{a/b \in \mathbb{Q} \mid b \notin \mathbb{Z}p\}$ with
+$a/b$ in lowest terms. Prove that $\mathbb{Z}_{(p)}$ is a local ring with
+maximal ideal $p\mathbb{Z}_{(p)}$.
+(3) The ideal lattice of $\mathbb{Z}_{(p)}$ is well-ordered from above:
+every non-empty subset has a greatest element.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.13}
+Generalize Exercise~\ref{exer:1.9} by proving that if a ring $R$ has a
+unique maximal ideal, then $\operatorname{Cen} R$ is a local ring. Show
+that a ring whose center is local (even a field) need not have a unique
+maximal ideal. Hint: use Exercise~\ref{exer:2.7}(2).
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.14}
+(1) Let $I$ be a left ideal of a ring $R$. Prove that $I_R(R/I)$ is the
+unique largest two-sided ideal of $R$ contained in $I$.
+(2) Show that a maximal left ideal need not contain a maximal ideal of $R$.
+Hint: use Exercise~\ref{exer:1.7}.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.15}
+Let $R$ be the subring of $\mathbb{Z}[X] \times \mathbb{Z}[Y]$ consisting
+of all pairs $(f, g)$ with $f(0) = g(0)$. Let $M = {}_R R$. Show that the
+inclusions of Proposition~\ref{prop:annihilator-sums}(2) can be strict,
+even when the $K_\alpha$ are annihilators of ideals and the $I_\alpha$ are
+annihilators of submodules. Hint: look at the submodule generated by
+$(X, 0)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.16}
+Let $M$ be a left $R$-module. Let
+$\mathcal{L}_R(M) = \{I_R(X) \mid X \subseteq M\}$ and
+$\mathcal{R}_M(R) = \{r_M(A) \mid A \subseteq R\}$. Note that
+$A \in \mathcal{L}_R(M)$ exactly when $A = I_R r_M(A)$, and
+$X \in \mathcal{R}_M(R)$ exactly when $X = r_M I_R(X)$. Prove that:
+(1) both sets are closed under arbitrary intersections, so they are
+complete lattice structures under inclusion; moreover, for
+$\mathcal{A} \subseteq \mathcal{L}_R(M)$ and
+$\mathcal{B} \subseteq \mathcal{R}_M(R)$,
+\[
+  \inf \mathcal{A} = \bigcap \mathcal{A},\qquad
+  \sup \mathcal{A} = I_R\left(r_M\left(\sum \mathcal{A}\right)\right),
+\]
+\[
+  \inf \mathcal{B} = \bigcap \mathcal{B},\qquad
+  \sup \mathcal{B} = r_M\left(I_R\left(\sum \mathcal{B}\right)\right);
+\]
+(2) the maps $r_M \colon A \mapsto r_M(A)$ and
+$I_R \colon X \mapsto I_R(X)$ are lattice anti-isomorphisms between
+$\mathcal{L}_R(M)$ and $\mathcal{R}_M(R)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.17}
+Let $V$ be a left vector space over a division ring $D$. A subset
+$X \subseteq V$ is \emph{linearly independent} when for every finite
+sequence $x_1, \dots, x_n$ of distinct elements of $X$ and every
+$d_1, \dots, d_n \in D$,
+\[
+  d_1 x_1 + \cdots + d_n x_n = 0 \quad\text{implies}\quad
+  d_1 = \cdots = d_n = 0.
+\]
+A linearly independent spanning set of $V$ is a \emph{basis}.
+(1) Use the maximal principle to prove that if $Y$ is linearly independent
+and $X$ spans $V$, then there is a subset $X' \subseteq X$ such that
+$Y \cup X'$ is a basis for $V$.
+(2) Prove that every vector space has a basis, and that every maximal
+linearly independent subset and every minimal spanning set is a basis.
+(3) Prove that if $W \subseteq V$ and $X$ is a basis for $V$, then there
+is a subset $X' \subseteq X$ such that $V = W + DX'$ and $W \cap DX' = 0$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.18}
+If $X$ is a basis for a vector space $V$, then the dimension
+$\dim V = \operatorname{card} X$ does not depend on the choice of basis.
+Prove that if $X$ and $Y$ are bases for $V$, then
+$\operatorname{card} X = \operatorname{card} Y$. Hint: if $X$ is finite,
+use Exercise~\ref{exer:2.17}(1) and induction. If $X$ is infinite, for
+each $x \in X$ choose a finite subset $F(x) = \{y_1, \dots, y_n\} \subseteq
+Y$ with $x \in Dy_1 + \cdots + Dy_n$. Show that
+$Y = \bigcup_{x \in X} F(x)$, and apply the cardinal arithmetic of the
+preliminaries.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Exercise \ref{exer:2.1}.} (1) Define $x * r = rx$. Then
+$(x + y) * r = r(x + y) = rx + ry = x * r + y * r$. Also
+$x * (r * s) = x * (sr) = (sr)x = s(rx) = (x * r) * s$, using
+associativity of the left action. Finally $x * 1 = 1x = x$. So $M$ is a
+right $R^{\mathrm{op}}$-module.
+
+\textbf{Exercise \ref{exer:2.4}.} (2) An element of $A(BX)$ is a finite
+sum $\sum_i a_i (\sum_j b_{ij} x_{ij})$. Rearrange the finite sum to get a
+sum of terms $(a_i b_{ij}) x_{ij}$, which lies in $(AB)X$. The reverse
+inclusion uses $a(bx) = (ab)x$. Part (1) follows from
+Proposition~\ref{prop:span-submodule} when $A$ is a left ideal.
+
+\textbf{Exercise \ref{exer:2.5}.} (1) Suppose $I^n = 0$ and $J^m = 0$.
+Then $(I + J)^{n+m} \subseteq J^n + \cdots$ by the binomial expansion; each
+term contains either $n$ factors from $I$ or $m$ factors from $J$, so it
+is zero. (2) If $I$ is a left ideal, $IR$ is the ideal generated by $I$.
+If $I^n = 0$, then $(IR)^n = I^n R = 0$; the converse follows from
+$I \subseteq IR$.
+
+\textbf{Exercise \ref{exer:2.8}.} Let $x = a/p^n + \mathbb{Z}$ and let
+$m \in \mathbb{Z} \setminus \{0\}$. Write $m = p^k u$ with $p \nmid u$.
+Then $u$ is invertible modulo $p^{n+k}$, so choose $b$ with $bu \equiv a
+\pmod{p^{n+k}}$. Then $y = b/p^{n+k} + \mathbb{Z}$ satisfies $my = x$.
+For (2), if a subgroup contains $a/p^n$ with $a$ not divisible by $p$,
+then it contains $1/p^n$; hence it is generated by some $1/p^n$.
+
+\textbf{Exercise \ref{exer:2.9}.} Apply the maximal principle to the set of
+submodules $K$ with $N \le K$ and $x \notin K$. A union of a chain in this
+set is again such a submodule, so there is a maximal element $K$. For (2),
+if $M = Rx + N$ and $K$ is maximal with $N \le K$ and $x \notin K$, then
+$K$ is maximal in $M$: any larger submodule contains $x$ and $N$, so it is
+$M$.
+
+\textbf{Exercise \ref{exer:2.11}.} (1) $R/P$ is an integral domain
+exactly when $ab \in P$ implies $a \in P$ or $b \in P$. If $M$ is maximal,
+then $R/M$ is a field, hence an integral domain, so $M$ is prime.
+(3) If $R/P$ has the property $x^n = x$ for all $x$, then every nonzero
+element of $R/P$ has an inverse: for $x \ne 0$, $x^{n-1} x = x$, and
+$x^{n-1}$ is an inverse when $n \ge 2$. So $R/P$ is a field.
+
+\textbf{Exercise \ref{exer:2.14}.} (1) Let $J = I_R(R/I) = \{r \in R \mid
+rR \subseteq I\}$. It is a two-sided ideal because it is the annihilator
+of the left module $R/I$, and $J \subseteq I$ because $r \cdot 1 \in I$.
+If $K$ is a two-sided ideal contained in $I$, then for $k \in K$ and
+$r \in R$, $kr \in K \subseteq I$, so $k \in J$.
+
+\textbf{Exercise \ref{exer:2.16}.} (1) Each $I_R(X)$ is a left ideal, and
+an intersection of left ideals is a left ideal. The formula
+$\sup \mathcal{A} \subseteq I_R r_M \sum \mathcal{A}$ holds because
+$r_M(\sum \mathcal{A}) \subseteq r_M(A)$ for each $A \in \mathcal{A}$.
+Conversely, every $A$ is contained in $I_R r_M(A)$, so the other inclusion
+holds by applying $I_R r_M$. Part (2) follows from
+Proposition~\ref{prop:annihilator-order}(1) and (3).
+
+\textbf{Exercise \ref{exer:2.17}.} (1) The set of linearly independent
+subsets of $X$ that contain $Y$ is non-empty and closed under unions of
+chains. A maximal such set $X'$ spans $V$: otherwise some $x \in X$
+lies outside the span, and $X' \cup \{x\}$ is linearly independent.
+(2) Take $Y = \emptyset$ and $X = V$. A maximal linearly independent
+subset is a basis by the same argument. A minimal spanning set is linearly
+independent: if not, one element lies in the span of the others.
+
+\section{Homomorphisms of modules}
+\label{sec:1.3}
+
+Let $R$ be a ring. Let $M$ and $N$ be left $R$-modules. A map
+$f \colon M \to N$ is a \emph{left $R$-homomorphism} when
+\[
+  f(ax + by) = af(x) + bf(y)
+\]
+for all $a, b \in R$ and $x, y \in M$. Thus $f$ is $R$-linear. For
+example, if $R$ is a field, the $R$-homomorphisms are the linear maps. If
+$R = \mathbb{Z}$, they are the homomorphisms of abelian groups. For a ring
+$R$, the map $x \mapsto rx$ is an $R$-homomorphism $M \to M$ for each
+$r \in R$.
+
+For right modules $M_R$ and $N_R$, a map $f \colon M \to N$ is a right
+$R$-homomorphism when $f(xa + yb) = f(x)a + f(y)b$. For bimodules
+${}_R M_S$ and ${}_R N_S$, an $(R, S)$-homomorphism is a map that is
+linear over both $R$ and $S$:
+\[
+  f(rxs + r'x's') = rf(x)s + r'f(x')s'
+\]
+for all $r, r' \in R$, $s, s' \in S$ and $x, x' \in M$. The composition of
+two $R$-homomorphisms that can be composed is again an $R$-homomorphism, and the
+identity map $1_M$ is an $R$-homomorphism. So left $R$-modules and
+$R$-homomorphisms form a concrete category.
+
+If $f \colon M \to N$ is a left $R$-homomorphism, its \emph{image} and
+\emph{kernel} are
+\[
+  \operatorname{Im} f = \{f(x) \in N \mid x \in M\},\qquad
+  \operatorname{Ker} f = \{x \in M \mid f(x) = 0\}.
+\]
+These are submodules of $N$ and $M$, respectively. We also define the
+\emph{co-image} and \emph{cokernel} by
+\[
+  \operatorname{Coim} f = M/\operatorname{Ker} f,\qquad
+  \operatorname{Coker} f = N/\operatorname{Im} f.
+\]
+
+\begin{proposition}
+\label{prop:hom-span}
+Let $M$ and $N$ be left $R$-modules, let $X$ span $M$ and let
+$f \colon M \to N$ be an $R$-homomorphism. Then $\operatorname{Im} f$ is
+spanned by $f(X)$. Moreover, if $g \colon M \to N$ is another
+$R$-homomorphism, then $f = g$ if and only if $f(x) = g(x)$ for all
+$x \in X$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:span-cyclic},
+\[
+  \operatorname{Im} f = f(RX) = R f(X).
+\]
+So $f(X)$ spans $\operatorname{Im} f$. For the second claim, one direction
+is clear. Suppose $f(x) = g(x)$ for all $x \in X$. Let
+\[
+  K = \{y \in M \mid f(y) = g(y)\}.
+\]
+It is easy to check that $K$ is a submodule of $M$. Since $X \subseteq K$,
+we have $M = RX \subseteq K$ by Proposition~\ref{prop:submodule-test}.
+Thus $f(y) = g(y)$ for all $y \in M$.
+\end{proof}
+
+\subsection*{Epimorphisms and monomorphisms}
+
+A homomorphism $f \colon M \to N$ is an \emph{epimorphism} when it is onto
+$N$, and a \emph{monomorphism} when it is injective. For example, the
+inclusion $K \hookrightarrow M$ of a submodule is a monomorphism with image
+$K$. The natural map $\pi_K \colon M \to M/K$, $\pi_K(x) = x + K$, is an
+epimorphism with kernel $K$. We call $\pi_K$ the \emph{natural epimorphism}
+of $M$ onto $M/K$.
+
+An $R$-homomorphism $f \colon M \to N$ is an \emph{isomorphism} when it is
+a bijection. Two modules $M$ and $N$ are \emph{isomorphic}, written
+$M \cong N$, when there is an isomorphism $M \to N$. This relation is an
+equivalence relation.
+
+For any pair of modules $M$ and $N$, there is a zero homomorphism
+$0 \colon M \to N$ given by $x \mapsto 0$. The symbol $0$ is used for zero
+elements, zero submodules and zero homomorphisms. This causes no real
+trouble. Indeed, the zero submodule of $M$ is the unique one-element
+submodule of $M$. Also, any two zero modules are isomorphic, and there is
+a unique isomorphism between them. We identify all zero modules. There is
+a unique homomorphism $M \to 0$, and it is onto. There is a unique
+homomorphism $0 \to M$, and it is injective. For every module $M$, the maps
+$\pi_0 \colon M \to M/0$ and $\pi_M \colon M/M \to 0$ are isomorphisms.
+We identify $M/0$ with $M$ and $M/M$ with $0$.
+
+The next two propositions describe epimorphisms and monomorphisms by
+cancellation properties.
+
+\begin{proposition}
+\label{prop:epi-criteria}
+Let $M$ and $N$ be left $R$-modules and let $f \colon M \to N$ be an
+$R$-homomorphism. The following statements are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $f$ is an epimorphism onto $N$;
+  \item $\operatorname{Im} f = N$;
+  \item for every $R$-module $K$ and every pair $g, h \colon N \to K$ of
+        $R$-homomorphisms, $gf = hf$ implies $g = h$;
+  \item for every $R$-module $K$ and every $R$-homomorphism $g \colon N \to
+        K$, $gf = 0$ implies $g = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The implications (a) $\Leftrightarrow$ (b) and (a) $\Rightarrow$ (c) are
+clear. For (c) $\Rightarrow$ (d), let $h \colon N \to K$ be the zero
+homomorphism. Then $gf = 0$ means $gf = hf$, so (c) gives $g = h = 0$.
+
+For (d) $\Rightarrow$ (b), let $I = \operatorname{Im} f$. Let
+$\pi_I \colon N \to N/I = \operatorname{Coker} f$ be the natural
+epimorphism. Then $\pi_I f = 0$. By (d), $\pi_I = 0$. Since $\pi_I$ is
+onto $N/I$, we get $N/I = 0$, and hence $I = N$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:mono-criteria}
+Let $M$ and $N$ be left $R$-modules and let $f \colon M \to N$ be an
+$R$-homomorphism. The following statements are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $f$ is a monomorphism;
+  \item $\operatorname{Ker} f = 0$;
+  \item for every $R$-module $K$ and every pair $g, h \colon K \to M$ of
+        $R$-homomorphisms, $fg = fh$ implies $g = h$;
+  \item for every $R$-module $K$ and every $R$-homomorphism $g \colon K \to
+        M$, $fg = 0$ implies $g = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The implication (d) $\Rightarrow$ (b) is the key step. Let
+$K = \operatorname{Ker} f$. The inclusion $i_K \colon K \to M$ is an
+$R$-homomorphism and $f i_K = 0$. Assuming (d), we get $i_K = 0$. Then
+$K = \operatorname{Im} i_K = 0$. The other implications are direct:
+(a) $\Rightarrow$ (c) by cancellation, (c) $\Rightarrow$ (d) by taking
+$h = 0$, and (b) $\Rightarrow$ (a) by the definition of the kernel.
+\end{proof}
+
+\begin{proposition}
+\label{prop:iso-inverse}
+Let $M$ and $N$ be left $R$-modules and let $f \colon M \to N$ be an
+$R$-homomorphism. Then $f$ is an isomorphism if and only if there are
+functions $g, h \colon N \to M$ such that
+\[
+  gf = 1_M \qquad\text{and}\qquad fh = 1_N.
+\]
+If these conditions hold, then $g = h$ is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+Suppose the functions $g, h$ exist. Then $gf = 1_M$ shows that $f$ is
+injective, and $fh = 1_N$ shows that $f$ is onto. So $f$ is an
+isomorphism. Also
+\[
+  g = 1_M g = (hf)g = h(fg) = h 1_N = h.
+\]
+Conversely, if $f$ is an isomorphism, it is a bijection. Let
+$g \colon N \to M$ be its inverse function, so $gf = 1_M$ and $fg = 1_N$.
+We check that $g$ is $R$-linear. For $a, b \in R$ and $x, y \in N$,
+\[
+  f(g(ax + by)) = ax + by = f(ag(x) + bg(y)).
+\]
+Since $f$ is injective, $g(ax + by) = ag(x) + bg(y)$. So $g$ is an
+$R$-homomorphism.
+\end{proof}
+
+When $f \colon M \to N$ is an isomorphism, the unique $R$-homomorphism
+$g \colon N \to M$ with $gf = 1_M$ and $fg = 1_N$ is the \emph{inverse}
+of $f$, written $f^{-1}$. Note that in
+Propositions~\ref{prop:epi-criteria} and~\ref{prop:mono-criteria} we did
+not list one-sided inverse maps as equivalent conditions. This omission is
+intentional.
+
+\subsection*{The factor theorem}
+
+A homomorphism $f \colon M \to N$ is said to \emph{factor through} $g$ and
+$h$ when $f = gh$. The next result says that $f$ factors uniquely through
+every epimorphism whose kernel is contained in $\operatorname{Ker} f$, and
+through every monomorphism whose image contains $\operatorname{Im} f$.
+
+\begin{theorem}[Factor theorem for modules]
+\label{thm:module-factor}
+Let $M$, $M'$, $N$ and $N'$ be left $R$-modules and let $f \colon M \to N$
+be an $R$-homomorphism.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $g \colon M \to M'$ is an epimorphism with
+        $\operatorname{Ker} g \subseteq \operatorname{Ker} f$, then there
+        is a unique homomorphism $h \colon M' \to N$ such that $f = hg$.
+        Moreover, $\operatorname{Ker} h = g(\operatorname{Ker} f)$ and
+        $\operatorname{Im} h = \operatorname{Im} f$. Thus $h$ is
+        injective if and only if $\operatorname{Ker} g =
+        \operatorname{Ker} f$, and $h$ is onto if and only if $f$ is onto.
+  \item If $g \colon N' \to N$ is a monomorphism with
+        $\operatorname{Im} f \subseteq \operatorname{Im} g$, then there is
+        a unique homomorphism $h \colon M \to N'$ such that $f = gh$.
+        Moreover, $\operatorname{Ker} h = \operatorname{Ker} f$ and
+        $\operatorname{Im} h = g^{-1}(\operatorname{Im} f)$. Thus $h$ is
+        injective if and only if $f$ is injective, and $h$ is onto if and
+        only if $\operatorname{Im} g = \operatorname{Im} f$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $g$ is onto, each $m' \in M'$ has the form $g(m)$ for some
+$m \in M$. If also $g(l) = m'$, then $m - l \in \operatorname{Ker} g
+\subseteq \operatorname{Ker} f$, so $f(m) = f(l)$. Thus there is a well
+defined function $h \colon M' \to N$ with $f = hg$. Let
+$x', y' \in M'$ and choose $x, y \in M$ with $g(x) = x'$ and
+$g(y) = y'$. For $a, b \in R$,
+\[
+  h(ax' + by') = h(g(ax + by)) = f(ax + by)
+  = af(x) + bf(y) = ah(x') + bh(y').
+\]
+So $h$ is an $R$-homomorphism. The equality $f = hg$ fixes $h$ on the
+image of $g$, which is all of $M'$, so $h$ is unique. The claims about
+kernel and image are immediate.
+
+(2) For each $m \in M$, we have $f(m) \in \operatorname{Im} f \subseteq
+\operatorname{Im} g$. Since $g$ is injective, there is a unique
+$n' \in N'$ with $g(n') = f(m)$. Thus there is a function
+$h \colon M \to N'$ given by $h(m) = n'$ with $f = gh$. The same
+calculation as in (1) shows that $h$ is an $R$-homomorphism. It is unique
+because $g$ is injective. The kernel and image claims are immediate.
+\end{proof}
+
+The next Lean blocks formalize the factor theorem for modules and the first
+isomorphism theorem.
+
+\lean{ModulesBook.Chapter1.module_factorTheorem}
+\leancaption{Lean proof of Theorem~\ref{thm:module-factor}(1) (the factor theorem for modules)}
+\begin{leancode}
+-- Lean proof of Theorem: a linear map with a surjective comparison map factors uniquely through it.
+import Mathlib.LinearAlgebra.Isomorphisms
+
+universe u
+
+namespace ModulesBook.Chapter1
+
+theorem module_factorTheorem {R M M' N : Type u} [Ring R]
+    [AddCommGroup M] [AddCommGroup M'] [AddCommGroup N]
+    [Module R M] [Module R M'] [Module R N]
+    (f : M →ₗ[R] N) (g : M →ₗ[R] M') (hg : Function.Surjective g)
+    (hker : LinearMap.ker g ≤ LinearMap.ker f) :
+    ∃! h : M' →ₗ[R] N, h.comp g = f := by
+  let h : M' →ₗ[R] N := (LinearMap.liftOfSurjective (f := g) hg) ⟨f, hker⟩
+  refine ⟨h, ?_, ?_⟩
+  · ext x
+    exact LinearMap.equivOfSurjective_apply (f := g) (hf := hg) (g := f) hker
+  · intro k hk
+    ext x'
+    obtain ⟨x, rfl⟩ := hg x'
+    have hk' : k (g x) = f x := by
+      have := LinearMap.congr_fun hk x
+      simpa only [LinearMap.comp_apply] using this
+    have hh' : h (g x) = f x := by
+      exact LinearMap.equivOfSurjective_apply (f := g) (hf := hg) (g := f) hker
+    rw [hk', hh']
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+\begin{corollary}[The isomorphism theorems]
+\label{cor:iso-theorems}
+Let $M$ and $N$ be left $R$-modules.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $f \colon M \to N$ is an epimorphism with
+        $\operatorname{Ker} f = K$, then there is a unique isomorphism
+        $\eta \colon M/K \to N$ such that $\eta(m + K) = f(m)$ for all
+        $m \in M$.
+  \item If $K \le L \le M$, then $M/L \cong (M/K)/(L/K)$.
+  \item If $H \le M$ and $K \le M$, then
+        $(H + K)/K \cong H/(H \cap K)$.
+\end{enumerate}
+\end{corollary}
+
+\lean{ModulesBook.Chapter1.module_firstIso}
+\leancaption{Lean proof of Corollary~\ref{cor:iso-theorems}(1) (the first isomorphism theorem for modules)}
+\begin{leancode}
+-- Lean proof: the first isomorphism theorem for modules.
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.LinearAlgebra.Isomorphisms
+namespace ModulesBook.Chapter1
+universe u
+
+/-- Corollary 3.7(1) (the first isomorphism theorem for modules): a
+surjective linear map induces a linear equivalence from the quotient by its
+kernel onto its target. -/
+theorem module_firstIso {R M N : Type u} [Ring R] [AddCommGroup M]
+    [AddCommGroup N] [Module R M] [Module R N]
+    (f : M →ₗ[R] N) (hf : Function.Surjective f) :
+    ∃ e : (M ⧸ LinearMap.ker f) ≃ₗ[R] N,
+      ∀ x : M, e (Submodule.Quotient.mk x) = f x :=
+  ⟨f.quotKerEquivOfSurjective hf, fun x =>
+    f.quotKerEquivOfSurjective_apply_mk hf x⟩
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+\begin{proof}
+(1) Apply Theorem~\ref{thm:module-factor}(1) with $M' = M/K$ and with
+$g = \pi_K \colon M \to M/K$ the natural epimorphism. Its kernel is $K$,
+which equals $\operatorname{Ker} f$. So we get a unique homomorphism
+$\eta \colon M/K \to N$ with $\eta \pi_K = f$. It is injective because
+the kernels are equal, and it is onto because $f$ is onto.
+
+For (2), apply (1) to the epimorphism $M/K \to M/L$ given by $m + K
+\mapsto m + L$. Its kernel is $L/K$. For (3), apply (1) to the
+epimorphism $f'' \colon H \to (H + K)/K$ given by $h \mapsto h + K$. Its
+kernel is $H \cap K$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:lattice-iso}
+Let $M$ and $N$ be left $R$-modules and let $f \colon M \to N$ be an
+epimorphism with kernel $K$. Then the maps
+\[
+  L \longmapsto f(L) = \{f(x) \mid x \in L\}
+\]
+and
+\[
+  P \longmapsto f^{-1}(P) = \{x \in M \mid f(x) \in P\}
+\]
+are inverse lattice isomorphisms between the lattice of submodules of $M$
+that contain $K$ and the lattice of all submodules of $N$.
+\end{corollary}
+
+\begin{proof}
+By the first isomorphism theorem there is an isomorphism
+$\eta \colon M/K \to N$ with $\eta(m + K) = f(m)$. It induces a lattice
+isomorphism between the submodules of $M/K$ and the submodules of $N$.
+By Proposition~\ref{prop:factor-lattice}, $\pi_K$ induces a lattice
+isomorphism between the submodules of $M$ that contain $K$ and the
+submodules of $M/K$. Composing these two isomorphisms gives the maps in
+the statement.
+\end{proof}
+
+\begin{corollary}
+\label{cor:cyclic-factor}
+A left $R$-module $M$ is cyclic if and only if it is isomorphic to a
+factor module of ${}_R R$. If $M = Rx$, then
+$p_x \colon R \to M$, $p_x(r) = rx$, is an epimorphism with kernel
+$I_R(x)$, so $M \cong R/I_R(x)$. Thus $M$ is simple if and only if
+$I_R(x)$ is a maximal left ideal.
+\end{corollary}
+
+\begin{proof}
+If $M = Rx$, then $p_x$ is an $R$-homomorphism. It is onto by
+definition, and its kernel is $I_R(x)$ by definition of the annihilator.
+The first isomorphism theorem gives $R/I_R(x) \cong Rx = M$. Conversely,
+$R/I$ is cyclic, generated by $1 + I$, for each left ideal $I$. The last
+claim follows from Corollary~\ref{cor:factor-simple}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:mono-range}
+Let $M$ and $K$ be left $R$-modules and let $j \colon K \to M$ be a
+monomorphism with image $I$. Then there is a unique isomorphism
+$\nu \colon I \to K$ such that $j\nu = i_I$, where $i_I \colon I \to M$ is
+the inclusion.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:module-factor}(2) with $N = M$, $N' = K$,
+$g = j$, $f = i_I$ and $M' = I$. Since $\operatorname{Im} i_I = I =
+\operatorname{Im} j$, we get a unique homomorphism $\nu \colon I \to K$
+with $j\nu = i_I$. It is injective because $i_I$ is injective. It is onto
+because $\operatorname{Im} j = \operatorname{Im} i_I$.
+\end{proof}
+
+\begin{remark}[Rings and other modules]
+\label{rem:rings-other-modules}
+The definitions and results above translate to right modules and
+bimodules with small changes. There is one warning: ring homomorphisms of
+$R$ need not be bimodule homomorphisms of ${}_R R_R$; see
+Exercise~\ref{exer:3.6}. Let $\varphi \colon R \to S$ be a ring
+homomorphism. It makes $S$ an $(R, R)$-bimodule by
+$(r, s) \mapsto \varphi(r)s$ and $(s, r) \mapsto s\varphi(r)$. Then
+$\varphi \colon {}_R R_R \to {}_R S_R$ is an $(R, R)$-bimodule
+homomorphism. Its image is an $(R, R)$-submodule and also a subring of $S$.
+If $\varphi$ is onto, then the left and right $R$-submodules of $S$ are
+the left and right ideals of the ring $S$. Thus $\varphi$ induces lattice
+isomorphisms between the left, right and two-sided lattice structures of ideals of $S$
+and the corresponding lattice structures of ideals of $R$ that contain
+$\operatorname{Ker}\varphi$. If $\varphi$ is not onto, images of ideals of
+$R$ need not be ideals of $S$.
+\end{remark}
+
+\subsection*{Exact sequences}
+
+A pair of homomorphisms
+\[
+  M' \xrightarrow{f} M \xrightarrow{g} M''
+\]
+is \emph{exact at $M$} when $\operatorname{Im} f = \operatorname{Ker} g$.
+A single homomorphism $f \colon M' \to M$ is exact at $M'$ when the
+image of $0 \to M'$ equals $\operatorname{Ker} f$. It is exact at $M$
+when $\operatorname{Im} f = M$. A sequence (finite or infinite) of
+homomorphisms is \emph{exact} when it is exact at each term.
+
+\begin{proposition}
+\label{prop:exact-special}
+Given modules $M$ and $N$ and a homomorphism $f \colon M \to N$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $0 \to M \xrightarrow{f} N$ is exact if and only if $f$ is
+        injective;
+  \item $M \xrightarrow{f} N \to 0$ is exact if and only if $f$ is onto;
+  \item $0 \to M \xrightarrow{f} N \to 0$ is exact if and only if $f$ is
+        an isomorphism.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), exactness at $M$ says $\operatorname{Ker} f = 0$, which is
+equivalent to the fact that $f$ is injective by Proposition~\ref{prop:mono-criteria}. For (2),
+exactness at $N$ says $\operatorname{Im} f = N$, which is equivalent to
+being onto. Part (3) combines (1) and (2).
+\end{proof}
+
+\begin{proposition}
+\label{prop:kernel-cokernel-exact}
+If $M$ and $N$ are modules and $f \colon M \to N$ is a homomorphism, then
+\[
+  0 \to \operatorname{Ker} f \xrightarrow{\,i\,} M
+  \xrightarrow{\,f\,} N \xrightarrow{\,\pi\,} \operatorname{Coker} f \to 0
+\]
+is exact, where $i$ is the inclusion and $\pi$ is the natural epimorphism
+$N \to N/\operatorname{Im} f$.
+\end{proposition}
+
+\begin{proof}
+The map $i$ has kernel $0$, so the sequence is exact at
+$\operatorname{Ker} f$. By definition, $\operatorname{Im} i =
+\operatorname{Ker} f$, so it is exact at $M$. Also $\operatorname{Im} f =
+\operatorname{Ker} \pi$ by definition of the quotient, so it is exact at
+$N$. Finally, $\pi$ is onto, so it is exact at $\operatorname{Coker} f$.
+\end{proof}
+
+Thus $f \colon M \to N$ is injective exactly when
+\[
+  0 \to M \xrightarrow{f} N \to \operatorname{Coker} f \to 0
+\]
+is exact. It is onto exactly when
+\[
+  0 \to \operatorname{Ker} f \to M \xrightarrow{f} N \to 0
+\]
+is exact. An exact sequence of the form
+\[
+  0 \to K \xrightarrow{f} M \xrightarrow{g} N \to 0
+\]
+is a \emph{short exact sequence}. In such a sequence, $f$ is a
+monomorphism and $g$ is an epimorphism by
+Proposition~\ref{prop:exact-special}. By
+Corollary~\ref{cor:mono-range} and the first isomorphism theorem, there are
+unique isomorphisms $\nu \colon \operatorname{Im} f \to K$ and
+$\eta \colon M/\operatorname{Ker} g \to N$ such that the diagram
+\[
+\begin{tikzcd}
+  0 \ar[r] & K \ar[r,"f"] & M \ar[r,"g"] & N \ar[r] & 0 \\
+            & \operatorname{Im} f \ar[u,"\nu"'] \ar[r,equal] &
+              M/\operatorname{Ker} g \ar[u,"\eta"'] \ar[r,"\pi"] & 0
+\end{tikzcd}
+\]
+commutes, with $\pi$ the natural epimorphism. By exactness,
+$\operatorname{Im} f = \operatorname{Ker} g$. So every short exact
+sequence is isomorphic to one of the form
+\[
+  0 \to M' \xrightarrow{\,i\,} M \xrightarrow{\,\pi\,} M/M' \to 0,
+\]
+where $i$ is the inclusion of a submodule $M' \le M$ and $\pi$ is the
+natural epimorphism. A short exact sequence
+$0 \to K \to M \to N \to 0$ is also called an \emph{extension of $K$ by
+$N$}; see Exercise~\ref{exer:3.13}.
+
+\begin{remark}
+\label{rem:omitted-maps}
+In diagrams we often omit maps that are obvious. For example, in
+$0 \to \operatorname{Ker} f \to M \to N \to 0$, the first map is the
+inclusion. It is also useful to write extra arrows, as in
+$0 \to K \xrightarrow{f} M$ or $M \xrightarrow{g} N \to 0$.
+\end{remark}
+
+The next two lemmas are proved by a direct check in the diagrams. This
+check is often called \emph{diagram chasing}.
+
+\begin{lemma}
+\label{lem:four}
+Suppose that the following diagram of modules and homomorphisms is
+commutative and has exact rows.
+\[
+\begin{tikzcd}
+  0 \ar[r] & A \ar[r,"f"] \ar[d,"\alpha"'] & B \ar[r,"g"] \ar[d,"\beta"'] &
+      C \ar[r] \ar[d,"\gamma"'] & 0 \\
+  0 \ar[r] & A' \ar[r,"f'"'] & B' \ar[r,"g'"'] & C' \ar[r] & 0
+\end{tikzcd}
+\]
+Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $\alpha$, $\gamma$ and $f'$ are injective, then so is $\beta$;
+  \item if $\alpha$, $\gamma$ and $g$ are onto, then so is $\beta$;
+  \item if $\beta$ is injective and $\alpha$ and $g$ are onto, then
+        $\gamma$ is injective;
+  \item if $\beta$ is onto and $f'$ and $\gamma$ are injective, then
+        $\alpha$ is onto.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) It is enough to show that $\operatorname{Ker} \beta = 0$. Let
+$b \in \operatorname{Ker} \beta$. Since the diagram commutes,
+$\gamma g(b) = g' \beta(b) = 0$. Since $\gamma$ is injective,
+$g(b) = 0$. So $b \in \operatorname{Ker} g = \operatorname{Im} f$ by
+exactness of the top row. Choose $a \in A$ with $b = f(a)$. Then
+$f' \alpha(a) = \beta f(a) = \beta(b) = 0$. Since $f'$ and $\alpha$ are
+injective, $a = 0$, and hence $b = f(a) = 0$.
+
+(4) Let $a' \in A'$. Since $\beta$ is onto, there is $b \in B$ with
+$\beta(b) = f'(a')$. Since the diagram commutes and the bottom row is
+exact,
+\[
+  \gamma g(b) = g' \beta(b) = g' f'(a') = 0.
+\]
+Since $\gamma$ is injective, $b \in \operatorname{Ker} g =
+\operatorname{Im} f$. Choose $a \in A$ with $f(a) = b$. Then
+$f' \alpha(a) = \beta f(a) = \beta(b) = f'(a')$. Since $f'$ is
+injective, $\alpha(a) = a'$.
+
+Parts (2) and (3) are proved in the same way, or by passing to the
+opposite arrows.
+\end{proof}
+
+\begin{lemma}[The five lemma]
+\label{lem:five}
+Suppose that the following diagram of modules and homomorphisms is
+commutative and has exact rows.
+\[
+\begin{tikzcd}
+  A \ar[r,"f"] \ar[d,"\alpha"'] & B \ar[r,"g"] \ar[d,"\beta"'] &
+    C \ar[r,"h"] \ar[d,"\gamma"'] & D \ar[r,"k"] \ar[d,"\delta"'] &
+    E \ar[d,"\epsilon"'] \\
+  A' \ar[r,"f'"'] & B' \ar[r,"g'"'] & C' \ar[r,"h'"'] & D' \ar[r,"k'"'] & E'
+\end{tikzcd}
+\]
+Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $\alpha$ is onto and $\beta$ and $\delta$ are injective, then
+        $\gamma$ is injective;
+  \item if $\epsilon$ is injective and $\beta$ and $\delta$ are onto, then
+        $\gamma$ is onto;
+  \item if $\alpha$, $\beta$, $\delta$ and $\epsilon$ are isomorphisms,
+        then so is $\gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), let $c \in C$ with $\gamma(c) = 0$. Then
+$h' \gamma(c) = 0$, so $\delta h(c) = h' \gamma(c) = 0$. Since $\delta$
+is injective, $h(c) = 0$. Exactness gives $c = g(b)$ for some $b \in B$.
+Then $g' \beta(b) = \gamma g(b) = 0$, so $\beta(b) = f'(a')$ for some
+$a' \in A'$. Since $\alpha$ is onto, $a' = \alpha(a)$ for some $a \in A$.
+Then $\beta(f(a)) = f' \alpha(a) = \beta(b)$. Since $\beta$ is injective,
+$f(a) = b$. Hence $c = g(f(a)) = 0$. So $\gamma$ is injective.
+
+For (2), let $c' \in C'$. Since $\delta$ is onto, $h'(c') = \delta(d)$
+for some $d \in D$. Then $k' h'(c') = k' \delta(d) = \epsilon k(d)$. Since
+$\epsilon$ is injective, $k(d) = 0$. So $d = h(c)$ for some $c \in C$.
+Then $h'(c' - \gamma(c)) = h'(c') - \delta h(c) = 0$. Thus
+$c' - \gamma(c) = g'(b')$ for some $b' \in B'$. Since $\beta$ is onto,
+$b' = \beta(b)$ for some $b \in B$. Then
+\[
+  c' = \gamma(c) + g' \beta(b) = \gamma(c) + \gamma g(b)
+  = \gamma(c + g(b)).
+\]
+So $\gamma$ is onto. Part (3) follows from (1) and (2).
+\end{proof}
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:3.1}
+Let $M$ be a left $R$-module. Prove that the following are equivalent:
+(a) $M = 0$;
+(b) for each left $R$-module $N$ there is a unique $R$-homomorphism
+$M \to N$;
+(c) for each left $R$-module $N$ there is a unique $R$-homomorphism
+$N \to M$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.2}
+Let $M$ be a left $R$-module. Prove that the following are equivalent:
+(a) $M$ is simple;
+(b) every nonzero homomorphism $M \to N$ is a monomorphism;
+(c) every nonzero homomorphism $N \to M$ is an epimorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.3}
+Let $f \colon M \to N$ be an $R$-homomorphism. Prove that if $f$ is
+injective, then $I_R(M) \supseteq I_R(N)$, whereas if $f$ is onto, then
+$I_R(M) \subseteq I_R(N)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.4}
+Let $\mathcal{C}$ be a category and let $f \colon A \to B$ be a morphism
+in $\mathcal{C}$. Then $f$ is a monomorphism (epimorphism) when it has the
+left (right) cancellation property in $\mathcal{C}$: for all morphisms
+$g, h \colon C \to A$ (or $g, h \colon B \to C$), $fg = fh$ (or
+$gf = hf$) implies $g = h$. The morphism $f$ is an isomorphism when it is
+invertible in $\mathcal{C}$.
+(1) Prove that if $f \colon A \to B$ and $f' \colon B \to C$ are both
+monomorphisms, both epimorphisms or both isomorphisms, then $f'f$ is a
+monomorphism, epimorphism or isomorphism.
+(2) Prove that in the category of all rings and ring homomorphisms, the
+inclusion map $j \colon \mathbb{Z} \to \mathbb{Q}$ is both a monomorphism
+and an epimorphism but not an isomorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.5}
+Let $R$ be a ring and let $\alpha \colon R \to R$ be a ring
+automorphism. For each left $R$-module $M$, define a new scalar
+multiplication $r * m = \alpha(r)m$. Show that $M$ is a left $R$-module
+under this operation; call it $M'$. Show that $M$ and $M'$ need not be
+$R$-isomorphic. Hint: let $R = \mathbb{R}[X, Y]$, let $\alpha$ interchange
+$X$ and $Y$, and let $M = R/J$ where $J$ is the ideal generated by $X$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.6}
+Let $R$ and $S$ be rings and let $\varphi \colon R \to S$ be a ring
+homomorphism. Then $S$ is an $(R, R)$-bimodule via
+$(r, s) \mapsto \varphi(r)s$ and $(s, r) \mapsto s\varphi(r)$.
+(1) Prove that if $\varphi$ is onto, then the $(R, R)$-submodules of $S$
+are exactly the ideals of $S$. Show that if $\varphi$ is not onto, then
+the images of ideals of $R$ need not be ideals of $S$. Hint: let $S$ be
+a field.
+(2) Let $\sigma \colon R \to M_2(R)$ be given by
+$\sigma(r) = \begin{bmatrix} r & 0 \\ 0 & r \end{bmatrix}$. Then $\sigma$
+is a ring homomorphism, so $M_2(R)$ is an $(R, R)$-bimodule. Show that
+the map $j \colon R \to M_2(R)$ given by
+$j(r) = \begin{bmatrix} r & 0 \\ 0 & r \end{bmatrix}$ is an
+$(R, R)$-homomorphism but not a ring homomorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.7}
+Let $f \colon M \to N$ be an epimorphism and let $K \le M$. Prove that:
+(1) if $K \cap \operatorname{Ker} f = 0$, then $f|_K \colon K \to N$ is a
+monomorphism;
+(2) if $K + \operatorname{Ker} f = M$, then $f|_K \colon K \to N$ is an
+epimorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.8}
+(1) Prove that if $M$ is a finite cyclic $\mathbb{Z}$-module, then there
+is a short exact sequence $0 \to K \to \mathbb{Z} \to M \to 0$.
+(2) Prove that there exists an exact sequence over $\mathbb{Z}$ of the
+form $0 \to \mathbb{Z} \to \mathbb{Z} \to \mathbb{Z}_k \to 0$.
+(3) Prove that there exists an exact sequence over $\mathbb{Z}$ of the
+form $0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.9}
+Let $U$, $V$ and $W$ be real vector spaces of dimensions one, three and
+two, respectively. Let $\{u\}$ be a basis for $U$, let
+$\{v_1, v_2, v_3\}$ be a basis for $V$, and let $\{w_1, w_2\}$ be a
+basis for $W$. Let $f \colon U \to V$ be defined by
+$f(au) = av_1 + av_2$, and let $g \colon V \to W$ be defined by
+$g(a_1 v_1 + a_2 v_2 + a_3 v_3) = a_1 w_1 + a_3 w_2$.
+(1) Prove that the sequence $0 \to U \xrightarrow{f} V \xrightarrow{g} W
+\to 0$ is exact at $U$ and $W$ but not at $V$.
+(2) Prove that there exists $g' \colon V \to W$ such that
+$0 \to U \xrightarrow{f} V \xrightarrow{g'} W \to 0$ is exact.
+(3) Prove that there exists $f' \colon U \to V$ such that
+$0 \to U \xrightarrow{f'} V \xrightarrow{g} W \to 0$ is exact.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.10}
+Let $R$ be a ring and let $M' \xrightarrow{f} M \xrightarrow{g} M''$ be a
+sequence of $R$-modules and $R$-homomorphisms. Prove that this sequence is
+exact if and only if there is a commutative diagram of $R$-modules and
+$R$-homomorphisms whose diagonal sequences are exact.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.11}
+(1) Prove the five lemma (Lemma~\ref{lem:five}).
+(2) Suppose that the diagram
+\[
+\begin{tikzcd}
+  0 \ar[r] & A \ar[r] \ar[d,"\alpha"'] & B \ar[r] \ar[d,"\beta"'] &
+    C \ar[r] \ar[d,"\gamma"'] & 0 \\
+  0 \ar[r] & A' \ar[r] & B' \ar[r] & C' \ar[r] & 0
+\end{tikzcd}
+\]
+is commutative and has exact rows. Assume that $\beta$ is an
+isomorphism. Prove that $\alpha$ is injective and $\gamma$ is onto. Prove
+that $\alpha$ is onto if and only if $\gamma$ is injective.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.12}
+Suppose that the following diagram of modules and homomorphisms is
+commutative and has exact rows.
+\[
+\begin{tikzcd}
+  & 0 \ar[r] & A' \ar[r] \ar[d] & B' \ar[r] \ar[d] & C' \ar[r] \ar[d] & 0 \\
+  & 0 \ar[r] & A \ar[r] \ar[d] & B \ar[r] \ar[d] & C \ar[r] \ar[d] & 0 \\
+  & 0 \ar[r] & A'' \ar[r] \ar[d] & B'' \ar[r] \ar[d] & C'' \ar[r] \ar[d] & 0 \\
+  & & 0 & 0 & 0 &
+\end{tikzcd}
+\]
+Prove that if the middle column is exact, then the last column is exact
+if and only if the first column is exact.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.13}
+Two extensions of $K$ by $N$,
+\[
+  0 \to K \to M \to N \to 0,\qquad
+  0 \to K \to M' \to N \to 0,
+\]
+are \emph{equivalent} when there is a homomorphism $h \colon M \to M'$
+such that the diagram with the identity maps on $K$ and $N$ commutes.
+(1) Prove that if the two extensions are equivalent via $h$, then $h$ is
+an isomorphism.
+(2) Prove that equivalence is an equivalence relation on the class of all
+extensions of $K$ by $N$.
+(3) Given $K$ and $N$, the sequence $0 \to K \to K \times N \to N \to 0$
+with $k \mapsto (k, 0)$ and $(k, n) \mapsto n$ is an extension.
+(4) Prove that there are at least two extensions that are not equivalent of
+$\mathbb{Z}_2$ by $\mathbb{Z}_4$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.14}
+Let $R$ be a commutative integral domain and let $M$ be a left
+$R$-module. The set $T(M) = \{x \in M \mid I_R(x) \ne 0\}$ is a submodule,
+called the \emph{torsion submodule} of ${}_R M$. If $T(M) = M$, then $M$
+is \emph{torsion}; if $T(M) = 0$, then $M$ is \emph{torsion free}. Let
+$f \colon M \to N$ be an $R$-homomorphism. Prove that:
+(1) $T(M/T(M)) = 0$;
+(2) if $N$ is torsion free, then $T(M) \subseteq \operatorname{Ker} f$;
+(3) if $M$ is torsion, then $\operatorname{Im} f \subseteq T(N)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.15}
+Let $R$ be a commutative integral domain. A left $R$-module $M$ is
+\emph{divisible} when $aM = M$ for each nonzero $a \in R$; that is, for
+each $m \in M$ and nonzero $a \in R$, there is $x \in M$ with $m = ax$.
+Let $Q$ be the field of fractions of $R$. Prove that:
+(1) If $M$ is a $Q$-vector space, then as an $R$-module it is divisible
+and torsion free.
+(2) Let $M$ be a divisible and torsion free $R$-module via
+$\lambda \colon R \to \operatorname{End}^l(M)$. Then there is a unique
+ring homomorphism $\theta \colon Q \to \operatorname{End}^l(M)$ with
+$\theta|_R = \lambda$. In particular, $\theta$ induces a $Q$-vector space
+structure on $M$.
+(3) If $f \colon M \to N$ is an $R$-epimorphism and $M$ is $R$-divisible,
+then so is $N$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.16}
+Let $p$ be a prime. Consider the abelian group $\mathbb{Z}_{p^\infty}$ of
+Exercise~\ref{exer:2.8}.
+(1) Prove that $\mathbb{Z}_{p^\infty}$ is divisible. Show also that if
+$n \in \mathbb{Z}$ is not divisible by $p$, then $x \mapsto nx$ defines an
+isomorphism $\mathbb{Z}_{p^\infty} \to \mathbb{Z}_{p^\infty}$.
+(2) Prove that an abelian group $M$ is isomorphic to
+$\mathbb{Z}_{p^\infty}$ if and only if $M$ is spanned by a countable set
+$g_1, g_2, \dots$ of nonzero elements satisfying $p g_1 = 0$ and
+$p g_{n+1} = g_n$ for $n = 1, 2, \dots$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.17}
+Let $p$ be a prime. Consider the abelian group $\mathbb{Z}_{p^\infty}$ and
+let $A(p) = \operatorname{End}^l(\mathbb{Z}_{p^\infty})$. The ring $A(p)$
+is the ring of integers in base $p$.
+(1) Prove that $A(p)$ has a unique subring isomorphic to the ring
+$\mathbb{Z}_{(p)}$ of Exercise~\ref{exer:2.12}.
+(2) Let $g_1, g_2, \dots$ be a spanning set for $\mathbb{Z}_{p^\infty}$
+with $p g_1 = 0$ and $p g_{n+1} = g_n$. Prove that for each
+$\sigma = (a_n)_{n \in \mathbb{N}} \in \mathbb{Z}_p^{\mathbb{N}}$ there
+is an endomorphism $\tilde{\sigma} \in A(p)$ defined by
+\[
+  \tilde{\sigma}(g_n) = a_1 g_n + a_2 g_{n-1} + \cdots + a_n g_1,
+\]
+and the map $\sigma \mapsto \tilde{\sigma}$ is a bijection from
+$\mathbb{Z}_p^{\mathbb{N}}$ onto $A(p)$. Infer that $A(p)$ is not
+isomorphic to $\mathbb{Z}_{(p)}$.
+(3) Write the endomorphism $\tilde{\sigma}$ as a power series
+$\sigma = a_1 + a_2 p + a_3 p^2 + \cdots$. Show that computations in
+$A(p)$ agree with the natural extension of the usual computations with
+integers in base $p$. In particular, deduce that $A(p)$ is commutative.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.18}
+An indexed set $(x_\alpha)_{\alpha \in A}$ in a vector space $V$ is
+linearly independent when $\{x_\alpha \mid \alpha \in A\}$ is linearly
+independent and $\alpha \ne \beta$ implies $x_\alpha \ne x_\beta$. Thus,
+if $(x_\alpha)_{\alpha \in A}$ is a basis for $V$, then
+$\dim V = \operatorname{card} A$. Let $V$ and $W$ be left $D$-vector
+spaces. Prove:
+(1) If $(x_i)_{i \in C}$ is independent in $V$ and
+$(y_i)_{i \in C}$ is an indexed set in $W$, then there is a linear map
+$f \colon V \to W$ with $f(x_i) = y_i$ for all $i \in C$.
+(2) There is an epimorphism (monomorphism) $f \colon V \to W$ if and only
+if $\dim V \ge \dim W$ ($\dim V \le \dim W$). If $f$ is onto
+(injective), then $\dim V = \dim(\operatorname{Ker} f) + \dim W$
+($\dim W = \dim V + \dim(\operatorname{Coker} f)$).
+(3) A linear map $f \colon V \to W$ is onto (injective) if and only if it
+has a right (left) inverse $g \colon W \to V$.
+(4) $V \cong W$ if and only if $\dim V = \dim W$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Exercise \ref{exer:3.1}.} (a) $\Rightarrow$ (b): the zero map is
+the unique map from $0$ to $N$. (b) $\Rightarrow$ (a): apply (b) to
+$N = 0$; the identity map of $M$ and the zero map both go from $M$ to
+$0$, so they are equal, hence $M = 0$. The proof for (c) is similar.
+
+\textbf{Exercise \ref{exer:3.2}.} (a) $\Rightarrow$ (b): if $f \colon M \to
+N$ is nonzero, then $\operatorname{Im} f$ is a nonzero submodule of $N$.
+Since $f \ne 0$, $\operatorname{Ker} f$ is a proper submodule of $M$, so
+$\operatorname{Ker} f = 0$. (b) $\Rightarrow$ (a): if $M$ has a nonzero
+proper submodule $K$, the quotient map $M \to M/K$ is nonzero but not
+injective.
+
+\textbf{Exercise \ref{exer:3.3}.} If $f \colon M \to N$ is injective and
+$r \in I_R(N)$, then $rf(m) = 0$ for all $m$. So $f(rm) = 0$, and
+the fact that $f$ is injective gives $rm = 0$. Hence $r \in I_R(M)$. The proof for onto
+maps is dual: if $f$ is onto and $r \in I_R(M)$, then for $n = f(m)$ we
+have $rn = f(rm) = 0$.
+
+\textbf{Exercise \ref{exer:3.5}.} The map $r \mapsto \alpha(r)$ is a ring
+homomorphism, so $r * m = \alpha(r)m$ gives a left $R$-module structure.
+The module $R/J$ with $J = (X)$ is generated by $1 + J$ with $X(1 + J) =
+0$. For the twisted module, $Y$ acts by $\alpha(Y) = X$, so $Y(1 + J')
+= X(1 + J') \ne 0$ while $X(1 + J') = 0$. Thus the annihilators differ
+and the modules are not isomorphic.
+
+\textbf{Exercise \ref{exer:3.7}.} (1) If $x \in K$ and $f(x) = 0$, then
+$x \in K \cap \operatorname{Ker} f = 0$, so $x = 0$. (2) For any
+$n \in N$, choose $m \in M$ with $f(m) = n$. Write $m = k + r$ with
+$k \in K$ and $r \in \operatorname{Ker} f$. Then $f(k) = f(m) = n$. So
+$f|_K$ is onto.
+
+\textbf{Exercise \ref{exer:3.11}.} (2) The diagram chase is the same as
+in Lemma~\ref{lem:four}, using the two short exact rows. For the last
+claim, apply the snake-like argument from the proof of the five lemma with
+the roles of $\alpha$ and $\gamma$ exchanged.
+
+\textbf{Exercise \ref{exer:3.13}.} (1) By the five lemma applied to the
+diagram between the two sequences, $h$ is an isomorphism. (3) The maps
+$k \mapsto (k, 0)$ and $(k, n) \mapsto n$ form a short exact sequence.
+(4) The split extension $0 \to \mathbb{Z}_2 \to \mathbb{Z}_2 \times
+\mathbb{Z}_2 \to \mathbb{Z}_2 \to 0$ and the extension
+$0 \to \mathbb{Z}_2 \xrightarrow{2} \mathbb{Z}_4 \to \mathbb{Z}_2 \to 0$
+are not equivalent: the first has a section $\mathbb{Z}_2 \to
+\mathbb{Z}_2 \times \mathbb{Z}_2$, while the second has no section.
+
+\textbf{Exercise \ref{exer:3.14}.} (1) If $x + T(M)$ has nonzero
+annihilator $r \in R$, then $rx \in T(M)$, so $srx = 0$ for some nonzero
+$s \in R$. Thus $x \in T(M)$, so $x + T(M) = 0$. (2) If $x \in T(M)$,
+then $rx = 0$ for some $r \ne 0$, so $r f(x) = f(rx) = 0$. Since $N$ is
+torsion free, $f(x) = 0$. (3) If $x \in M = T(M)$, then $rx = 0$ for some
+$r \ne 0$, so $r f(x) = 0$ and $f(x) \in T(N)$.
+
+\textbf{Exercise \ref{exer:3.15}.} (2) Define $\theta(a/b)m = b^{-1}(am)$
+for $a/b \in Q$ and $m \in M$. This is well defined because $M$ is
+torsion free: if $a/b = c/d$, then $(ad - bc)m = 0$. It is additive and
+multiplicative by the same calculation. It extends $\lambda$ and is
+unique because every element of $Q$ has the form $a/b$ with $b \ne 0$.
+
+\section{Categories of modules and endomorphism rings}
+\label{sec:1.4}
+
+For two left $R$-modules $M$ and $N$, the set of all $R$-homomorphisms
+$M \to N$ is written $\operatorname{Hom}_R(M, N)$. It is a subset of the
+set of all functions $M \to N$. We can add two homomorphisms and take
+their negative point by point.
+
+\begin{proposition}
+\label{prop:hom-group}
+If $M$ and $N$ are left $R$-modules, then $\operatorname{Hom}_R(M, N)$ is
+an abelian group under the addition $(f + g)(x) = f(x) + g(x)$ for
+$x \in M$.
+\end{proposition}
+
+\begin{proof}
+If $f, g \in \operatorname{Hom}_R(M, N)$ and $a, b \in R$, then
+\[
+  (f + g)(ax + by) = f(ax + by) + g(ax + by)
+  = a(f(x) + g(x)) + b(f(y) + g(y)).
+\]
+So $f + g$ is an $R$-homomorphism. The operation is associative and
+commutative because addition in $N$ has these properties. The zero
+homomorphism is the identity, and $(-f)(x) = -f(x)$ is the inverse of $f$.
+\end{proof}
+
+Given a ring $R$, the category of left $R$-modules is the system
+\[
+  {}_R\mathbf{Mod} = ({}_R\mathcal{M}, \operatorname{Hom}_R, \circ),
+\]
+where ${}_R\mathcal{M}$ is the class of all left $R$-modules,
+$\operatorname{Hom}_R$ assigns to each pair the group
+$\operatorname{Hom}_R(M, N)$, and $\circ$ is composition of functions.
+This is a concrete category. Its objects are left $R$-modules $(M, \lambda)$
+with underlying set $M$. Its morphisms are left $R$-homomorphisms. We also
+write $M \in {}_R\mathbf{Mod}$ and $f \in {}_R\mathbf{Mod}$ for objects and
+morphisms.
+
+There are many other module categories. The category
+$\mathbf{Mod}_R = (\mathcal{M}_R, \operatorname{Hom}_R, \circ)$ has right
+$R$-modules and right $R$-homomorphisms. The category
+${}_R\mathbf{Mod}_S$ has left $R$-, right $S$-bimodules and their
+homomorphisms. Let ${}_R\mathbf{fMod}$ be the full sub-category of
+finitely spanned left $R$-modules, and let $\mathbf{fMod}_R$ be the
+corresponding category of finitely spanned right $R$-modules.
+
+The homomorphism groups interact well with change of rings. Let $M$ and $N$
+be left $S$-modules and let $\varphi \colon R \to S$ be a ring
+homomorphism. Then $\varphi$ induces a left $R$-module structure on $M$
+and on $N$. Every $S$-homomorphism $f \colon M \to N$ is also an
+$R$-homomorphism, because
+\[
+  f(rx) = f(\varphi(r)x) = \varphi(r)f(x) = rf(x).
+\]
+So we have an inclusion of abelian groups
+\[
+  \operatorname{Hom}_S(M, N) \subseteq \operatorname{Hom}_R(M, N)
+  = \operatorname{Hom}_{\varphi(R)}(M, N)
+  \subseteq \operatorname{Hom}_{\mathbb{Z}}(M, N).
+\]
+If $I$ is an ideal of $R$ with $IM = 0$ and $IN = 0$, then every
+$R$-homomorphism between them is an $R/I$-homomorphism. Hence
+\[
+  \operatorname{Hom}_R(M, N) = \operatorname{Hom}_{R/I}(M, N).
+\]
+
+In general, $\operatorname{Hom}_R(M, N)$ need not be an $R$-module. The
+formula $(af)(x) = af(x)$ can fail to be $R$-linear when $a$ is not
+central. For example, $a(bx) = abf(x)$ need not equal $b(af(x)) = baf(x)$.
+However, actions on $M$ and $N$ do give module structures on
+$\operatorname{Hom}_R(M, N)$ when the sides are correct.
+
+\begin{proposition}
+\label{prop:hom-bimodule}
+Let $M$ and $N$ be abelian groups and let $R$, $S$ and $T$ be rings. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item bimodules ${}_R M_S$ and ${}_R N_T$ induce a left $S$-, right $T$-bimodule
+        structure on $\operatorname{Hom}_R(M, N)$ via
+        \[
+          (sf)(x) = f(xs),\qquad (ft)(x) = f(x)t;
+        \]
+  \item bimodules ${}_S M_R$ and ${}_T N_R$ induce a left $T$-, right $S$-bimodule
+        structure on $\operatorname{Hom}_R(M, N)$ via
+        \[
+          (tf)(x) = tf(x),\qquad (fs)(x) = f(sx).
+        \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), let $s \in S$ and $f \in \operatorname{Hom}_R(M, N)$. For
+$r \in R$ and $x \in M$,
+\[
+  (sf)(rx) = f((rx)s) = f(r(xs)) = r f(xs) = r(sf)(x).
+\]
+So $sf$ is an $R$-homomorphism. For $s, s' \in S$ and $x \in M$,
+\[
+  (s(s'f))(x) = (s'f)(xs) = f((xs)s') = f(x(ss')) = ((ss')f)(x).
+\]
+So $(s, f) \mapsto sf$ is a left action of $S$. For $t \in T$,
+\[
+  ((sf)t)(x) = (sf)(x)t = f(xs)t = (ft)(xs) = (s(ft))(x).
+\]
+Thus the left $S$-action and the right $T$-action commute, and
+$\operatorname{Hom}_R(M, N)$ is an $S$--$T$-bimodule. Part (2) is
+checked in the same way.
+\end{proof}
+
+There are two rules to remember about these transfers. The basic action
+of $R$ on $M$ and $N$ does not pass to $\operatorname{Hom}_R(M, N)$. Also,
+the side changes when we transfer the action from the first variable $M$,
+and it stays the same when we transfer the action from the second variable
+$N$.
+
+When we write $\operatorname{Hom}_R({}_R M_S, {}_R N_T)$, we mean
+$\operatorname{Hom}_R(M, N)$ with the bimodule structure of
+Proposition~\ref{prop:hom-bimodule}(1). In particular, the regular
+bimodule ${}_R R_R$ gives for each left $R$-module $M$ a left $R$-module
+$\operatorname{Hom}_R({}_R R_R, {}_R M)$ and a right $R$-module
+$\operatorname{Hom}_R({}_R M, {}_R R_R)$. The second is the $R$-dual of
+$M$. The first is just a copy of $M$.
+
+\begin{proposition}
+\label{prop:hom-from-ring}
+Given a left $R$-module $M$, there is a left $R$-isomorphism
+\[
+  \rho \colon M \longrightarrow \operatorname{Hom}_R(R, M),\qquad
+  \rho(x)(a) = ax.
+\]
+Moreover, if $M$ is a bimodule ${}_R M_S$, then $\rho$ is an
+$(R, S)$-isomorphism.
+\end{proposition}
+
+\begin{proof}
+For each $x \in M$, the map $\rho(x) \colon R \to M$ is an
+$R$-homomorphism: for $a, b, a', b' \in R$,
+\[
+  \rho(x)(ab + a'b') = (ab + a'b')x = a\rho(x)(b) + a'\rho(x)(b').
+\]
+The map $\rho$ is $R$-linear because for $a, b, c \in R$,
+\[
+  \rho(ax + by)(c) = c(ax + by) = cax + cby
+  = (a\rho(x) + b\rho(y))(c)
+\]
+by Proposition~\ref{prop:hom-bimodule}(1). It is injective: if
+$\rho(x) = 0$, then $x = \rho(x)(1) = 0$. It is onto: if
+$f \in \operatorname{Hom}_R(R, M)$, then $f(a) = af(1) =
+\rho(f(1))(a)$. The statement for a bimodule is checked in the same way.
+\end{proof}
+
+The next Lean block formalizes Proposition~\ref{prop:hom-from-ring}.
+
+\lean{ModulesBook.Chapter1.homFromRingEquiv}
+\leancaption{Lean proof of Proposition~\ref{prop:hom-from-ring} (the module is the homomorphisms from the ring)}
+\begin{leancode}
+-- Lean proof of Proposition: the module is isomorphic to the group of linear maps from the ring.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.LinearMap.Defs
+
+universe u
+
+namespace ModulesBook.Chapter1
+
+noncomputable section
+
+def homFromRingEquiv (R M : Type u) [Ring R] [AddCommGroup M]
+    [Module R M] : (R →ₗ[R] M) ≃+ M where
+  toFun f := f 1
+  invFun x :=
+    { toFun := fun a => a • x
+      map_add' := fun a b => add_smul a b x
+      map_smul' := fun r a => by
+        rw [RingHom.id_apply, smul_eq_mul, mul_smul] }
+  map_add' f g := rfl
+  left_inv f := by
+    apply LinearMap.ext
+    intro a
+    change a • f 1 = f a
+    have h := f.map_smul a (1 : R)
+    rw [smul_eq_mul, mul_one] at h
+    exact h.symm
+  right_inv x := by
+    change (1 : R) • x = x
+    exact one_smul R x
+
+end
+
+end ModulesBook.Chapter1
+\end{leancode}
+
+In the next sections we will see that $\rho$ is natural in $M$. There is
+a useful general form of this result for idempotents. Let $e \in R$ be a
+nonzero idempotent. Then $eRe$ is a ring with identity $e$. For each left
+$R$-module $M$, the set
+\[
+  eM = \{ex \mid x \in M\}
+\]
+is a subgroup of $M$. It is a left $eRe$-module via
+$(ere, ex) \mapsto erex$.
+
+\begin{proposition}
+\label{prop:hom-idempotent}
+Let $e \in R$ and $f \in S$ be nonzero idempotents and let ${}_R M_S$ be a
+bimodule. Then $eReM_S$ and ${}_R M f S f$ are bimodules, and the maps
+\[
+  \rho \colon eM \longrightarrow \operatorname{Hom}_R(Re, M),\qquad
+  \rho(em)(re) = rem,
+\]
+and
+\[
+  \lambda \colon Mf \longrightarrow \operatorname{Hom}_S(fS, M),\qquad
+  \lambda(mf)(fs) = mfs,
+\]
+are bimodule isomorphisms.
+\end{proposition}
+
+\begin{proof}
+We check the first map. Let $m \in M$ and $x = em \in eM$. The map
+$\rho(x) \colon Re \to M$, $re \mapsto rex$, is well defined because
+$e$ is an idempotent. It is $R$-linear since $a(re)x = (are)x$. If
+$\rho(x) = 0$, then $x = \rho(x)(e) = rex$ with $r = 1$ and $e$ acting as
+the identity on $x$; more directly, $\rho(x)(e) = ex = x = 0$. So $\rho$
+is injective. If $g \colon Re \to M$ is an $R$-homomorphism, put
+$m = g(e) \in M$. Then $m = g(e e) = e g(e) = em$, so $m \in eM$, and
+for each $re \in Re$,
+\[
+  \rho(em)(re) = rem = r g(e) = g(re).
+\]
+So $g = \rho(em)$ and $\rho$ is onto. The second map is proved in the
+same way with the sides changed.
+\end{proof}
+
+\begin{corollary}
+\label{cor:hom-idempotent}
+If $e$ and $f$ are idempotents in a ring $R$, then
+\[
+  \operatorname{Hom}_R(Re, Rf) \cong eRf \cong
+  \operatorname{Hom}_R(fR, eR).
+\]
+The group $eRf$ is a left $eRe$- and right $fRf$-bimodule.
+\end{corollary}
+
+\begin{proof}
+Take $S = R$ and $M = R$ in Proposition~\ref{prop:hom-idempotent}. For
+the first map we get
+$\operatorname{Hom}_R(Re, R) \cong eR$. The same formula applied to the
+map $g \mapsto g(e)$ for $g \colon Re \to Rf$ shows that
+$\operatorname{Hom}_R(Re, Rf) \cong eRf$. For the right modules, use the
+second map of Proposition~\ref{prop:hom-idempotent} with $e$ and $f$
+exchanged.
+\end{proof}
+
+\subsection*{Endomorphism rings and bi-endomorphisms}
+
+An $R$-homomorphism of $M$ to itself is an \emph{$R$-endomorphism} of
+$M$. An $R$-isomorphism from $M$ to itself is an \emph{$R$-automorphism}.
+By Proposition~\ref{prop:hom-group}, $\operatorname{Hom}_R(M, M)$ is an
+abelian group. It is also closed under composition of maps. If $M \ne 0$,
+then $\operatorname{Hom}_R(M, M)$ is a subring of the ring of
+endomorphisms of the abelian group $M$.
+
+There are two endomorphism rings, depending on the side of the operators.
+Let $\operatorname{End}^l_R(M)$ and $\operatorname{End}^r_R(M)$ be the
+rings of endomorphisms of ${}_R M$ treated as left operators and as right
+operators. These rings are opposite to each other. We adopt a convention.
+For a left $R$-module $M$ we write $\operatorname{End}({}_R M) =
+\operatorname{End}^r_R(M)$ for the endomorphism ring operating on the
+right. For a right $R$-module $N$ we write $\operatorname{End}(N_R) =
+\operatorname{End}^l_R(N)$ for the endomorphism ring operating on the
+left. Thus endomorphisms operate on the side opposite to the index
+inside the parentheses.
+
+Suppose that ${}_S M$ is a nonzero left $S$-module and $\varphi \colon
+R \to S$ is a ring homomorphism. Then, as rings,
+\[
+  \operatorname{End}({}_S M) \subseteq
+  \operatorname{End}({}_R M) =
+  \operatorname{End}({}_{\varphi(R)} M) \subseteq
+  \operatorname{End}_{\mathbb{Z}}(M).
+\]
+Also, if $I$ is an ideal of $R$ with $IM = 0$, then
+\[
+  \operatorname{End}({}_R M) = \operatorname{End}({}_{R/I} M).
+\]
+For a nonzero left $R$-module $M$, the ring $\operatorname{End}({}_R M)$
+is a subring of $\operatorname{End}^r_{\mathbb{Z}}(M)$. Thus
+$(M, \iota)$ is a right $\operatorname{End}({}_R M)$-module, where
+$\iota \colon \operatorname{End}({}_R M) \to
+\operatorname{End}^r_{\mathbb{Z}}(M)$ is the inclusion. The condition
+$f \in \operatorname{End}({}_R M)$ means that
+\[
+  (rx)f = r(xf)
+\]
+for all $r \in R$, $x \in M$ and $f \in \operatorname{End}({}_R M)$. So
+$M$ is a left $R$-, right $\operatorname{End}({}_R M)$-bimodule.
+
+Conversely, let $M$ be a left $R$-module and a right $S$-module via
+$\rho \colon S \to \operatorname{End}^r_{\mathbb{Z}}(M)$. For $s \in S$,
+the map $\rho(s)$ lies in $\operatorname{End}({}_R M)$ exactly when
+$r(xs) = (rx)s$ for all $r \in R$ and $x \in M$. Thus the image of $\rho$
+lies in $\operatorname{End}({}_R M)$ exactly when $M$ is an
+$(R, S)$-bimodule.
+
+\begin{proposition}
+\label{prop:bimodule-representation}
+Let $R$ and $S$ be rings and let $M$ be an abelian group. Suppose that $M$
+is a left $R$-module via $\lambda \colon R \to
+\operatorname{End}^l_{\mathbb{Z}}(M)$ and a right $S$-module via
+$\rho \colon S \to \operatorname{End}^r_{\mathbb{Z}}(M)$. Then the
+following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $M$ is an $(R, S)$-bimodule;
+  \item $\lambda \colon R \to \operatorname{End}(M_S)$ is a ring
+        homomorphism;
+  \item $\rho \colon S \to \operatorname{End}({}_R M)$ is a ring
+        homomorphism.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Condition (a) says $r(xs) = (rx)s$ for all $r \in R$, $s \in S$ and
+$x \in M$. This is exactly the condition that each $\lambda(r)$ is an
+$S$-endomorphism of $M$, which is (b). It is also exactly the condition
+that each $\rho(s)$ is an $R$-endomorphism of $M$, which is (c).
+\end{proof}
+
+For a bimodule ${}_R M_S$ we therefore have canonical ring homomorphisms
+\[
+  \lambda \colon R \longrightarrow \operatorname{End}(M_S),\qquad
+  \rho \colon S \longrightarrow \operatorname{End}({}_R M),
+\]
+given by $\lambda(r)(x) = rx$ and $\rho(s)(x) = xs$. The module ${}_R M$
+is faithful exactly when $\lambda$ is injective, and $M_S$ is faithful
+exactly when $\rho$ is injective. If both $\lambda$ and $\rho$ are onto,
+then ${}_R M_S$ is \emph{balanced}. If both are isomorphisms, then
+${}_R M_S$ is \emph{faithfully balanced}.
+
+For example, let $S$ be a field and let $M_S$ be a nonzero vector space.
+Let $R = \operatorname{End}(M_S)$ be the ring of $S$-linear
+transformations of $M$, viewed as left operators. Then ${}_R M_S$ is a
+bimodule, and both ${}_R M$ and $M_S$ are faithful. Also every
+$R$-endomorphism of $M$ is multiplication by a scalar in $S$; see
+Exercise~\ref{exer:4.4}. So ${}_R M_S$ is faithfully balanced.
+
+\begin{proposition}
+\label{prop:regular-faithfully-balanced}
+If $R$ is a ring and $\lambda$ and $\rho$ denote left and right
+multiplication, then
+\[
+  \lambda \colon R \longrightarrow \operatorname{End}(R_R),\qquad
+  \rho \colon R \longrightarrow \operatorname{End}({}_R R)
+\]
+are ring isomorphisms. Thus the regular bimodule ${}_R R_R$ is faithfully
+balanced.
+\end{proposition}
+
+\begin{proof}
+The maps $\lambda$ and $\rho$ are ring homomorphisms by
+Proposition~\ref{prop:bimodule-representation}. They are bijective by
+Proposition~\ref{prop:hom-from-ring} and its right-hand version.
+\end{proof}
+
+Let $M$ be a left $R$-module and let $T = \operatorname{End}({}_R M)$. By
+Proposition~\ref{prop:bimodule-representation}, there is a bimodule
+${}_R M_T$ with the $T$-action induced by the identity map of $T$. The
+endomorphism ring of $M_T$ is called the \emph{bi-endomorphism ring} of
+${}_R M$:
+\[
+  B = \operatorname{BiEnd}({}_R M) = \operatorname{End}(M_T).
+\]
+The elements of $B$ are the \emph{bi-endomorphisms} of ${}_R M$. Since
+${}_R M_T$ is a bimodule, $\lambda(r) \in \operatorname{BiEnd}({}_R M)$
+for every $r \in R$. Thus there is a ring homomorphism
+\[
+  \lambda \colon R \longrightarrow \operatorname{BiEnd}({}_R M),
+\]
+the natural homomorphism of $R$ into the bi-endomorphism ring. Also, by
+Proposition~\ref{prop:bimodule-representation}, the left $R$-module $M$
+becomes a bimodule ${}_B M_T$ with $(b, x) \mapsto b(x)$ and
+$(x, t) \mapsto xt$.
+
+\begin{proposition}
+\label{prop:biend-faithfully-balanced}
+If $M$ is a left $R$-module, then ${}_B M_T$ with
+$B = \operatorname{BiEnd}({}_R M)$ and $T = \operatorname{End}({}_R M)$ is
+a faithfully balanced bimodule.
+\end{proposition}
+
+\begin{proof}
+Let $T = \operatorname{End}({}_R M)$ and
+$B = \operatorname{BiEnd}({}_R M) = \operatorname{End}(M_T)$. Then ${}_B M$
+and $M_T$ are faithful by definition. Every $T$-homomorphism $M \to M$ is
+multiplication by an element of $B$ by definition of $B$. Because the
+natural ring homomorphism $\lambda \colon R \to B$ satisfies
+$\lambda(r)x = rx$, we have
+\[
+  \operatorname{End}({}_B M) \subseteq \operatorname{End}({}_R M) = T.
+\]
+On the other hand every $t \in T$ commutes with $B$ and is a
+$B$-endomorphism. So equality holds and the bimodule is faithfully
+balanced.
+\end{proof}
+
+There is a parallel theory for right modules. If $N_R$, then
+${}_T N_B$ is faithfully balanced, where $T = \operatorname{End}(N_R)$ and
+$B = \operatorname{BiEnd}(N_R)$. Also right multiplication
+$\rho \colon R \to \operatorname{BiEnd}(N_R)$ is the natural
+homomorphism.
+
+\begin{remark}
+\label{rem:biend-stable}
+By Proposition~\ref{prop:biend-faithfully-balanced}, the natural chain
+from $R$ to $T = \operatorname{End}({}_R M)$ to
+$B = \operatorname{BiEnd}({}_R M)$ stabilizes. That is, $T$ is the
+tri-endomorphism ring of ${}_B M$ and also equals
+$\operatorname{BiEnd}(M_T)$.
+\end{remark}
+
+A nonzero left $R$-module ${}_R M$ is \emph{balanced} when the derived
+bimodule ${}_R M_T$ is balanced. Thus ${}_R M$ is balanced exactly when
+$\lambda \colon R \to \operatorname{BiEnd}({}_R M)$ is onto. It is both
+balanced and faithful exactly when $\lambda$ is an isomorphism. There is
+a similar notion for right modules.
+
+There is a real difference between balanced bimodules and balanced
+one-sided modules.
+
+\begin{proposition}
+\label{prop:balanced-bimodule-modules}
+If ${}_R M_S$ is a (faithfully) balanced bimodule, then ${}_R M$ and
+$M_S$ are (faithful and) balanced modules.
+\end{proposition}
+
+\begin{proof}
+Let ${}_R M_S$ be balanced. Then $\rho \colon S \to
+\operatorname{End}({}_R M)$ is onto. Every endomorphism in
+$\operatorname{End}(M_S)$ is multiplication by an element of $R$, and
+every endomorphism in $\operatorname{End}({}_R M)$ is multiplication by
+an element of $S$. Thus the natural maps $R \to
+\operatorname{End}(M_S)$ and $S \to \operatorname{End}({}_R M)$ have
+images that are all of the opposite endomorphism rings, so both modules
+are balanced. Faithfulness follows in the same way because $\lambda$ and
+$\rho$ are injective.
+\end{proof}
+
+The converse of Proposition~\ref{prop:balanced-bimodule-modules} is false.
+For example, over a $2$-dimensional vector space over a field, both
+one-sided modules are balanced, but the bimodule is not. By
+Proposition~\ref{prop:regular-faithfully-balanced} and
+Proposition~\ref{prop:balanced-bimodule-modules}, both ${}_R R$ and $R_R$
+are balanced. By Proposition~\ref{prop:biend-faithfully-balanced} and
+Proposition~\ref{prop:balanced-bimodule-modules}, every module is balanced
+over its endomorphism ring and over its bi-endomorphism ring.
+
+Let $e \in R$ be a nonzero idempotent. An argument like the one for
+Proposition~\ref{prop:regular-faithfully-balanced} describes the ring
+$eRe$ as the endomorphism ring of the principal left ideal $Re$.
+
+\begin{proposition}
+\label{prop:idempotent-endRe}
+If $e$ is a nonzero idempotent in a ring $R$, then the maps
+\[
+  \rho \colon eRe \longrightarrow \operatorname{End}({}_R Re),\qquad
+  \rho(ere)(ae) = aere,
+\]
+and
+\[
+  \lambda \colon eRe \longrightarrow \operatorname{End}((eR)_R),\qquad
+  \lambda(ere)(ea) = erea,
+\]
+are ring isomorphisms. In particular, $eRe \cong
+\operatorname{End}({}_R Re) \cong \operatorname{End}((eR)_R)$.
+\end{proposition}
+
+\begin{proof}
+We check the first map. For $x = ere \in eRe$, the map $\rho(x)$ sends
+$ae \in Re$ to $aere = aex$. It is an $R$-endomorphism of $Re$. The map
+$\rho$ is a ring homomorphism because multiplication in $eRe$ is the
+restriction of multiplication in $R$. If $\rho(x) = 0$, then evaluating
+at $e$ gives $x e = x = 0$. So $\rho$ is injective. Let
+$f \in \operatorname{End}({}_R Re)$ and put $x = f(e) \in Re$. Since
+$f$ is $R$-linear and $e$ is idempotent, $x = f(e e) = e f(e) = ex$.
+Also $x \in Re$ means $x = x e$. Thus $x = exe \in eRe$. For every
+$ae \in Re$,
+\[
+  \rho(x)(ae) = a x e = a x = a f(e) = f(ae).
+\]
+So $f = \rho(x)$, and $\rho$ is onto. The second map is proved in the
+same way.
+\end{proof}
+
+\begin{remark}
+\label{rem:biend-purpose}
+The bi-endomorphism ring has a practical use. Suppose we have a
+representation $\lambda \colon R \to \operatorname{End}^l_{\mathbb{Z}}(M)$
+that behaves well. For example, ${}_R M$ may be simple or faithful, or
+its endomorphism ring may be a simple ring or an integral domain. From
+this behavior we can often compute $B = \operatorname{BiEnd}({}_R M)$.
+Then $B$ gives a more stable description of the representation, by
+Remark~\ref{rem:biend-stable}.
+\end{remark}
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:4.1}
+Let $p$ be a positive prime. Compute each of the abelian groups
+$\operatorname{Hom}_{\mathbb{Z}}(0, \mathbb{Z})$,
+$\operatorname{Hom}_{\mathbb{Z}}(\mathbb{Z}_{p^\infty}, 0)$ and
+$\operatorname{Hom}_{\mathbb{Z}}(\mathbb{Z}_{p^\infty}, \mathbb{Z})$.
+Hint: use Exercises~\ref{exer:3.14}, \ref{exer:3.15} and
+\ref{exer:3.16}.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.2}
+Let $\mathcal{F}$ be the full sub-category of ${}_{\mathbb{Z}}\mathbf{Mod}$
+whose objects are all torsion free abelian groups, and let $\mathcal{D}$
+be the full sub-category whose objects are all divisible groups.
+(1) Prove that in $\mathcal{F}$ the map $f \colon \mathbb{Z} \to
+\mathbb{Z}$, $f(x) = 2x$, is an epimorphism, even though it is not an
+epimorphism in ${}_{\mathbb{Z}}\mathbf{Mod}$.
+(2) Prove that in $\mathcal{D}$ the natural map
+$f \colon \mathbb{Q} \to \mathbb{Q}/\mathbb{Z}$ is a monomorphism, even
+though it is not a monomorphism in ${}_{\mathbb{Z}}\mathbf{Mod}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.3}
+Let $R$ be a ring, let $K = \operatorname{Cen} R$ and let ${}_R M$ be a
+nonzero left $R$-module. Prove that $\operatorname{End}({}_R M)$ is a
+$K$-algebra via $\varphi \colon K \to \operatorname{End}({}_R M)$ with
+$\varphi(r)(x) = rx$. Moreover, if ${}_R M$ is faithful, then $\varphi$
+is an injection into $\operatorname{Cen}(\operatorname{End}({}_R M))$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.4}
+Let $D$ be a division ring, let $V_D$ be a nonzero vector space and let
+$R = \operatorname{End}(V_D)$. Then ${}_R V_D$ is a bimodule that is
+faithful over both $R$ and $D$. Prove that:
+(1) ${}_R V_D$ is balanced;
+(2) if $X$ is a basis for $V_D$, then $R \cong {}_{CF}M_X(D)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.5}
+Let ${}_R M_S$ be a faithfully balanced bimodule. Show that there is a
+ring isomorphism $\varphi \colon \operatorname{Cen} R \to \operatorname{Cen} S$
+such that $km = m\varphi(k)$ for all $m \in M$ and $k \in \operatorname{Cen} R$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.6}
+Let ${}_R M$ be a nonzero module. Prove that:
+(1) as sets of functions,
+\[
+  \operatorname{Cen}(\operatorname{BiEnd}({}_R M)) =
+  \operatorname{Cen}(\operatorname{End}({}_R M));
+\]
+(2) if $R$ is commutative, then ${}_R M$ is balanced if and only if every
+element in $\operatorname{Cen}(\operatorname{End}({}_R M))$ is
+multiplication by an element of $R$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.7}
+Every abelian group $M$ admits a unique $(\mathbb{Z}, \mathbb{Z})$-bimodule
+structure ${}_{\mathbb{Z}} M_{\mathbb{Z}}$. Prove that if $M$ is a
+finitely generated abelian group, then ${}_{\mathbb{Z}} M_{\mathbb{Z}}$
+is balanced if and only if $M$ is cyclic.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.8}
+Let $I$ be the ideal of the polynomial ring $\mathbb{Q}[X, Y]$ generated
+by $\{X^2, XY, Y^2\}$ and let $R = \mathbb{Q}[X, Y]/I$. By
+Proposition~\ref{prop:regular-faithfully-balanced}, the regular bimodule
+${}_R R_R$ is faithfully balanced. Prove that ${}_R R_R$ has submodules
+and factor modules that are not balanced.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.9}
+(1) Prove Proposition~\ref{prop:hom-idempotent}.
+(2) Prove Proposition~\ref{prop:idempotent-endRe}.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.10}
+Compute both the endomorphism ring $T$ and the bi-endomorphism ring $B$ of
+each of the modules:
+(1) ${}_{\mathbb{Z}} \mathbb{Q}$;
+(2) ${}_R Re$, where $R$ is the ring of $3 \times 3$ lower triangular
+matrices over a field $K$ and $e$ is a primitive idempotent.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.11}
+Let $M$ be a nonzero abelian group with $S = \operatorname{End}^l(M)$.
+Suppose that $M$ is a left $R$-module via $\lambda \colon R \to S$. Let
+$R'$ be the set of elements of $S$ that commute with $\lambda(R)$. Then
+$R'$ acts on $M$. Set $R'' = \{x \in S \mid x\text{ commutes with all }
+r' \in R'\}$. The rings $R'$ and $R''$ are the first and second
+commuting rings of ${}_R M$. Prove that:
+(1) $R' = (\operatorname{End}({}_R M))^{\mathrm{op}}$ and
+$R'' = \operatorname{BiEnd}({}_R M)$;
+(2) $R''' = R'$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.12}
+Let $I$ be a two-sided ideal of a ring $R$. Then $R/I$ is both a ring and
+a left $R$-module. Let $f \colon R \to R/I$ be the natural left
+$R$-epimorphism with kernel $I$. Prove that, as rings,
+$\operatorname{End}({}_R(R/I)) \cong R/I$, and that there is a ring
+homomorphism $\varphi \colon R \to \operatorname{End}({}_R(R/I))$ such
+that $f(xr) = f(x)\varphi(r)$ for all $x, r \in R$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.13}
+Generalize Exercise~\ref{exer:4.12}. Let $M$ and $N$ be left $R$-modules
+and let $f \colon M \to N$ be an $R$-epimorphism. Suppose further that
+$\operatorname{Ker} f$ is stable under $\operatorname{End}({}_R M)$; that
+is, $\operatorname{Ker} f$ is a right $\operatorname{End}({}_R M)$-submodule
+of $M$. Prove that there is a ring homomorphism
+$\varphi \colon \operatorname{End}({}_R M) \to \operatorname{End}({}_R N)$
+such that $f(m\gamma) = f(m)\varphi(\gamma)$ for all $m \in M$ and
+$\gamma \in \operatorname{End}({}_R M)$. Show also that
+$\operatorname{Ker}\varphi =
+r_{\operatorname{End}({}_R M)}(M/\operatorname{Ker} f)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.14}
+Let $M$ and $N$ be left $R$-modules and let $f \colon M \to N$ be an
+$R$-isomorphism. Prove that:
+(1) there is a ring isomorphism
+$\varphi_1 \colon \operatorname{End}({}_R M) \to
+\operatorname{End}({}_R N)$ such that $f(m\gamma) = f(m)\varphi_1(\gamma)$
+for all $m \in M$ and $\gamma \in \operatorname{End}({}_R M)$;
+(2) there is a ring isomorphism
+$\varphi_2 \colon \operatorname{BiEnd}({}_R M) \to
+\operatorname{BiEnd}({}_R N)$ such that $f(bm) = \varphi_2(b)f(m)$ for all
+$m \in M$ and $b \in \operatorname{BiEnd}({}_R M)$;
+(3) if ${}_R M$ is balanced, then so is ${}_R N$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.15}
+Let $R$ and $S$ be rings and let $\varphi \colon R \to S$ be a ring
+homomorphism. For each left $S$-module $M$, let $T_\varphi(M)$ be the left
+$R$-module $(M, \gamma)$ where $\gamma(r)(x) = \varphi(r)x$. For each
+$f \in \operatorname{Hom}_S(M, N)$, let $T_\varphi(f) = f$. Prove that:
+(1) $T_\varphi$ defines a functor from ${}_S\mathbf{Mod}$ to
+${}_R\mathbf{Mod}$;
+(2) if $\varphi$ is not onto, then the restriction of $T_\varphi$ to
+finitely spanned left $S$-modules need not be a functor to finitely
+spanned left $R$-modules.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.16}
+Let $I$ be an ideal of $R$. For each ${}_R M$, let $F(M)$ be the left
+$R/I$-module $M/IM$. For each $f \in \operatorname{Hom}_R(M, N)$, let
+$F(f) \colon M/IM \to N/IN$ be given by $x + IM \mapsto f(x) + IN$. Prove
+that $F$ defines a functor from ${}_R\mathbf{Mod}$ to
+${}_{R/I}\mathbf{Mod}$. Show that the restriction of $F$ to finitely
+spanned modules is a functor to finitely spanned $R/I$-modules.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.17}
+Let $R$ be a ring and let $e \in R$ be a nonzero idempotent. For each
+${}_R M$, let $T_e(M) = eM$, where $eM$ is the left $eRe$-module defined
+above. For each left $R$-homomorphism $f \colon M \to N$, let
+$T_e(f) = f|_{eM}$. Prove that $T_e$ defines an additive functor from
+${}_R\mathbf{Mod}$ to ${}_{eRe}\mathbf{Mod}$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Exercise \ref{exer:4.1}.} We have
+$\operatorname{Hom}_{\mathbb{Z}}(0, \mathbb{Z}) = 0$ and
+$\operatorname{Hom}_{\mathbb{Z}}(\mathbb{Z}_{p^\infty}, 0) = 0$. Also
+$\operatorname{Hom}_{\mathbb{Z}}(\mathbb{Z}_{p^\infty}, \mathbb{Z}) =
+0$: the image of a homomorphism from a divisible group is divisible, and
+the only divisible subgroup of $\mathbb{Z}$ is $0$.
+
+\textbf{Exercise \ref{exer:4.3}.} The map $\varphi$ is a ring
+homomorphism because $K$ is central in $R$. If ${}_R M$ is faithful and
+$\varphi(r) = 0$, then $rx = 0$ for all $x \in M$, so $r = 0$. Every
+$\varphi(r)$ commutes with every $f \in \operatorname{End}({}_R M)$
+because $f(rx) = rf(x)$. So $\varphi(r)$ lies in the center of the
+endomorphism ring.
+
+\textbf{Exercise \ref{exer:4.4}.} (1) Let $\alpha \in
+\operatorname{End}({}_R V)$. Suppose $x \in V$ and $x, \alpha(x)$ are
+$D$-linearly independent. Then there is $r \in R$ with $r x = 0$ and
+$r(\alpha(x)) \ne 0$, contradicting that $\alpha$ is $R$-linear. So
+$\alpha(x) = x d$ for some $d \in D$, independent of $x$; hence $\alpha$
+is multiplication by $d$. (2) A matrix in ${}_{CF}M_X(D)$ acts on $X$ by
+column finite sums, and every $D$-linear map $V \to V$ is given by such a
+matrix in the basis $X$.
+
+\textbf{Exercise \ref{exer:4.5}.} For $k \in \operatorname{Cen} R$, the
+map $m \mapsto km$ is an $R$-endomorphism of $M$ and also an
+$S$-endomorphism? Since ${}_R M_S$ is faithfully balanced, every
+endomorphism of $M_T$ comes from a unique element of $R$. Since $k$ is
+central, multiplication by $k$ is an $S$-endomorphism. Conversely, every
+element of $\operatorname{Cen} S$ corresponds to an $R$-endomorphism.
+This gives the isomorphism, and the identity $km = m\varphi(k)$ follows
+from the definitions.
+
+\textbf{Exercise \ref{exer:4.7}.} By the structure theorem for finitely
+generated abelian groups, $M \cong \mathbb{Z}^n \oplus \mathbb{Z}_{d_1}
+\oplus \cdots \oplus \mathbb{Z}_{d_k}$. If $M$ is not cyclic, then one
+can construct an endomorphism that is not multiplication by an integer.
+If $M$ is cyclic, then every endomorphism is multiplication by a unique
+integer, and ${}_{\mathbb{Z}} M_{\mathbb{Z}}$ is balanced.
+
+\textbf{Exercise \ref{exer:4.10}.} (1) Every endomorphism of
+${}_{\mathbb{Z}}\mathbb{Q}$ is multiplication by a rational number, so
+$T \cong \mathbb{Q}$ and $B \cong \mathbb{Q}$. (2) For a primitive
+idempotent $e$ in a full matrix ring over a field, $eRe \cong K$ and
+$\operatorname{End}({}_R Re) \cong eRe$, $\operatorname{BiEnd}({}_R Re)
+\cong eRe$.
+
+\textbf{Exercise \ref{exer:4.14}.} (1) Define
+$\varphi_1(\gamma) = f \gamma f^{-1}$. This is a ring isomorphism and
+$f(m\gamma) = (f m)\varphi_1(\gamma)$? Check:
+$(f m)\varphi_1(\gamma) = f(m)\,(f \gamma f^{-1})?$ The action is on the
+right; write $f(m\gamma) = f(m)\,(f \gamma f^{-1})$ after identifying
+maps. (2) Define $\varphi_2(b) = f b f^{-1}$ on the left. (3) Under these
+isomorphisms the natural maps $R \to \operatorname{BiEnd}({}_R M)$
+correspond, so balance is preserved.

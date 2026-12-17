@@ -1,0 +1,3211 @@
+\chapter{Finiteness Conditions for Modules}
+\label{chap:3}
+
+Chapter 1 and Chapter 2 built the basic language of modules, direct sums and
+products. This chapter uses that language to classify modules by finiteness
+conditions. We study semisimple modules, finitely generated modules, chain
+conditions, composition series and indecomposable decompositions. These
+notions describe how a module can be built from simple or indecomposable
+pieces. We follow Anderson and Fuller \cite[Chapter 3]{modules}.
+
+Section~\ref{sec:3.1} studies semisimple modules, their socle and their
+radical. Section~\ref{sec:3.2} introduces finitely generated and finitely
+cogenerated modules, and the ascending and descending chain conditions.
+Section~\ref{sec:3.3} treats modules with a composition series. Finally,
+Section~\ref{sec:3.4} studies decompositions of modules into indecomposable
+summands and the Krull-Schmidt Theorem.
+
+Throughout this chapter, $R$ is a ring with identity $1$. The word module
+means a left $R$-module unless we say otherwise. We write $R$-$\mathbf{Mod}$
+for the category of left $R$-modules. For an indexed family of submodules
+$(M_\alpha)_{\alpha\in A}$, we write $\sum_{\alpha\in A} M_\alpha$ for
+their sum and $\bigoplus_{\alpha\in A} M_\alpha$ for their direct sum.
+
+\section{Semisimple Modules: The Socle and the Radical}
+\label{sec:3.1}
+
+A vector space over a division ring has a basis. Its dimension does not
+depend on the choice of basis. Every linearly independent set extends to a
+basis. A module that is a direct sum of simple modules has similar
+properties. These modules are the semisimple modules. They form one of the
+most important classes in module theory.
+
+\begin{example}[A first example of semisimple modules]
+\label{ex:3.1}
+The ring $\mathbb{Z}$ acts on the abelian group $\mathbb{Z}/6\mathbb{Z}$.
+The Chinese remainder theorem gives an isomorphism
+\[
+  \mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z}
+    \oplus \mathbb{Z}/3\mathbb{Z}.
+\]
+Each summand is a simple $\mathbb{Z}$-module. A nonzero submodule of
+$\mathbb{Z}/2\mathbb{Z}$ is the whole group, and the same holds for
+$\mathbb{Z}/3\mathbb{Z}$. Thus $\mathbb{Z}/6\mathbb{Z}$ is a direct sum of
+simple modules. The simple $\mathbb{Z}$-modules are exactly the groups
+$\mathbb{Z}/p\mathbb{Z}$ with $p$ a prime number.
+\end{example}
+
+We first recall a basic description of simple modules. If $M$ is a maximal
+left ideal of $R$, then $R/M$ is a simple left $R$-module. Conversely, every
+simple left $R$-module has this form.
+
+\begin{proposition}[Simple modules and maximal left ideals]
+\label{prop:3.2}
+A left $R$-module $T$ is simple if and only if $T \cong R/M$ for some
+maximal left ideal $M$ of $R$.
+\end{proposition}
+\lean{ModulesBook.Chapter3.simple_iff_quot_maximal}
+\leancaption{Lean proof of Proposition~\ref{prop:3.2} (simple modules are quotients by maximal left ideals)}
+\begin{leancode}
+-- Lean proof: simple modules are quotients by maximal left ideals.
+import Mathlib.RingTheory.SimpleModule.Basic
+open Module
+namespace ModulesBook.Chapter3
+
+/-- A left module is simple if and only if it is isomorphic to `R / I`
+for a maximal left ideal `I`. -/
+theorem simple_iff_quot_maximal {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] :
+    IsSimpleModule R M ↔
+      ∃ I : Ideal R, I.IsMaximal ∧ Nonempty (M ≃ₗ[R] R ⧸ I) :=
+  isSimpleModule_iff_quot_maximal
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+If $M$ is a maximal left ideal, then the submodules of $R/M$ correspond to
+the left ideals of $R$ that contain $M$. Hence $R/M$ has only the
+submodules $0$ and $R/M$, so it is simple. Conversely, take $0 \ne x \in T$.
+The map $r \mapsto rx$ from $R$ to $T$ is surjective because $T$ is simple.
+Its kernel $M$ is a maximal left ideal of $R$. The first isomorphism theorem
+gives $T \cong R/M$.
+\end{proof}
+
+We can also describe simple modules through their homomorphisms. A nonzero
+map from a simple module is injective. Dually, a nonzero map onto a simple
+module is surjective.
+
+\begin{proposition}[Characterization of simple modules]
+\label{prop:3.3}
+A left $R$-module $T$ is simple if and only if $T \ne 0$ and every nonzero
+$R$-homomorphism $f \colon T \to N$ is injective.
+\end{proposition}
+\lean{ModulesBook.Chapter3.simple_iff_injective_or_zero}
+\leancaption{Lean proof of Proposition~\ref{prop:3.3} (a simple module has no proper kernel)}
+\begin{leancode}
+-- Lean proof: simple modules have only zero and injective maps out.
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.RingTheory.SimpleRing.DivisionRing
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- A module is simple if and only if it is nontrivial and every nonzero
+linear map from it is injective. -/
+theorem simple_iff_injective_or_zero (R : Type u) (M : Type u) [Ring R]
+    [AddCommGroup M] [Module R M] :
+    IsSimpleModule R M ↔
+      Nontrivial M ∧
+        ∀ (N : Type u) [AddCommGroup N] [Module R N] (f : M →ₗ[R] N),
+          f = 0 ∨ Function.Injective f :=
+  isSimpleModule_iff_eq_zero_or_injective R M
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+If $T$ is simple and $f \colon T \to N$ is nonzero, then $\ker f \ne T$.
+Since the only submodules of $T$ are $0$ and $T$, we get $\ker f = 0$, and
+$f$ is injective. Conversely, suppose that $T \ne 0$ and every nonzero map
+from $T$ is injective. Let $K$ be a submodule of $T$. The quotient map
+$T \to T/K$ is either zero or injective. If it is zero, then $K = T$. If it
+is injective, then $K = 0$. Thus $T$ is simple.
+\end{proof}
+
+\begin{definition}[Semisimple module]
+\label{def:3.4}
+Let $(T_\alpha)_{\alpha \in A}$ be an indexed family of simple submodules
+of a left $R$-module $M$. If
+\[
+  M = \bigoplus_{\alpha \in A} T_\alpha,
+\]
+then this direct sum is a \emph{semisimple decomposition} of $M$, and $M$
+is a \emph{semisimple module}.
+\end{definition}
+
+Every simple module is semisimple. The zero module is semisimple, since it
+is the empty direct sum. Direct sums of simple modules are also
+semisimple. Semisimple modules need not be numerous for every ring, but
+every ring has at least one simple module when $R \ne 0$.
+
+\begin{example}[Semisimple modules]
+\label{ex:3.5}
+Let $D$ be a division ring and let $V$ be a left $D$-vector space. Choose a
+basis $(e_\alpha)_{\alpha \in A}$ of $V$. Then each subspace $D e_\alpha$
+is simple, and $V = \bigoplus_{\alpha \in A} D e_\alpha$. Thus every vector
+space over a division ring is semisimple. In particular, every module over
+a field is semisimple. The module $\mathbb{Z}/6\mathbb{Z}$ from
+Example~\ref{ex:3.1} is semisimple. The module $\mathbb{Z}/4\mathbb{Z}$ is
+not semisimple. Its only simple submodule is $2\mathbb{Z}/4\mathbb{Z}$, and
+this is not a direct summand of $\mathbb{Z}/4\mathbb{Z}$.
+\end{example}
+
+The next lemma is a general form of the fact that every independent set in a
+vector space extends to a basis. It is the main tool for studying semisimple
+modules.
+
+\begin{lemma}[Exchange lemma for simple submodules]
+\label{lem:3.6}
+Let $(T_\alpha)_{\alpha \in A}$ be an indexed family of simple submodules
+of a left $R$-module $M$. Suppose that
+\[
+  M = \sum_{\alpha \in A} T_\alpha.
+\]
+Then for every submodule $K$ of $M$ there is a subset $B \subseteq A$ such
+that the family $(T_\beta)_{\beta \in B}$ is independent and
+\[
+  M = K \oplus \left(\bigoplus_{\beta \in B} T_\beta\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $K \le M$. By Zorn's Lemma, choose a subset $B \subseteq A$ that is
+maximal with two properties. First, the sum of the $T_\beta$ for
+$\beta \in B$ is direct. Second, $K \cap \sum_{\beta \in B} T_\beta = 0$.
+Then $N = K + \sum_{\beta \in B} T_\beta = K \oplus \bigoplus_{\beta \in B}
+T_\beta$ is direct. We claim that $N = M$. Take $\alpha \in A$. Since
+$T_\alpha$ is simple, either $T_\alpha \cap N = T_\alpha$ or
+$T_\alpha \cap N = 0$. The second case contradicts the maximality of $B$.
+Thus $T_\alpha \le N$ for every $\alpha$, and so $M = N$.
+\end{proof}
+
+\begin{proposition}[Spanning by simple submodules]
+\label{prop:3.7}
+If a module $M$ is spanned by an indexed family $(T_\alpha)_{\alpha \in A}$
+of simple submodules, then $M$ is semisimple. More precisely, there is a
+subset $B \subseteq A$ with $M = \bigoplus_{\beta \in B} T_\beta$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:3.6} with $K = 0$.
+\end{proof}
+
+\begin{proposition}[Exact sequences and semisimple modules]
+\label{prop:3.8}
+Let $M$ be a semisimple left $R$-module, say
+$M = \bigoplus_{\alpha \in A} T_\alpha$ with each $T_\alpha$ simple. If
+\[
+  0 \longrightarrow K \xrightarrow{f} M \xrightarrow{g} N \longrightarrow 0
+\]
+is a short exact sequence of left $R$-modules, then the sequence splits.
+Moreover, $K$ and $N$ are semisimple.
+\end{proposition}
+\lean{ModulesBook.Chapter3.submodule_quotient_semisimple}
+\leancaption{Lean proof of Proposition~\ref{prop:3.8} (submodules and quotients of a semisimple module are semisimple)}
+\begin{leancode}
+-- Lean proof: submodules and quotients of a semisimple module are semisimple.
+import Mathlib.RingTheory.SimpleModule.Basic
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- Every submodule and every quotient of a semisimple module is
+semisimple. -/
+theorem submodule_quotient_semisimple {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] [IsSemisimpleModule R M]
+    (K : Submodule R M) :
+    IsSemisimpleModule R K ∧ IsSemisimpleModule R (M ⧸ K) :=
+  ⟨inferInstance, inferInstance⟩
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+The image $\operatorname{Im} f$ is a submodule of $M$. By
+Lemma~\ref{lem:3.6}, there is a subset $B \subseteq A$ such that
+$M = \operatorname{Im} f \oplus \left(\bigoplus_{\beta \in B} T_\beta\right)$.
+Thus the sequence splits. Also $N \cong M/\operatorname{Im} f \cong
+\bigoplus_{\beta \in B} T_\beta$. From the same decomposition we get
+$K \cong \operatorname{Im} f \cong
+\bigoplus_{\alpha \in A \setminus B} T_\alpha$. Hence $K$ and $N$ are
+semisimple.
+\end{proof}
+
+\begin{corollary}[Simple submodules of a sum]
+\label{cor:3.9}
+Let $(T_\alpha)_{\alpha \in A}$ be an indexed family of simple submodules
+of $M$. Suppose that $T$ is a simple submodule of $M$ and
+$T \cap \sum_{\alpha \in A} T_\alpha \ne 0$. Then $T \cong T_\alpha$ for
+some $\alpha \in A$.
+\end{corollary}
+
+\begin{proof}
+We may replace $M$ by $T + \sum_{\alpha \in A} T_\alpha$ and assume that
+$M = \sum_{\alpha \in A} T_\alpha$. By Proposition~\ref{prop:3.7}, $M$ is
+semisimple, so $M = \bigoplus_{\beta \in B} T_\beta$ for some subset $B$.
+The simple submodule $T$ of $M$ meets one summand $T_\beta$ in a nonzero
+submodule. Hence $T \cong T_\beta$.
+\end{proof}
+
+The following theorem collects the main characterizations of semisimple
+modules.
+
+\begin{theorem}[Characterizations of semisimple modules]
+\label{thm:3.10}
+For a left $R$-module $M$ the following statements are equivalent.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $M$ is semisimple.
+  \item $M$ is generated by simple modules.
+  \item $M$ is a sum of some family of simple submodules.
+  \item $M$ is the sum of all its simple submodules.
+  \item Every submodule of $M$ is a direct summand of $M$.
+  \item Every short exact sequence of left $R$-modules that starts and
+  ends at $0$ and has middle term is isomorphic to $M$ splits.
+\end{enumerate}
+\end{theorem}
+\lean{ModulesBook.Chapter3.semisimple_iff_submodule_complemented}
+\lean{ModulesBook.Chapter3.semisimple_iff_generated_by_simples}
+\leancaption{Lean proof of Theorem~\ref{thm:3.10}, parts (a), (b) and (e) (semisimple modules)}
+\begin{leancode}
+-- Lean proof: semisimple modules are join of simples and have complements.
+import Mathlib.RingTheory.SimpleModule.Basic
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- A module is semisimple if and only if every submodule is a direct
+summand. -/
+theorem semisimple_iff_submodule_complemented {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] :
+    IsSemisimpleModule R M ↔
+      ∀ K : Submodule R M, ∃ L : Submodule R M, IsCompl K L := by
+  rw [isSemisimpleModule_iff, complementedLattice_iff]
+
+/-- A module is semisimple if and only if it is the join of its simple
+submodules. -/
+theorem semisimple_iff_generated_by_simples {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] :
+    IsSemisimpleModule R M ↔
+      sSup {N : Submodule R M | IsSimpleModule R N} = ⊤ :=
+  ⟨fun _ => IsSemisimpleModule.sSup_simples_eq_top R M,
+    fun h => IsSemisimpleModule.of_sSup_simples_eq_top h⟩
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+The implication (a) $\Rightarrow$ (f) is Proposition~\ref{prop:3.8}. The
+implication (f) $\Rightarrow$ (e) follows by applying (f) to the exact
+sequence $0 \to K \to M \to M/K \to 0$. The implication (b) $\Rightarrow$
+(a) is Proposition~\ref{prop:3.7}. The implications (b) $\Rightarrow$ (c)
+$\Rightarrow$ (d) are immediate. We prove (e) $\Rightarrow$ (d). Assume
+(e). We first show that every nonzero submodule of $M$ contains a simple
+submodule. Let $0 \ne x \in M$. The cyclic module $Rx$ has a maximal
+submodule $H$. By (e), we have $M = H \oplus H'$ for some submodule $H'$
+of $M$. The modular law gives $Rx = Rx \cap (H \oplus H') = H \oplus
+(Rx \cap H')$. Thus $Rx \cap H' \cong Rx/H$ is simple. Hence $Rx$ has a
+simple submodule. Let $N$ be the sum of all simple submodules of $M$. By
+(e), $M = N \oplus N'$ for some submodule $N'$ of $M$. Since $N \cap N'=0$,
+the module $N'$ has no simple submodule. The previous paragraph then gives
+$N'=0$. Thus $N=M$, and (d) holds.
+\end{proof}
+
+\begin{example}[Semisimple modules over a division ring and over $\mathbb{Z}$]
+\label{ex:3.11}
+If $R$ is a division ring, then every $R$-module is generated by its cyclic
+submodules. Every nonzero cyclic $R$-module is simple. Theorem~\ref{thm:3.10}
+shows that every $R$-module is semisimple. An abelian group $M$ is
+semisimple as a $\mathbb{Z}$-module if and only if it is spanned by its
+elements of prime order. For example, $\mathbb{Z}/6\mathbb{Z}$ is the sum
+of the subgroups of orders $2$ and $3$.
+\end{example}
+
+\subsection*{The socle}
+
+The equivalence (a) $\Leftrightarrow$ (b) in Theorem~\ref{thm:3.10} says
+that the semisimple modules are the modules generated by simple modules. It
+follows that every module has a largest semisimple submodule. To see this,
+recall that for modules $N$ and $M$ the \emph{trace} of $N$ in $M$ is the
+sum of the images of all homomorphisms $N \to M$. It is the largest
+submodule of $M$ that is a quotient of a direct sum of copies of $N$.
+
+\begin{definition}[Socle]
+\label{def:3.12}
+The \emph{socle} of a left $R$-module $M$ is the sum of all simple
+submodules of $M$. We write
+\[
+  \operatorname{Soc} M = \sum \{K \le M \mid K \text{ is simple}\}.
+\]
+Equivalently, $\operatorname{Soc} M$ is the trace in $M$ of the class of
+simple left $R$-modules.
+\end{definition}
+\lean{ModulesBook.Chapter3.socle}
+\leancaption{Lean definition: socle of a module (Definition~\ref{def:3.12})}
+\begin{leancode}
+-- Lean definition: socle of a module.
+import Mathlib.RingTheory.SimpleModule.Basic
+open Module
+namespace ModulesBook.Chapter3
+
+/-- The socle of a module is the join of all its simple submodules. -/
+def socle (R M : Type*) [Ring R] [AddCommGroup M] [Module R M] :
+    Submodule R M :=
+  sSup {N : Submodule R M | IsSimpleModule R N}
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proposition}[Semisimple modules and their socle]
+\label{prop:3.13}
+A left $R$-module $M$ is semisimple if and only if
+$\operatorname{Soc} M = M$.
+\end{proposition}
+\lean{ModulesBook.Chapter3.socle_eq_top_iff}
+\leancaption{Lean proof of Proposition~\ref{prop:3.13} (a module equals its socle exactly when it is semisimple)}
+\begin{leancode}
+-- Lean proof: a module equals its socle exactly when it is semisimple.
+import Mathlib.RingTheory.SimpleModule.Basic
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- The socle of a module is the join of all its simple submodules. -/
+def socle (R M : Type*) [Ring R] [AddCommGroup M] [Module R M] :
+    Submodule R M :=
+  sSup {N : Submodule R M | IsSimpleModule R N}
+
+/-- A module is semisimple if and only if its socle is the whole module. -/
+theorem socle_eq_top_iff {R M : Type u} [Ring R] [AddCommGroup M]
+    [Module R M] :
+    socle R M = ⊤ ↔ IsSemisimpleModule R M := by
+  constructor
+  · intro h
+    rw [socle] at h
+    exact IsSemisimpleModule.of_sSup_simples_eq_top h
+  · intro h
+    exact IsSemisimpleModule.sSup_simples_eq_top R M
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+By Theorem~\ref{thm:3.10}, $M$ is semisimple exactly when $M$ is the sum
+of its simple submodules. That sum is $\operatorname{Soc} M$.
+\end{proof}
+
+Recall that a submodule $L$ of $M$ is \emph{essential} in $M$, written
+$L \trianglelefteq M$, when $K \cap L \ne 0$ for every nonzero submodule
+$K$ of $M$. A submodule $L$ of $M$ is \emph{superfluous} in $M$, written
+$L \ll M$, when $L + N = M$ implies $N = M$ for every submodule $N$ of
+$M$. A submodule is \emph{minimal} when it is nonzero and has no nonzero
+proper submodule. A minimal submodule is the same thing as a simple
+submodule.
+
+\begin{proposition}[Two descriptions of the socle]
+\label{prop:3.14}
+Let $M$ be a left $R$-module. Then
+\[
+  \operatorname{Soc} M
+    = \sum \{K \le M \mid K \text{ is minimal in } M\}
+    = \bigcap \{L \le M \mid L \text{ is essential in } M\}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first equality is immediate from the definitions. For the second
+equality, let $T \le M$ be simple. If $L$ is essential in $M$, then
+$T \cap L \ne 0$. Since $T$ is simple, this gives $T \le L$. Thus
+$\operatorname{Soc} M$ is contained in every essential submodule of $M$.
+Let $H$ be the intersection of all essential submodules of $M$. We claim
+that $H$ is semisimple. Let $N \le H$. Choose a submodule $N'$ of $M$ with
+$N \cap N' = 0$ and $N + N'$ essential in $M$. Then $N + N' = N \oplus N'$
+is essential in $M$. Since $N \le H \le N \oplus N'$, the modular law gives
+$H = H \cap (N \oplus N') = N \oplus (H \cap N')$. Thus $N$ is a direct
+summand of $H$. By Theorem~\ref{thm:3.10}, $H$ is semisimple, so
+$H \le \operatorname{Soc} M$.
+\end{proof}
+
+\begin{example}[Socles of abelian groups]
+\label{ex:3.15}
+For the $\mathbb{Z}$-module $\mathbb{Z}$, we have
+$\operatorname{Soc}\mathbb{Z}=0$. Indeed, $\mathbb{Z}$ has no minimal
+nonzero subgroup. For $\mathbb{Z}/4\mathbb{Z}$, the only simple submodule
+is $2\mathbb{Z}/4\mathbb{Z}$, so
+$\operatorname{Soc}(\mathbb{Z}/4\mathbb{Z}) = 2\mathbb{Z}/4\mathbb{Z}$.
+This submodule is essential in $\mathbb{Z}/4\mathbb{Z}$. The group
+$\mathbb{Z}/6\mathbb{Z}$ is semisimple, so it equals its socle.
+\end{example}
+
+\begin{proposition}[Homomorphisms preserve the socle]
+\label{prop:3.16}
+Let $M$ and $N$ be left $R$-modules and let $f \colon M \to N$ be an
+$R$-homomorphism. Then
+\[
+  f(\operatorname{Soc} M) \le \operatorname{Soc} N.
+\]
+In particular, $\operatorname{Soc} M$ is a left $R$-module and a right
+module over the endomorphism ring $\operatorname{End}({}_R M)$.
+\end{proposition}
+
+\begin{proof}
+The socle is a sum of simple submodules $T$ of $M$. The image $f(T)$ is
+either $0$ or isomorphic to $T$, because $T$ is simple. In both cases
+$f(T) \le \operatorname{Soc} N$. Hence $f(\operatorname{Soc} M) \le
+\operatorname{Soc} N$. The endomorphisms of $M$ are homomorphisms
+$M \to M$, so they preserve $\operatorname{Soc} M$.
+\end{proof}
+
+\begin{corollary}[Socle of a submodule]
+\label{cor:3.17}
+Let $M$ be a left $R$-module and let $K \le M$. Then
+\[
+  \operatorname{Soc} K = K \cap \operatorname{Soc} M.
+\]
+In particular, $\operatorname{Soc}(\operatorname{Soc} M) =
+\operatorname{Soc} M$.
+\end{corollary}
+
+\begin{proof}
+The inclusion map $K \to M$ sends $\operatorname{Soc} K$ into
+$\operatorname{Soc} M$ by Proposition~\ref{prop:3.16}. Hence
+$\operatorname{Soc} K \le K \cap \operatorname{Soc} M$. By
+Proposition~\ref{prop:3.8}, the submodule $K \cap \operatorname{Soc} M$ of
+the semisimple module $\operatorname{Soc} M$ is semisimple. Therefore it
+lies in $\operatorname{Soc} K$.
+\end{proof}
+
+\begin{corollary}[When the socle is essential]
+\label{cor:3.18}
+Let $M$ be a left $R$-module. Then $\operatorname{Soc} M$ is essential in
+$M$ if and only if every nonzero submodule of $M$ contains a minimal
+submodule.
+\end{corollary}
+
+\begin{proof}
+If every nonzero submodule of $M$ contains a minimal submodule, then every
+nonzero submodule meets $\operatorname{Soc} M$. Hence
+$\operatorname{Soc} M$ is essential in $M$. Conversely, suppose that
+$\operatorname{Soc} M$ is essential in $M$. Let $K \le M$ be nonzero.
+Then $K \cap \operatorname{Soc} M \ne 0$. By
+Corollary~\ref{cor:3.17}, $\operatorname{Soc} K$ is nonzero. Thus $K$
+contains a simple submodule, and every simple submodule is minimal.
+\end{proof}
+
+Next we split the socle into homogeneous parts. Let $\mathcal{S}$ be a
+set of representatives of the isomorphism classes of simple left
+$R$-modules. Such a set exists because every simple module is isomorphic
+to a quotient of $R$ by a maximal left ideal, and the maximal left ideals
+form a set. For a simple module $T$ and a module $M$, the trace
+$\operatorname{Tr}_M(T)$ is the sum of the images of all homomorphisms
+$T \to M$.
+
+\begin{proposition}[Socle as a sum of traces]
+\label{prop:3.19}
+Let $\mathcal{S}$ be a set of representatives of the simple left
+$R$-modules. Then for every left $R$-module $M$,
+\[
+  \operatorname{Soc} M = \operatorname{Tr}_M(\mathcal{S})
+    = \operatorname{Tr}_M\left(\bigoplus_{T \in \mathcal{S}} T\right)
+    = \sum_{T \in \mathcal{S}} \operatorname{Tr}_M(T).
+\]
+\end{proposition}
+
+\begin{proof}
+Every simple submodule of $M$ is isomorphic to some $T \in \mathcal{S}$.
+Its inclusion in $M$ is a nonzero homomorphism $T \to M$. Hence every
+simple submodule of $M$ lies in $\sum_{T \in \mathcal{S}}
+\operatorname{Tr}_M(T)$. Conversely, each $\operatorname{Tr}_M(T)$ is a
+sum of images of simple modules, hence is generated by simple modules.
+Thus it lies in $\operatorname{Soc} M$.
+\end{proof}
+
+\begin{definition}[Homogeneous component]
+\label{def:3.20}
+Let $T$ be a simple left $R$-module and let $M$ be a left $R$-module. The
+\emph{$T$-homogeneous component} of $\operatorname{Soc} M$ is the trace
+$\operatorname{Tr}_M(T)$. A semisimple module $H$ is \emph{$T$-homogeneous}
+when $H = \operatorname{Tr}_H(T)$.
+\end{definition}
+
+For example, the $\mathbb{Z}_p$-homogeneous component of the socle of an
+abelian group $M$ is the subgroup of elements of order $p$. Note that
+$\operatorname{Tr}_M(T)$ is the unique largest $T$-homogeneous semisimple
+submodule of $M$. If $M$ has no simple submodule isomorphic to $T$, then
+this component is zero. By Corollary~\ref{cor:3.9}, the homogeneous
+components are independent. By Proposition~\ref{prop:3.16}, each component
+is stable under endomorphisms of $M$.
+
+\begin{proposition}[Socle as a direct sum of homogeneous components]
+\label{prop:3.21}
+Let $M$ be a left $R$-module and let $\mathcal{S}$ be a set of
+representatives of the simple left $R$-modules. Then
+\[
+  \operatorname{Soc} M = \bigoplus_{T \in \mathcal{S}}
+    \operatorname{Tr}_M(T)
+\]
+as a left $R$-module and a right module over $\operatorname{End}({}_R M)$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:3.19}, the homogeneous components span
+$\operatorname{Soc} M$. By Corollary~\ref{cor:3.9}, their sum is direct.
+Proposition~\ref{prop:3.16} shows that each component is stable under
+endomorphisms of $M$.
+\end{proof}
+
+\subsection*{The radical}
+
+The socle is the largest submodule of $M$ generated by simple modules.
+There is a dual notion. For every module $M$ there is a largest quotient
+of $M$ cogenerated by simple modules; this quotient is called the capital
+of $M$. We study instead the corresponding reject. For modules $M$ and
+$N$, the \emph{reject} of $N$ in $M$ is the intersection of the kernels of
+all homomorphisms $M \to N$. It is the smallest submodule $L$ of $M$ with
+$M/L$ cogenerated by $N$.
+
+\begin{definition}[Jacobson radical of a module]
+\label{def:3.22}
+Let $\mathcal{S}$ be the class of simple left $R$-modules. The
+\emph{(Jacobson) radical} of a left $R$-module $M$ is the reject in $M$
+of $\mathcal{S}$:
+\[
+  \operatorname{Rad} M = \operatorname{Rej}_M(\mathcal{S}).
+\]
+\end{definition}
+\lean{ModulesBook.Chapter3.radical}
+\leancaption{Lean definition: Jacobson radical of a module (Definition~\ref{def:3.22})}
+\begin{leancode}
+-- Lean definition: Jacobson radical of a module.
+import Mathlib.RingTheory.Jacobson.Radical
+open Module
+namespace ModulesBook.Chapter3
+
+/-- The Jacobson radical of a module is the intersection of its maximal
+proper submodules. -/
+abbrev radical (R M : Type*) [Ring R] [AddCommGroup M] [Module R M] :
+    Submodule R M :=
+  Module.jacobson R M
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proposition}[Two descriptions of the radical]
+\label{prop:3.23}
+Let $M$ be a left $R$-module. Then
+\[
+  \operatorname{Rad} M
+    = \bigcap \{K \le M \mid K \text{ is maximal in } M\}
+    = \sum \{L \le M \mid L \text{ is superfluous in } M\}.
+\]
+\end{proposition}
+\lean{ModulesBook.Chapter3.radical_eq_sInf_maximal}
+\leancaption{Lean proof of Proposition~\ref{prop:3.23}, first equality (the radical is an intersection of maximal submodules)}
+\begin{leancode}
+-- Lean proof: the radical is the intersection of maximal submodules.
+import Mathlib.RingTheory.Jacobson.Radical
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- The Jacobson radical of a module is the intersection of its maximal
+proper submodules. -/
+abbrev radical (R M : Type*) [Ring R] [AddCommGroup M] [Module R M] :
+    Submodule R M :=
+  Module.jacobson R M
+
+/-- The radical of a module is the intersection of all its maximal
+submodules. -/
+theorem radical_eq_sInf_maximal {R M : Type u} [Ring R] [AddCommGroup M]
+    [Module R M] :
+    radical R M = sInf {K : Submodule R M | IsCoatom K} := rfl
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+A submodule $K$ of $M$ is maximal exactly when $M/K$ is simple. Thus the
+first equality follows from the definition of reject. For the second
+equality, let $L$ be superfluous in $M$. Let $K$ be maximal in $M$. If
+$L \not\le K$, then $K + L = M$. Since $L$ is superfluous, this gives
+$K = M$, a contradiction. Hence every superfluous submodule lies in
+$\operatorname{Rad} M$. Conversely, take $x \in \operatorname{Rad} M$ and
+a submodule $N \le M$ with $Rx + N = M$. If $N \ne M$, then there is a
+maximal submodule $K$ of $M$ with $N \le K$ and $x \notin K$. This
+contradicts $x \in \operatorname{Rad} M$. Thus $Rx$ is superfluous in
+$M$. Therefore $\operatorname{Rad} M$ is the sum of all superfluous
+submodules.
+\end{proof}
+
+\begin{example}[Radicals of abelian groups]
+\label{ex:3.24}
+The radical of the $\mathbb{Z}$-module $\mathbb{Z}$ is zero. The maximal
+subgroups of $\mathbb{Z}$ are $p\mathbb{Z}$, and their intersection is
+zero. For $\mathbb{Z}/4\mathbb{Z}$, the only maximal subgroup is
+$2\mathbb{Z}/4\mathbb{Z}$, so
+$\operatorname{Rad}(\mathbb{Z}/4\mathbb{Z}) = 2\mathbb{Z}/4\mathbb{Z}$.
+The group $\mathbb{Q}$ has no maximal subgroup, so
+$\operatorname{Rad}\mathbb{Q} = \mathbb{Q}$.
+\end{example}
+
+\begin{proposition}[Homomorphisms preserve the radical]
+\label{prop:3.25}
+Let $M$ and $N$ be left $R$-modules and let $f \colon M \to N$ be an
+$R$-homomorphism. Then
+\[
+  f(\operatorname{Rad} M) \le \operatorname{Rad} N.
+\]
+In particular, $\operatorname{Rad} M$ is a left $R$-module and a right
+module over $\operatorname{End}({}_R M)$.
+\end{proposition}
+\lean{ModulesBook.Chapter3.map_radical_le}
+\leancaption{Lean proof of Proposition~\ref{prop:3.25} (homomorphisms send radicals into radicals)}
+\begin{leancode}
+-- Lean proof: homomorphisms send radicals into radicals.
+import Mathlib.RingTheory.Jacobson.Radical
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- The Jacobson radical of a module is the intersection of its maximal
+proper submodules. -/
+abbrev radical (R M : Type*) [Ring R] [AddCommGroup M] [Module R M] :
+    Submodule R M :=
+  Module.jacobson R M
+
+/-- Every homomorphism of modules sends the radical into the radical. -/
+theorem map_radical_le {R M N : Type u} [Ring R] [AddCommGroup M]
+    [AddCommGroup N] [Module R M] [Module R N] (f : M →ₗ[R] N) :
+    Submodule.map f (radical R M) ≤ radical R N :=
+  Module.map_jacobson_le f
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+The radical is the intersection of all maximal submodules. If $K$ is a
+maximal submodule of $N$, then $f^{-1}(K)$ is either $M$ or a maximal
+submodule of $M$. In both cases $\operatorname{Rad} M \le f^{-1}(K)$.
+Hence $f(\operatorname{Rad} M) \le K$ for every maximal $K \le N$, and the
+claim follows.
+\end{proof}
+
+\begin{proposition}[The radical after a quotient]
+\label{prop:3.26}
+Let $f \colon M \to N$ be an epimorphism of left $R$-modules. If
+$\ker f \le \operatorname{Rad} M$, then
+\[
+  \operatorname{Rad} N = f(\operatorname{Rad} M).
+\]
+In particular,
+\[
+  \operatorname{Rad}(M/\operatorname{Rad} M) = 0.
+\]
+\end{proposition}
+\lean{ModulesBook.Chapter3.radical_eq_map_of_ker_le}
+\lean{ModulesBook.Chapter3.radical_quotient_radical}
+\leancaption{Lean proof of Proposition~\ref{prop:3.26} (the radical under a quotient)}
+\begin{leancode}
+-- Lean proof: the radical under a quotient map with small kernel.
+import Mathlib.RingTheory.Jacobson.Radical
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- The Jacobson radical of a module is the intersection of its maximal
+proper submodules. -/
+abbrev radical (R M : Type*) [Ring R] [AddCommGroup M] [Module R M] :
+    Submodule R M :=
+  Module.jacobson R M
+
+/-- Let `f : M → N` be surjective with kernel in `Rad M`. Then the image
+of `Rad M` is `Rad N`. -/
+theorem radical_eq_map_of_ker_le {R M N : Type u} [Ring R]
+    [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
+    (f : M →ₗ[R] N) (hf : Function.Surjective f)
+    (hker : LinearMap.ker f ≤ radical R M) :
+    Submodule.map f (radical R M) = radical R N :=
+  Module.map_jacobson_of_ker_le hf hker
+
+/-- The quotient of a module by its radical has zero radical. -/
+theorem radical_quotient_radical (R M : Type u) [Ring R] [AddCommGroup M]
+    [Module R M] :
+    radical R (M ⧸ radical R M) = ⊥ :=
+  Module.jacobson_quotient_jacobson R M
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+The inclusion $f(\operatorname{Rad} M) \le \operatorname{Rad} N$ holds by
+Proposition~\ref{prop:3.25}. For the reverse inclusion, let $K$ be a
+maximal submodule of $M$ with $\ker f \le K$. Since $f$ is surjective,
+$f(K)$ is a maximal submodule of $N$, and $f^{-1}(f(K)) = K$. The
+radical of $M$ is the intersection of all such $K$. Thus
+$\operatorname{Rad} N \le f(\operatorname{Rad} M)$. For the second
+statement, apply the first statement to the quotient map
+$M \to M/\operatorname{Rad} M$. Its kernel is $\operatorname{Rad} M$.
+\end{proof}
+
+\begin{proposition}[Zero radical and simple cogenerators]
+\label{prop:3.27}
+Let $M$ be a left $R$-module. Then $\operatorname{Rad} M = 0$ if and only
+if $M$ is cogenerated by the class of simple modules. In particular, if
+$M$ is semisimple, then $\operatorname{Rad} M = 0$.
+\end{proposition}
+\lean{ModulesBook.Chapter3.radical_eq_bot_of_semisimple}
+\leancaption{Lean proof of Proposition~\ref{prop:3.27}, in particular case (semisimple modules have zero radical)}
+\begin{leancode}
+-- Lean proof: semisimple modules have zero radical.
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.RingTheory.Jacobson.Radical
+import Mathlib.RingTheory.Jacobson.Semiprimary
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- Every semisimple module has zero radical. -/
+theorem radical_eq_bot_of_semisimple {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] [IsSemisimpleModule R M] :
+    Module.jacobson R M = ⊥ :=
+  IsSemisimpleModule.jacobson_eq_bot R M
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+By definition, $\operatorname{Rad} M = 0$ exactly when the maps from $M$
+to simple modules separate the elements of $M$. This is the definition of
+being cogenerated by simple modules. If $M$ is semisimple, then $M$ is a
+direct sum of simple modules. A direct sum embeds in the product of its
+summands, so $M$ is cogenerated by simple modules. Hence
+$\operatorname{Rad} M = 0$.
+\end{proof}
+
+\begin{proposition}[Radical as an intersection of rejects]
+\label{prop:3.28}
+Let $\mathcal{S}$ be a set of representatives of the simple left
+$R$-modules. Then for every left $R$-module $M$,
+\[
+  \operatorname{Rad} M = \operatorname{Rej}_M\left(\prod_{T \in
+  \mathcal{S}} T\right) = \operatorname{Rej}_M\left(\bigoplus_{T \in
+  \mathcal{S}} T\right) = \bigcap_{T \in \mathcal{S}}
+  \operatorname{Rej}_M(T).
+\]
+\end{proposition}
+
+\begin{proof}
+A map from $M$ to a product of modules is zero exactly when each
+coordinate map is zero. The kernel of a map to a product is the
+intersection of the kernels of its coordinate maps. This gives the first
+and third identities. The direct sum is a submodule of the product, so
+its reject contains the reject of the product. Conversely, every map to a
+simple module lands in one of the summands of the product. Hence the two
+rejects agree.
+\end{proof}
+
+\begin{proposition}[Radical as the largest superfluous submodule]
+\label{prop:3.29}
+Let $M$ be a left $R$-module. Suppose that every proper submodule of $M$
+is contained in a maximal submodule of $M$. Then $\operatorname{Rad} M$ is
+the unique largest superfluous submodule of $M$.
+\end{proposition}
+
+\begin{proof}
+Let $L$ be a proper submodule of $M$ and choose a maximal submodule $K$
+with $L \le K$. By Proposition~\ref{prop:3.23},
+$L + \operatorname{Rad} M \le K \ne M$. Thus $\operatorname{Rad} M$ is
+superfluous in $M$. Every superfluous submodule lies in
+$\operatorname{Rad} M$ by Proposition~\ref{prop:3.23}, so
+$\operatorname{Rad} M$ is the unique largest one.
+\end{proof}
+
+\begin{proposition}[Socle and radical of a direct sum]
+\label{prop:3.30}
+Let $(M_\alpha)_{\alpha \in A}$ be an indexed family of left $R$-modules
+and set $M = \bigoplus_{\alpha \in A} M_\alpha$. Then
+\[
+  \operatorname{Soc} M = \bigoplus_{\alpha \in A} \operatorname{Soc} M_\alpha
+  \quad\text{and}\quad
+  \operatorname{Rad} M = \bigoplus_{\alpha \in A} \operatorname{Rad} M_\alpha.
+\]
+\end{proposition}
+
+\begin{proof}
+A simple submodule of $M$ lies in a finite sum of summands, hence is
+contained in one summand. This gives the first equality. A maximal
+submodule of $M$ contains all but finitely many summands and is maximal in
+some finite sum. Intersecting all such submodules gives the second
+equality. Alternatively, use the traces and rejects of a direct sum from
+Chapter~2.
+\end{proof}
+
+\subsection*{Exercises 3.1}
+
+\begin{exercise}
+\label{exr:3.1.1}
+Let $M$ be an abelian group.
+(1) Show that $\operatorname{Soc} M$ is generated by the elements of prime
+order.
+(2) Show that the $\mathbb{Z}_p$-homogeneous component of
+$\operatorname{Soc} M$ is the subgroup of elements of order $p$.
+(3) Let $n \in \mathbb{N}$. Show that $\mathbb{Z}_n$ is semisimple if and
+only if $n$ is square free.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.2}
+Let $M$ be an abelian group. Prove the following statements.
+(1) If $M$ is torsion free, then $\operatorname{Soc} M = 0$.
+(2) If $M$ is torsion, then $\operatorname{Soc} M$ is essential in $M$.
+(3) If $M$ is divisible, then $\operatorname{Rad} M = M$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.3}
+Compute the socle and the radical of each of these left
+$\mathbb{Z}$-modules: (1) $\mathbb{Z}$; (2) $\mathbb{Z}_n$;
+(3) $\mathbb{Q}$; (4) $\mathbb{Z}_{p^\infty}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.4}
+Let $M$ be a module. Prove that $\operatorname{Rad} M \ll M$ does not
+imply that every proper submodule of $M$ lies in a maximal submodule.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.5}
+Let $R$ be the ring of $2 \times 2$ upper triangular matrices over a
+field. Compute the socle and the radical of ${}_R R$ and $R_R$. Show that
+$R$ has two nonisomorphic simple modules, while $\operatorname{Soc}({}_R R)$
+has only one nonzero homogeneous component.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.6}
+Let $D$ be a division ring and let $M$ be a finite dimensional left
+$D$-vector space. Set $R=\operatorname{End}({}_D M)$. Show that
+\[
+  \operatorname{Rad}({}_R R)=\operatorname{Rad}(R_R)=0
+  \quad\text{and}\quad
+  \operatorname{Soc}({}_R R)=\operatorname{Soc}(R_R)=R.
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.7}
+Let $M$ be a left $R$-module. Show that the following statements are
+equivalent.
+(a) $M$ is semisimple.
+(b) Every homomorphism $f \colon K \to H$ from a submodule $K \le M$
+extends to a homomorphism $\bar f \colon M \to H$.
+(c) Every homomorphism $g \colon H \to M/K$ lifts to a homomorphism
+$\bar g \colon H \to M$ with $g = \pi_K \bar g$, where $\pi_K \colon M
+\to M/K$ is the quotient map.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.8}
+Let $(T_\alpha)_{\alpha \in A}$ and $(S_\beta)_{\beta \in B}$ be families
+of simple submodules of a module $M$. Suppose that
+$\left(\sum_{\alpha \in A} T_\alpha\right) \cap
+\left(\sum_{\beta \in B} S_\beta\right) \ne 0$. Show that
+$T_\alpha \cong S_\beta$ for some $\alpha \in A$ and some $\beta \in B$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.9}
+Let $f \colon M \to N$ be an epimorphism of left $R$-modules. Prove that
+$\operatorname{Rad} N$ need not equal $f(\operatorname{Rad} M)$. Prove
+that if $M/\operatorname{Rad} M$ is semisimple, then
+$\operatorname{Rad} N = f(\operatorname{Rad} M)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.10}
+Let $M$ be a left $R$-module and let $K \le M$. Prove the following
+statements.
+(1) $K=\operatorname{Rad} M$ if and only if $K \le \operatorname{Rad} M$
+and $\operatorname{Rad}(M/K)=0$.
+(2) $K=\operatorname{Soc} M$ if and only if $K \ge \operatorname{Soc} M$
+and $\operatorname{Soc} K = K$.
+(3) If $K \ll M$ and $\operatorname{Rad} M/K = 0$, then
+$K = \operatorname{Rad} M$.
+(4) If $K \trianglelefteq M$ and $\operatorname{Soc} K = K$, then
+$K = \operatorname{Soc} M$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.11}
+Prove that $\operatorname{Rad} M = 0$ if and only if $M$ is a subdirect
+product of simple modules. Show that $\operatorname{Rad} M = 0$ can hold
+even when $M$ is neither a sum nor a product of simple modules.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.1.12}
+Show that a product $\prod_{\alpha \in A} M_\alpha$ of simple modules need
+not be semisimple. Hint: let $K$ be a field and let
+$R = K^A$. Compute the socle of ${}_R R$.
+\end{exercise}
+
+\paragraph{Selected answers.}
+Exercise~\ref{exr:3.1.1}. (1) An element of prime order generates a simple
+subgroup, hence lies in the socle. Conversely, the socle is a sum of simple
+subgroups, and each simple subgroup is generated by elements of prime
+order. (3) If $p^2 \mid n$, then the subgroup of order $p$ in
+$\mathbb{Z}_n$ has no complement, so $\mathbb{Z}_n$ is not semisimple.
+If $n$ is square free, the Chinese remainder theorem writes $\mathbb{Z}_n$
+as a product of fields, so it is semisimple.
+
+Exercise~\ref{exr:3.1.2}. (1) A torsion free group has no element of prime
+order, so its socle is zero. (2) Every nonzero subgroup of a torsion group
+has an element of prime order, so every nonzero subgroup meets the socle.
+(3) A divisible group has no maximal subgroup, because a quotient by a
+maximal subgroup would be simple and divisible. Thus its radical is the
+whole group.
+
+Exercise~\ref{exr:3.1.3}. The answers are: (1) $\operatorname{Soc}=0$ and
+$\operatorname{Rad}=0$; (2) $\operatorname{Soc}=\operatorname{Rad}=0$ if
+$n$ is square free, and in general $\operatorname{Rad}(\mathbb{Z}_n) =
+\bigcap_{p \mid n} p\mathbb{Z}_n$; (3) $\operatorname{Soc}=0$ and
+$\operatorname{Rad}=\mathbb{Q}$; (4) $\operatorname{Soc}\mathbb{Z}_{p^\infty}
+\cong \mathbb{Z}_p$ and $\operatorname{Rad}\mathbb{Z}_{p^\infty} =
+\mathbb{Z}_{p^\infty}$.
+
+Exercise~\ref{exr:3.1.7}. (a)$\Rightarrow$(b) Write $M = K \oplus K'$.
+Define $\bar f(k+k') = f(k)$. (a)$\Rightarrow$(c) Write $M = K \oplus K'$.
+Define $\bar g(h) = g(h)$ in the summand $K'$. The converse follows from
+Theorem~\ref{thm:3.10}, since the lifting property in (c) gives a
+complement to $K$ in $M$.
+
+\section[Finitely Generated Modules: Chain Conditions]{Finitely Generated and Finitely Cogenerated Modules: Chain Conditions}
+\label{sec:3.2}
+
+Spanning sets and finite spanning sets are not categorical notions. They do
+not have a direct dual under the duality between left and right modules.
+We express finite generation in lattice terms and in categorical terms.
+This new form produces an important dual notion: finite
+cogeneration.
+
+\begin{example}[Finitely generated and finitely cogenerated groups]
+\label{ex:3.31}
+The abelian group $\mathbb{Z}$ is finitely generated by $1$. It is not
+finitely cogenerated. Consider the family of submodules $n\mathbb{Z}$ for
+$n \ge 1$. Their intersection is $0$, but any finite intersection is
+nonzero. The Prüfer group $\mathbb{Z}_{p^\infty}$ is not finitely
+generated, because every finite subset generates a finite group. It is
+finitely cogenerated. Every nonzero subgroup contains the unique subgroup
+of order $p$, so a family of subgroups with zero intersection has a
+finite subfamily with zero intersection. A finite abelian group is both
+finitely generated and finitely cogenerated.
+\end{example}
+
+\begin{definition}[Finitely generated module]
+\label{def:3.32}
+A left $R$-module $M$ is \emph{finitely generated} when for every family
+$\mathcal{A}$ of submodules of $M$ with
+\[
+  \sum_{A \in \mathcal{A}} A = M,
+\]
+there is a finite family $\mathcal{F} \subseteq \mathcal{A}$ with
+\[
+  \sum_{F \in \mathcal{F}} F = M.
+\]
+A finite subset $S$ of $M$ is a \emph{finite spanning set} when
+$\sum_{x \in S} Rx = M$.
+\end{definition}
+
+\begin{proposition}[Characterizations of finite generation]
+\label{prop:3.33}
+For a left $R$-module $M$ the following statements are equivalent.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $M$ is finitely generated.
+  \item For every family of homomorphisms $f_\alpha \colon V_\alpha \to M$
+  ($\alpha \in A$) with $M = \sum_{\alpha \in A} \operatorname{Im} f_\alpha$,
+  there is a finite set $F \subseteq A$ with
+  $M = \sum_{\alpha \in F} \operatorname{Im} f_\alpha$.
+  \item For every indexed family $(V_\alpha)_{\alpha \in A}$ and every
+  epimorphism $\bigoplus_{\alpha \in A} V_\alpha \to M \to 0$, there is a
+  finite set $F \subseteq A$ and an epimorphism
+  $\bigoplus_{\alpha \in F} V_\alpha \to M \to 0$.
+  \item Every module that generates $M$ finitely generates $M$.
+  \item $M$ contains a finite spanning set.
+\end{enumerate}
+\end{proposition}
+\lean{ModulesBook.Chapter3.finitelyGenerated_iff_finset_span}
+\leancaption{Lean proof of Proposition~\ref{prop:3.33}, part (a) iff (e) (finite generation and finite spanning sets)}
+\begin{leancode}
+-- Lean proof: finite generation is equivalent to a finite spanning set.
+import Mathlib.RingTheory.Noetherian.Basic
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- A module is finitely generated if and only if it has a finite spanning
+set. -/
+theorem finitelyGenerated_iff_finset_span {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] :
+    Module.Finite R M ↔
+      ∃ s : Finset M, Submodule.span R (s : Set M) = ⊤ := by
+  rw [Module.finite_def, Submodule.fg_def]
+  constructor
+  · rintro ⟨S, hSfin, hS⟩
+    refine ⟨hSfin.toFinset, ?_⟩
+    simpa using hS
+  · rintro ⟨s, hs⟩
+    exact ⟨s, Finset.finite_toSet s, by simpa using hs⟩
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+The implication (a) $\Rightarrow$ (b) applies the definition to the
+family of images. The implication (b) $\Rightarrow$ (c) uses the fact
+that an epimorphism from a direct sum is the sum of its coordinate maps.
+The implication (c) $\Rightarrow$ (d) is immediate: if a module $V$
+generates $M$, then there is an epimorphism from a direct sum of copies of
+$V$ onto $M$. The implication (d) $\Rightarrow$ (e) follows from the fact
+that every module generates itself. Finally, assume (e). Let
+$\{x_1,\dots,x_n\}$ be a finite spanning set, and let $\mathcal{A}$ be a
+family of submodules with $\sum_{A \in \mathcal{A}} A = M$. For each $i$
+choose a finite subset $\mathcal{F}_i \subseteq \mathcal{A}$ with
+$x_i \in \sum \mathcal{F}_i$. Then the union $\mathcal{F}$ of the
+$\mathcal{F}_i$ is finite, and $\sum \mathcal{F}$ contains a spanning set.
+Hence $\sum \mathcal{F} = M$.
+\end{proof}
+
+\begin{definition}[Finitely cogenerated module]
+\label{def:3.34}
+A left $R$-module $M$ is \emph{finitely cogenerated} when for every family
+$\mathcal{A}$ of submodules of $M$ with
+\[
+  \bigcap_{A \in \mathcal{A}} A = 0,
+\]
+there is a finite family $\mathcal{F} \subseteq \mathcal{A}$ with
+\[
+  \bigcap_{F \in \mathcal{F}} F = 0.
+\]
+\end{definition}
+
+Only four of the conditions of Proposition~\ref{prop:3.33} have duals.
+Three of those duals are equivalent.
+
+\begin{proposition}[Characterizations of finite cogeneration]
+\label{prop:3.35}
+For a left $R$-module $M$ the following statements are equivalent.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $M$ is finitely cogenerated.
+  \item For every family of homomorphisms $f_\alpha \colon M \to V_\alpha$
+  ($\alpha \in A$) with $\bigcap_{\alpha \in A} \ker f_\alpha = 0$, there
+  is a finite set $F \subseteq A$ with $\bigcap_{\alpha \in F} \ker
+  f_\alpha = 0$.
+  \item For every indexed family $(V_\alpha)_{\alpha \in A}$ and every
+  monomorphism $0 \to M \to \prod_{\alpha \in A} V_\alpha$, there is a
+  finite set $F \subseteq A$ and a monomorphism $0 \to M \to
+  \prod_{\alpha \in F} V_\alpha$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\Rightarrow$ (b). Given $f_\alpha \colon M \to V_\alpha$, put
+$M_\alpha = \ker f_\alpha$. Then $\bigcap_{\alpha \in A} M_\alpha = 0$,
+so the definition gives the finite set $F$.
+
+(b) $\Rightarrow$ (a). Given submodules $M_\alpha \le M$ with
+$\bigcap M_\alpha = 0$, apply (b) to the quotient maps $M \to M/M_\alpha$.
+
+(b) $\Rightarrow$ (c). Given a monomorphism $f \colon M \to
+\prod_{\alpha \in A} V_\alpha$, let $\pi_\alpha$ be the coordinate
+projections. Then $\bigcap_{\alpha \in A} \ker(\pi_\alpha f) = \ker f =
+0$. By (b), there is a finite set $F \subseteq A$ with
+$\bigcap_{\alpha \in F} \ker(\pi_\alpha f) = 0$. Hence the map
+$(\pi_\alpha f)_{\alpha \in F}$ is a monomorphism into
+$\prod_{\alpha \in F} V_\alpha$.
+
+(c) $\Rightarrow$ (b). Given $f_\alpha \colon M \to V_\alpha$ with
+$\bigcap_{\alpha \in A} \ker f_\alpha = 0$, the product map
+$(f_\alpha) \colon M \to \prod_{\alpha \in A} V_\alpha$ is a
+monomorphism. Apply (c).
+\end{proof}
+
+\begin{corollary}[Cogenerators of finitely cogenerated modules]
+\label{cor:3.36}
+If $M$ is finitely cogenerated, then every module that cogenerates $M$
+finitely cogenerates $M$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:3.35} (b) $\Rightarrow$ (c).
+\end{proof}
+
+\begin{remark}[The duality]
+\label{rem:3.37}
+The property in Corollary~\ref{cor:3.36} is the dual of Proposition
+\ref{prop:3.33} (d). It does not characterize finitely cogenerated
+modules. For example, the group $\bigoplus_{n \in \mathbb{N}}
+\mathbb{Z}_{p^n}$ is not finitely cogenerated. However, every group that
+cogenerates it finitely cogenerates it. The principle of duality remains
+valid: the dual of a theorem is a theorem. The missing implication
+(d) $\Rightarrow$ (a) of Proposition~\ref{prop:3.33} uses finite
+generation of $R$, which has no categorical dual in general.
+\end{remark}
+
+\begin{theorem}[Radical and socle describe finite generation]
+\label{thm:3.38}
+Let $M$ be a left $R$-module.
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $M$ is finitely generated if and only if $M/\operatorname{Rad} M$
+  is finitely generated and $\operatorname{Rad} M \ll M$.
+  \item $M$ is finitely cogenerated if and only if
+  $\operatorname{Soc} M$ is finitely cogenerated and
+  $\operatorname{Soc} M \trianglelefteq M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove (2). The proof of (1) is dual. Suppose first that $M$ is finitely
+cogenerated. A submodule of a finitely cogenerated module is finitely
+cogenerated. Let a family of submodules of a submodule $K$ have zero
+intersection. Viewed as submodules of $M$, they have a finite subfamily
+with zero intersection. Hence $\operatorname{Soc} M$ is finitely cogenerated.
+We show that $\operatorname{Soc} M$ is essential in $M$. Suppose that
+$K \le M$ and $(\operatorname{Soc} M) \cap K = 0$. By
+Proposition~\ref{prop:3.14}, $\operatorname{Soc} M$ is the intersection of
+all essential submodules of $M$. Since $M$ is finitely cogenerated, there
+are essential submodules $L_1,\dots,L_n$ of $M$ with
+$L_1 \cap \dots \cap L_n \cap K = 0$. A finite intersection of essential
+submodules is essential, so $K=0$. Thus $\operatorname{Soc} M$ is
+essential in $M$.
+
+Conversely, let $\operatorname{Soc} M$ be finitely cogenerated and
+essential in $M$. Let $\mathcal{A}$ be a family of submodules of $M$ with
+$\bigcap \mathcal{A}=0$. Then
+\[
+  \bigcap_{A \in \mathcal{A}} (A \cap \operatorname{Soc} M)=0.
+\]
+Since $\operatorname{Soc} M$ is finitely cogenerated, there are
+$A_1,\dots,A_n \in \mathcal{A}$ with
+\[
+  (A_1 \cap \operatorname{Soc} M) \cap \dots \cap
+  (A_n \cap \operatorname{Soc} M)=0.
+\]
+This gives $(A_1 \cap \dots \cap A_n) \cap \operatorname{Soc} M=0$. Since
+$\operatorname{Soc} M$ is essential in $M$, we get $A_1 \cap \dots \cap
+A_n=0$. Hence $M$ is finitely cogenerated.
+\end{proof}
+
+\begin{corollary}[Maximal and minimal submodules]
+\label{cor:3.39}
+Let $M$ be a nonzero left $R$-module.
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item If $M$ is finitely generated, then $M$ has a maximal submodule.
+  \item If $M$ is finitely cogenerated, then $M$ has a minimal submodule.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If $M$ is finitely generated, Theorem~\ref{thm:3.38}(1) gives
+$\operatorname{Rad} M \ll M$. Since $M \ne 0$, we have
+$\operatorname{Rad} M \ne M$. By Proposition~\ref{prop:3.23}, the radical
+is an intersection of maximal submodules; at least one of them is proper.
+For (2), use the dual argument with the socle and
+Proposition~\ref{prop:3.14}.
+\end{proof}
+
+For semisimple modules, finite generation and finite cogeneration agree
+and have a simple form.
+
+\begin{proposition}[Finite direct sums of simple modules]
+\label{prop:3.40}
+For a semisimple left $R$-module $M$ the following statements are
+equivalent:
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $M$ is finitely cogenerated;
+  \item $M = T_1 \oplus \dots \oplus T_n$ with each $T_i$ simple;
+  \item $M$ is finitely generated.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\Rightarrow$ (b). Assume (a). A semisimple module embeds into a
+product of simple modules. By Proposition~\ref{prop:3.35}(c), $M$ embeds
+into a product of finitely many simple modules. This finite product is a
+finite direct sum. A submodule of a semisimple module is semisimple by
+Proposition~\ref{prop:3.8}. Hence $M$ is a finite direct sum of simple
+modules.
+
+(b) $\Rightarrow$ (c). Assume (b). The union of bases of the finitely many
+simple summands is a finite spanning set of $M$. By
+Proposition~\ref{prop:3.33}, $M$ is finitely generated.
+
+(c) $\Rightarrow$ (a). Assume (c). Since $M$ is semisimple, it is spanned
+by simple submodules. By (c), finitely many simple submodules
+$T_1,\dots,T_n$ span $M$. We show by induction on $n$ that $M$ is
+finitely cogenerated. For $n=1$, $M$ is simple, hence finitely
+cogenerated. Let $n>1$, and let $\mathcal{A}$ be a family of submodules
+of $M$ with $\bigcap \mathcal{A}=0$. Choose $L \in \mathcal{A}$ with
+$T_n \not\le L$. Since $T_n$ is simple, $T_n \cap L = 0$. By
+Proposition~\ref{prop:3.8}, $L$ is semisimple and is spanned by fewer
+than $n$ simple modules. By induction, $L \cap N_1 \cap \dots \cap N_k=0$
+for some $N_1,\dots,N_k \in \mathcal{A}$. Then $M$ is finitely
+cogenerated.
+\end{proof}
+
+\begin{proposition}[Finite cogeneration and the socle]
+\label{prop:3.41}
+A left $R$-module $M$ is finitely cogenerated if and only if
+$\operatorname{Soc} M$ is essential in $M$ and finitely generated.
+\end{proposition}
+
+\begin{proof}
+Combine Proposition~\ref{prop:3.40} and Theorem~\ref{thm:3.38}(2).
+\end{proof}
+
+\begin{proposition}[Finite direct sums]
+\label{prop:3.42}
+Let $M = M_1 \oplus \dots \oplus M_n$. Then $M$ is finitely generated
+(respectively finitely cogenerated) if and only if every $M_i$ is finitely
+generated (respectively finitely cogenerated).
+\end{proposition}
+
+\begin{proof}
+Every quotient of a finitely generated module is finitely generated, and
+every submodule of a finitely cogenerated module is finitely cogenerated.
+This gives the necessity of both conditions.
+
+For sufficiency in the finitely generated case, the union of finite
+spanning sets of the $M_i$ is a finite spanning set of $M$. For the
+finitely cogenerated case, suppose that each $M_i$ is finitely
+cogenerated. Then $\operatorname{Soc} M = \operatorname{Soc} M_1 \oplus
+\dots \oplus \operatorname{Soc} M_n$ by Proposition~\ref{prop:3.30}. Each
+$\operatorname{Soc} M_i$ is finitely generated by
+Proposition~\ref{prop:3.41}. Hence $\operatorname{Soc} M$ is finitely
+generated by the first part. Each $\operatorname{Soc} M_i$ is essential in
+$M_i$ by Proposition~\ref{prop:3.41}, so $\operatorname{Soc} M$ is
+essential in $M$. Proposition~\ref{prop:3.41} now shows that $M$ is
+finitely cogenerated.
+\end{proof}
+
+\subsection*{The chain conditions}
+
+A module whose every submodule is finitely generated is called Noetherian.
+A module whose every quotient is finitely cogenerated is called Artinian.
+These two conditions are expressed by chain conditions.
+
+\begin{definition}[Ascending and descending chain conditions]
+\label{def:3.43}
+Let $\mathcal{L}$ be a set of submodules of a module $M$. We say that
+$\mathcal{L}$ satisfies the \emph{ascending chain condition} (ACC) when
+every chain
+\[
+  L_1 \le L_2 \le \dots \le L_n \le \dots
+\]
+in $\mathcal{L}$ stabilizes: there is an $n$ with $L_{n+i}=L_n$ for all
+$i \ge 1$. The \emph{descending chain condition} (DCC) is the same
+condition with all inclusions reversed.
+
+A module $M$ is \emph{Noetherian} when the lattice of all submodules of $M$
+satisfies the ACC. It is \emph{Artinian} when this lattice satisfies the
+DCC.
+\end{definition}
+
+\begin{proposition}[Characterizations of Noetherian modules]
+\label{prop:3.44}
+For a left $R$-module $M$ the following statements are equivalent.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $M$ is Noetherian.
+  \item Every submodule of $M$ is finitely generated.
+  \item Every nonempty set of submodules of $M$ has a maximal element.
+\end{enumerate}
+\end{proposition}
+\lean{ModulesBook.Chapter3.isNoetherian_iff_all_submodules_fg}
+\lean{ModulesBook.Chapter3.isNoetherian_iff_set_has_maximal}
+\leancaption{Lean proof of Proposition~\ref{prop:3.44} (three characterizations of Noetherian modules)}
+\begin{leancode}
+-- Lean proof: Noetherian modules have finitely generated submodules and
+-- every nonempty set of submodules has a maximal element.
+import Mathlib.RingTheory.Noetherian.Basic
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- A module is Noetherian if and only if every submodule is finitely
+generated. -/
+theorem isNoetherian_iff_all_submodules_fg {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] :
+    IsNoetherian R M ↔ ∀ N : Submodule R M, N.FG :=
+  isNoetherian_def
+
+/-- A module is Noetherian if and only if every nonempty set of
+submodules has a maximal element. -/
+theorem isNoetherian_iff_set_has_maximal {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] :
+    (∀ a : Set (Submodule R M), a.Nonempty →
+      ∃ N ∈ a, ∀ I ∈ a, ¬ N < I) ↔
+      IsNoetherian R M :=
+  set_has_maximal_iff_noetherian
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+(a) $\Leftrightarrow$ (b) is the definition of a Noetherian module
+together with the characterization of finite generation.
+(a) $\Rightarrow$ (c). Suppose that a nonempty set $\mathcal{L}$ of
+submodules has no maximal element. Choose $L_1 \in \mathcal{L}$. Since
+$L_1$ is not maximal, there is $L_2 \in \mathcal{L}$ with $L_1 < L_2$.
+Repeating this choice gives an infinite strictly increasing chain, which
+contradicts the ACC. (c) $\Rightarrow$ (a). Suppose that the lattice of
+submodules does not satisfy the ACC, and let $L_1 < L_2 < \dots$ be an
+infinite strictly increasing chain. The set $\{L_n \mid n \ge 1\}$ has no
+maximal element, contradicting (c).
+\end{proof}
+
+\begin{proposition}[Characterizations of Artinian modules]
+\label{prop:3.45}
+For a left $R$-module $M$ the following statements are equivalent.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $M$ is Artinian.
+  \item Every quotient module of $M$ is finitely cogenerated.
+  \item Every nonempty set of submodules of $M$ has a minimal element.
+\end{enumerate}
+\end{proposition}
+\lean{ModulesBook.Chapter3.isArtinian_iff_set_has_minimal}
+\leancaption{Lean proof of Proposition~\ref{prop:3.45}, part (a) iff (c) (Artinian modules and minimal submodules)}
+\begin{leancode}
+-- Lean proof: an Artinian module has a minimal element in every nonempty
+-- set of submodules.
+import Mathlib.RingTheory.Artinian.Module
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- A module is Artinian if and only if every nonempty set of submodules
+has a minimal element. -/
+theorem isArtinian_iff_set_has_minimal {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] :
+    (∀ a : Set (Submodule R M), a.Nonempty →
+      ∃ N ∈ a, ∀ I ∈ a, ¬ I < N) ↔
+      IsArtinian R M :=
+  set_has_minimal_iff_artinian
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+(a) $\Rightarrow$ (c). Let $\mathcal{L}$ be a nonempty set of submodules
+of $M$ without a minimal element. For each $L \in \mathcal{L}$ choose
+$L' \in \mathcal{L}$ with $L' < L$. By the Axiom of Choice, this gives an
+infinite strictly descending chain $L_1 > L_2 > \dots$ in $\mathcal{L}$,
+contradicting the DCC.
+
+(c) $\Rightarrow$ (b). Assume (c). Let $K \le M$, and let $\mathcal{A}$
+be a family of submodules of $M/K$ with zero intersection. Write each
+$A \in \mathcal{A}$ as $N_A/K$ for a submodule $N_A$ of $M$ that
+contains $K$. The family of finite intersections of the $N_A$ has a
+minimal element by (c), so $K$ is a finite intersection of some $N_A$.
+Thus the intersection of finitely many members of $\mathcal{A}$ is zero,
+and $M/K$ is finitely cogenerated.
+
+(b) $\Rightarrow$ (a). Assume (b), and let $L_1 \ge L_2 \ge \dots$ be a
+descending chain of submodules of $M$. Put $K = \bigcap_n L_n$. The
+quotient $M/K$ is finitely cogenerated, so the family of images of the
+$L_n$ in $M/K$ has finite subfamily with zero intersection. Hence
+$L_n = K$ for some $n$, and the chain stabilizes.
+\end{proof}
+
+\begin{corollary}[Simple submodules and maximal submodules]
+\label{cor:3.46}
+Let $M$ be a nonzero left $R$-module.
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item If $M$ is Artinian, then $M$ has a simple submodule; in fact,
+  $\operatorname{Soc} M$ is essential in $M$.
+  \item If $M$ is Noetherian, then $M$ has a maximal submodule; in fact,
+  $\operatorname{Rad} M$ is superfluous in $M$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) The set of all nonzero submodules of $M$ is nonempty. By
+Proposition~\ref{prop:3.45} it has a minimal element, which is a simple
+submodule. Every nonzero submodule contains a minimal one by the same
+argument, so $\operatorname{Soc} M$ is essential by
+Corollary~\ref{cor:3.18}. (2) Apply the same argument to the set of
+proper submodules, using Proposition~\ref{prop:3.44}. Then use
+Proposition~\ref{prop:3.29}.
+\end{proof}
+
+\begin{proposition}[Artinian and Noetherian modules on an exact sequence]
+\label{prop:3.47}
+Let
+\[
+\begin{tikzcd}
+0 \arrow[r] & K \arrow[r, "f"] & M \arrow[r, "g"] & N \arrow[r] & 0
+\end{tikzcd}
+\]
+be an exact sequence of left $R$-modules. Then $M$ is Artinian
+(respectively Noetherian) if and only if both $K$ and $N$ are Artinian
+(respectively Noetherian).
+\end{proposition}
+\lean{ModulesBook.Chapter3.exact_artinian_iff}
+\lean{ModulesBook.Chapter3.exact_noetherian_iff}
+\leancaption{Lean proof of Proposition~\ref{prop:3.47} (Artinian and Noetherian modules on a short exact sequence)}
+\begin{leancode}
+-- Lean proof: passing to a submodule and its quotient preserves the
+-- Artinian and Noetherian conditions and reflects them.
+import Mathlib.RingTheory.Artinian.Module
+import Mathlib.RingTheory.Noetherian.Basic
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- For a submodule `K` of `M`, the module `M` is Artinian if and only if
+`K` and `M / K` are Artinian. -/
+theorem exact_artinian_iff {R M : Type u} [Ring R] [AddCommGroup M]
+    [Module R M] (K : Submodule R M) :
+    IsArtinian R M ↔ IsArtinian R K ∧ IsArtinian R (M ⧸ K) :=
+  isArtinian_iff_submodule_quotient K
+
+/-- For a submodule `K` of `M`, the module `M` is Noetherian if and only
+if `K` and `M / K` are Noetherian. -/
+theorem exact_noetherian_iff {R M : Type u} [Ring R] [AddCommGroup M]
+    [Module R M] (K : Submodule R M) :
+    IsNoetherian R M ↔ IsNoetherian R K ∧ IsNoetherian R (M ⧸ K) :=
+  isNoetherian_iff_submodule_quotient K
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+We prove the Artinian case; the Noetherian case is dual. If $M$ is
+Artinian, then $K \cong \operatorname{Im} f \le M$ is Artinian because
+submodules of an Artinian module are Artinian. Every quotient of $N$ is
+isomorphic to a quotient of $M$, so $N$ is Artinian by
+Proposition~\ref{prop:3.45}.
+
+Conversely, suppose that $K$ and $N$ are Artinian. We may assume that
+$K \le M$ and $M/K \cong N$. Let $L_1 \ge L_2 \ge \dots$ be a descending
+chain of submodules of $M$. Since $M/K$ is Artinian, there is an integer
+$m$ with $(L_i + K)/K = (L_{i+1}+K)/K$ for all $i \ge m$. Since $K$ is
+Artinian, there is $n \ge m$ with $L_{n+i} \cap K = L_n \cap K$ for all
+$i \ge 1$. For such $i$, the modular law gives
+\[
+  L_n = L_n \cap (L_{n+i}+K) = L_{n+i} + (L_n \cap K)
+      = L_{n+i} + (L_{n+i} \cap K) = L_{n+i}.
+\]
+Thus the chain stabilizes, and $M$ is Artinian.
+\end{proof}
+
+\begin{corollary}[Finite direct sums]
+\label{cor:3.48}
+Let $M = M_1 \oplus \dots \oplus M_n$. Then $M$ is Artinian
+(respectively Noetherian) if and only if every $M_i$ is Artinian
+(respectively Noetherian).
+\end{corollary}
+
+\begin{proof}
+Induct on $n$ using Proposition~\ref{prop:3.47} and the exact sequence
+$0 \to M_k \to \bigoplus_{i=1}^k M_i \to \bigoplus_{i=1}^{k-1} M_i \to 0$.
+\end{proof}
+
+\begin{example}[Finitely generated modules without indecomposable decompositions]
+\label{ex:3.49}
+Let $K$ be a field and let $R = \prod_{n \in \mathbb{N}} K$ be the product
+of countably many copies of $K$. The regular module ${}_R R$ is cyclic,
+generated by $1$. Every idempotent of $R$ is a sequence of $0$'s and $1$'s,
+so every direct summand of ${}_R R$ is a product of some of the
+coordinates. Such a summand splits further unless it has support at one
+coordinate. Hence an indecomposable direct summand of ${}_R R$ is simple.
+The socle of ${}_R R$ is the direct sum of these simple summands, which is
+the set of finite-support sequences. This is a proper submodule of $R$.
+Therefore ${}_R R$ has no indecomposable decomposition.
+\end{example}
+
+\begin{proposition}[Finite indecomposable decompositions]
+\label{prop:3.50}
+Let $M$ be a nonzero module that satisfies the ascending or the descending
+chain condition on direct summands. For example, $M$ may be Artinian or
+Noetherian. Then $M$ is a finite direct sum
+\[
+  M = M_1 \oplus \dots \oplus M_n
+\]
+of indecomposable submodules.
+\end{proposition}
+
+\begin{proof}
+Suppose the claim is false for some module $M$. Then $M \ne 0$, and $M$
+is not indecomposable. Hence $M = A \oplus B$ with $A$ and $B$ nonzero.
+One of these summands, say $B$, has no finite indecomposable
+decomposition. Write $M = N' \oplus M'$ with $N'$ nonzero and $M'$
+nonzero, where $M'$ has no finite indecomposable decomposition. Repeating
+this choice gives proper decompositions
+\[
+  M = N' \oplus M', \qquad M' = N'' \oplus M'', \qquad \dots
+\]
+Then $N' < N' \oplus N'' < \dots$ is an infinite strictly ascending chain
+of direct summands of $M$, and $M > M' > M'' > \dots$ is an infinite
+strictly descending chain of direct summands. This contradicts both chain
+conditions.
+\end{proof}
+
+For semisimple modules the four finiteness conditions agree.
+
+\begin{proposition}[Finite semisimple modules]
+\label{prop:3.51}
+For a left $R$-module $M$ the following statements are equivalent.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $\operatorname{Rad} M=0$ and $M$ is Artinian.
+  \item $\operatorname{Rad} M=0$ and $M$ is finitely cogenerated.
+  \item $M$ is semisimple and finitely generated.
+  \item $M$ is semisimple and Noetherian.
+  \item $M$ is a direct sum of finitely many simple submodules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The implications (a) $\Rightarrow$ (b) and (d) $\Rightarrow$ (c) follow
+from Propositions~\ref{prop:3.45} and~\ref{prop:3.44}.
+
+(b) $\Rightarrow$ (e). Assume (b). By Proposition~\ref{prop:3.27}, $M$ is
+cogenerated by simple modules. By Proposition~\ref{prop:3.35}(c), $M$
+embeds into a finite product $P$ of simple modules. A finite product of
+simple modules is a finite direct sum, so $P$ is semisimple. By
+Proposition~\ref{prop:3.8}, the submodule $M$ of $P$ is semisimple. By
+Proposition~\ref{prop:3.40}, $M$ is a finite direct sum of simple modules.
+
+(c) $\Leftrightarrow$ (e) is Proposition~\ref{prop:3.40}.
+(e) $\Rightarrow$ (a) and (e) $\Rightarrow$ (d). Assume (e). Then $M$ is
+semisimple, so $\operatorname{Rad} M=0$ by Proposition~\ref{prop:3.27}.
+A simple module is both Artinian and Noetherian: its only submodules are
+$0$ and itself, so every chain stabilizes. Then use
+Corollary~\ref{cor:3.48}.
+\end{proof}
+
+\begin{corollary}[Equivalences for semisimple modules]
+\label{cor:3.52}
+For a semisimple left $R$-module $M$ the following statements are
+equivalent:
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $M$ is Artinian;
+  \item $M$ is Noetherian;
+  \item $M$ is finitely generated;
+  \item $M$ is finitely cogenerated;
+  \item $M$ has finite length.
+\end{enumerate}
+\end{corollary}
+\lean{ModulesBook.Chapter3.semisimple_artinian_iff_finiteLength}
+\leancaption{Lean proof of part of Corollary~\ref{cor:3.52}: a semisimple module is Artinian if and only if it has finite length}
+\begin{leancode}
+-- Lean proof: for a semisimple module, Artinian is equivalent to finite
+-- length.
+import Mathlib.RingTheory.FiniteLength
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- A semisimple module is Artinian if and only if it has finite length. -/
+theorem semisimple_artinian_iff_finiteLength {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] [IsSemisimpleModule R M] :
+    IsArtinian R M ↔ IsFiniteLength R M :=
+  (IsSemisimpleModule.finite_tfae (R := R) (M := M)).out 3 4
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+The equivalences (a)--(d) follow from Propositions~\ref{prop:3.51} and
+\ref{prop:3.40}. A finite direct sum of simple modules has a composition
+series, so it has finite length. Conversely, a module of finite length is
+both Artinian and Noetherian by Proposition~\ref{prop:3.60} below.
+\end{proof}
+
+\subsection*{Chain conditions for rings}
+
+A ring $R$ is \emph{left Artinian} when the left regular module ${}_R R$
+is Artinian. It is \emph{right Artinian} when $R_R$ is Artinian. The ring
+is \emph{Artinian} when it is both left and right Artinian. The terms
+\emph{left Noetherian}, \emph{right Noetherian} and \emph{Noetherian} are
+defined in the same way using ${}_R R$ and $R_R$.
+
+\begin{definition}[Artinian and Noetherian rings]
+\label{def:3.53}
+A ring $R$ is \emph{left Artinian} (respectively \emph{left Noetherian})
+when ${}_R R$ is an Artinian (respectively Noetherian) left
+$R$-module. A ring is \emph{Artinian} when both ${}_R R$ and $R_R$ are
+Artinian modules. It is \emph{Noetherian} when both ${}_R R$ and $R_R$
+are Noetherian modules.
+\end{definition}
+
+\begin{example}[A ring that is left Artinian but not right Artinian]
+\label{ex:3.54}
+Let $R$ be the ring of $2 \times 2$ upper triangular matrices
+\[
+  \begin{pmatrix} a & b \\ 0 & c \end{pmatrix},
+  \qquad a,b,c \in \mathbb{R}.
+\]
+Then $R$ is left Artinian and left Noetherian. It is neither right
+Artinian nor right Noetherian. For example, the right ideals
+\[
+  e_{12}\mathbb{R} \supset e_{12}\mathbb{R} e_{22}\mathbb{R} \supset \dots
+\]
+give an infinite descending chain. The ring $\mathbb{Z}$ is Noetherian but
+not Artinian. Every left Artinian ring is left Noetherian (see
+\cite[Section 4.3]{modules}).
+\end{example}
+
+\begin{proposition}[Block decomposition]
+\label{prop:3.55}
+If $R$ is left or right Artinian, or left or right Noetherian, then $R$
+has a block decomposition
+\[
+  R = R_1 + \dots + R_n
+\]
+as a ring direct sum of indecomposable rings.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:3.50} to the regular module ${}_R R$ or
+$R_R$. A direct summand of ${}_R R$ is $Re$ for an idempotent $e \in R$.
+A decomposition of $1$ into pairwise orthogonal idempotents gives a
+decomposition of $R$ as a direct sum of rings. Indecomposable summands
+correspond to indecomposable rings.
+\end{proof}
+
+\begin{proposition}[Characterizations of left Artinian rings]
+\label{prop:3.56}
+For a ring $R$ the following statements are equivalent.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $R$ is left Artinian.
+  \item $R$ has a generator ${}_R G$ that is Artinian.
+  \item Every finitely generated left $R$-module is Artinian.
+  \item Every finitely generated left $R$-module is finitely cogenerated.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\Rightarrow$ (b). The module ${}_R R$ is a generator, and it is
+Artinian.
+
+(b) $\Rightarrow$ (c). Assume (b). For every finite set $F$, the direct
+sum $G^{(F)}$ is Artinian by Corollary~\ref{cor:3.48}. If $M$ is finitely
+generated, then $M$ is a quotient of $G^{(F)}$ for some finite $F$. By
+Proposition~\ref{prop:3.45}, a quotient of an Artinian module is
+Artinian.
+
+(c) $\Rightarrow$ (d). Every Artinian module is finitely cogenerated by
+Proposition~\ref{prop:3.45}.
+
+(d) $\Rightarrow$ (a). Assume (d). The module ${}_R R$ is finitely
+generated, so every quotient of ${}_R R$ is finitely generated. By (d),
+every quotient of ${}_R R$ is finitely cogenerated. By
+Proposition~\ref{prop:3.45}, $R$ is left Artinian.
+\end{proof}
+
+The next result is dual to Proposition~\ref{prop:3.56}. Its proof is
+similar and we omit it.
+
+\begin{proposition}[Characterizations of left Noetherian rings]
+\label{prop:3.57}
+For a ring $R$ the following statements are equivalent.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $R$ is left Noetherian.
+  \item $R$ has a generator ${}_R G$ that is Noetherian.
+  \item Every finitely generated left $R$-module is Noetherian.
+  \item Every submodule of every finitely generated left $R$-module is
+  finitely generated.
+\end{enumerate}
+\end{proposition}
+
+\subsection*{Exercises 3.2}
+
+\begin{exercise}
+\label{exr:3.2.1}
+(1) Show that if $M$ is finitely generated (finitely cogenerated), then
+every quotient module (submodule) of $M$ has the same property.
+(2) Give an example of a finitely generated module with a submodule that
+is not finitely generated.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.2}
+Prove that every $\mathbb{Z}$-module that cogenerates
+$M=\bigoplus_{n \ge 1}\mathbb{Z}_{p^n}$ finitely cogenerates $M$.
+Show that $M$ is not finitely cogenerated.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.3}
+Let $R$ be a ring with a finitely cogenerated cogenerator ${}_R C$. Show
+that for a left $R$-module $M$ the following are equivalent:
+(a) $M$ is finitely cogenerated;
+(b) every module that cogenerates $M$ finitely cogenerates $M$;
+(c) there is $n \in \mathbb{N}$ and a monomorphism $M \to C^n$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.4}
+Show that $M$ is finitely cogenerated if and only if the following holds.
+For every module $V$ and every set $A$, every monomorphism $M \to V^A$
+factors through a finite subproduct. That is, there is a finite set
+$F \subseteq A$ such that the composite $M \to V^A \to V^F$ is injective.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.5}
+Show that a left $R$-module $M$ is finitely generated if and only if the
+union of every chain of proper submodules of $M$ is a proper submodule.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.6}
+Show that a left $R$-module $M$ is finitely cogenerated if and only if the
+intersection of every chain of nonzero submodules of $M$ is nonzero.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.7}
+Let $\varphi \colon Q \to R$ be a ring homomorphism and let $M$ be a left
+$R$-module. Regard $M$ as a left $Q$-module through $\varphi$. If
+${}_Q M$ is Artinian or Noetherian, then ${}_R M$ is Artinian or
+Noetherian, respectively. Deduce that if $R$ is a finite dimensional
+algebra over a field $Q$, then ${}_R M$ is Artinian and Noetherian if and
+only if ${}_R M$ is finitely generated, if and only if ${}_Q M$ is finite
+dimensional.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.8}
+Let $R$ be the ring of endomorphisms of a nonzero homogeneous semisimple
+module $M$. Show that the set $V$ of endomorphisms of finite rank is the
+unique smallest nonzero ideal of $R$. Show also that
+$\operatorname{Soc}({}_R R)=\operatorname{Soc}(R_R)=V$ and
+$\operatorname{Rad}({}_R R)=\operatorname{Rad}(R_R)=0$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.9}
+A partially ordered set $(P,\le)$ satisfies the ascending chain condition
+when it has no infinite strictly ascending chain. Show that $P$ satisfies
+the ascending chain condition if and only if every nonempty subset of $P$
+has a maximal element. Use this to give another proof of
+Proposition~\ref{prop:3.50}.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.10}
+Show that a nonzero module ${}_R M$ satisfies the ACC on direct summands
+if and only if it satisfies the DCC on direct summands. This holds if and
+only if $\operatorname{End}({}_R M)$ has no infinite orthogonal set of
+nonzero idempotents.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.11}
+Let $R$ be the ring of upper triangular $2 \times 2$ matrices over a
+field. Prove directly that $R$ is left Artinian and left Noetherian, but
+neither right Artinian nor right Noetherian.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.12}
+Prove that every finitely cogenerated module has a finite indecomposable
+decomposition.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.13}
+(1) For a Boolean ring $R$, show that $R$ is Artinian if and only if $R$
+is Noetherian, if and only if $R$ is finite, if and only if $R$ is
+semisimple.
+(2) Show that if ${}_R M$ is Artinian or Noetherian over a Boolean ring
+$R$, then $M$ is semisimple.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.2.14}
+Let $Q$ be a field and let $n \in \mathbb{N}$. For $A \in M_n(Q)$ let
+$D(A)$ be the block diagonal matrix with blocks $A$. Let $R$ be the set of
+all $D(A)$ for $A \in M_n(Q)$ and $n \in \mathbb{N}$.
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item Show that $R$ is a simple subring of the ring of column finite
+  matrices over $Q$.
+  \item Show that ${}_R R$ satisfies neither the ACC nor the DCC for
+  direct summands.
+  \item Deduce that $R$ is a simple $Q$-algebra that is not finite
+  dimensional and not a division ring.
+\end{enumerate}
+\end{exercise}
+
+\paragraph{Selected answers.}
+Exercise~\ref{exr:3.2.1}. (2) The $\mathbb{Z}$-module $\mathbb{Z}$ is
+cyclic. The submodule $2\mathbb{Z}\oplus 3\mathbb{Z}$? More simply, in
+the module $\mathbb{Z}/6\mathbb{Z}$ every submodule is finite; choose
+instead $R=K[x_1,x_2,\dots]$ as a module over itself: it is cyclic but the
+submodule $(x_1,x_2,\dots)$ is not finitely generated. For an abelian
+group example, take $R=\mathbb{Z}[1/p]$? We give the polynomial ring
+example.
+
+Exercise~\ref{exr:3.2.5}. Suppose that the union of every chain of proper
+submodules is proper. Let $\mathcal{L}$ be the set of submodules $K$ of
+$M$ with $M/K$ not finitely generated. If $\mathcal{L}$ is nonempty, then
+by Zorn's lemma it has a maximal element $N$. Pick $x \in M \setminus N$.
+Then $N + Rx \in \mathcal{L}$, contradicting maximality. Hence
+$\mathcal{L}$ is empty, so $M = M/0$ is finitely generated.
+
+Exercise~\ref{exr:3.2.6}. Suppose that $M$ is not finitely cogenerated.
+By Zorn's lemma there is a family $\mathcal{A}$ of submodules maximal with
+respect to $\bigcap \mathcal{A}=0$ and $\bigcap \mathcal{F}\ne 0$ for all
+finite $\mathcal{F} \subseteq \mathcal{A}$. A maximal chain in
+$\mathcal{A}$ has an intersection that is nonzero, since it belongs to
+$\mathcal{A}$. This gives a chain of nonzero submodules with zero
+intersection.
+
+Exercise~\ref{exr:3.2.12}. Let $M$ be finitely cogenerated and nonzero.
+Then $\operatorname{Soc} M$ is essential in $M$ and is a finite direct sum
+of simple modules by Proposition~\ref{prop:3.41}. Write
+$M/\operatorname{Soc} M$; if nonzero, choose a minimal submodule in it and
+lift it to a submodule $L$ of $M$ strictly containing
+$\operatorname{Soc} M$. Then $L \cap \operatorname{Soc} M =
+\operatorname{Soc} M$ is essential in $L$, but $L$ contains a simple
+submodule outside $\operatorname{Soc} M$, a contradiction. Thus
+$M=\operatorname{Soc} M$ is semisimple, and Proposition~\ref{prop:3.40}
+gives a finite direct sum of simple modules, which is a finite
+indecomposable decomposition.
+
+\section{Modules with Composition Series}
+\label{sec:3.3}
+
+Suppose that $M$ is a nonzero module such that every nonzero submodule of
+$M$ has a maximal submodule. By Proposition~\ref{prop:3.44} and
+Corollary~\ref{cor:3.48}, every nonzero Noetherian module has this
+property. We may choose a maximal submodule $M_1$ of $M$. If $M_1 \ne 0$,
+we may choose a maximal submodule $M_2$ of $M_1$, and so on. This process
+either produces an infinite strictly descending chain
+\[
+  M > M_1 > M_2 > \dots
+\]
+or terminates at a finite chain
+\[
+  M > M_1 > M_2 > \dots > M_n = 0.
+\]
+If $M$ is Artinian, only the finite chain can occur.
+
+Dually, suppose that every nonzero quotient of $M$ has a simple
+submodule. Then there is an ascending chain
+\[
+  0 < L_1 < L_2 < \dots
+\]
+in which each term is maximal in the next. If $M$ is Noetherian, this
+chain reaches $M$ after finitely many steps. Chains of this kind allow us
+to prove the counterparts of the dimension theory of vector spaces.
+
+\begin{example}[Composition series]
+\label{ex:3.58}
+The module $\mathbb{Z}/12\mathbb{Z}$ has the chain
+\[
+  \mathbb{Z}/12\mathbb{Z} > 2\mathbb{Z}/12\mathbb{Z}
+  > 4\mathbb{Z}/12\mathbb{Z} > 0.
+\]
+Each quotient is simple: the successive quotients are
+$\mathbb{Z}/2\mathbb{Z}$, $\mathbb{Z}/3\mathbb{Z}$ and
+$\mathbb{Z}/2\mathbb{Z}$. Thus this is a composition series of length $3$.
+For a finite dimensional vector space $V$ over a field, any flag
+\[
+  V = V_0 > V_1 > \dots > V_n = 0
+\]
+with $\dim V_i = n-i$ is a composition series of length $n$.
+\end{example}
+
+\begin{definition}[Composition series]
+\label{def:3.59}
+Let $M$ be a nonzero module. A finite chain of $n+1$ submodules
+\[
+  M = M_0 > M_1 > \dots > M_n = 0
+\]
+is a \emph{composition series} of length $n$ for $M$ when each quotient
+$M_{i-1}/M_i$ is simple for $i=1,\dots,n$. Equivalently, each term
+$M_i$ is maximal in $M_{i-1}$. The simple modules
+$M_0/M_1,\dots,M_{n-1}/M_n$ are the \emph{composition factors} of the
+series.
+\end{definition}
+
+\begin{proposition}[Existence of composition series]
+\label{prop:3.60}
+A nonzero left $R$-module $M$ has a composition series if and only if $M$
+is both Artinian and Noetherian.
+\end{proposition}
+\lean{ModulesBook.Chapter3.exists_compositionSeries_iff}
+\leancaption{Lean proof of Proposition~\ref{prop:3.60} (a module has a composition series iff it is Artinian and Noetherian)}
+\begin{leancode}
+-- Lean proof: a module has a composition series if and only if it is
+-- Artinian and Noetherian.
+import Mathlib.RingTheory.FiniteLength
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- A module has a composition series if and only if it is both Artinian
+and Noetherian. -/
+theorem exists_compositionSeries_iff {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] :
+    (∃ s : CompositionSeries (Submodule R M), s.head = ⊥ ∧ s.last = ⊤) ↔
+      IsArtinian R M ∧ IsNoetherian R M :=
+  isFiniteLength_iff_exists_compositionSeries.symm.trans
+    (isFiniteLength_iff_isNoetherian_isArtinian.trans and_comm)
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+If $M$ has a composition series, we prove by induction on the minimal
+length $n$ of such a series that $M$ is Artinian and Noetherian. For
+$n=1$, $M$ is simple, and its only submodules are $0$ and $M$. Let
+\[
+  M = M_0 > M_1 > \dots > M_n = 0
+\]
+be a composition series of minimal length $n>1$. The submodule $M_1$ has
+a composition series of length $n-1$, and $M/M_1$ is simple. By the
+induction hypothesis, $M_1$ is Artinian and Noetherian. By
+Proposition~\ref{prop:3.47} applied to $0 \to M_1 \to M \to M/M_1 \to 0$,
+$M$ is Artinian and Noetherian.
+
+Conversely, let $M$ be nonzero, Artinian and Noetherian. If $M$ is simple,
+then $M > 0$ is a composition series. Otherwise $M$ has a proper nonzero
+submodule $M_1$, and we may choose $M_1$ maximal in $M$. Then $M/M_1$ is
+simple. By Proposition~\ref{prop:3.47}, $M_1$ is Artinian and Noetherian.
+Induction on the composition length, or on a measure of the size of
+submodules, produces a finite chain from $M$ to $0$ with simple
+successive quotients.
+\end{proof}
+
+\begin{corollary}[Composition series and exact sequences]
+\label{cor:3.61}
+Let $K$, $M$ and $N$ be nonzero modules, and suppose that there is a short
+exact sequence
+\[
+  0 \longrightarrow K \longrightarrow M \longrightarrow N \longrightarrow 0.
+\]
+Then $M$ has a composition series if and only if both $K$ and $N$ have
+composition series.
+\end{corollary}
+
+\begin{proof}
+This follows from Propositions~\ref{prop:3.47} and~\ref{prop:3.60}.
+\end{proof}
+
+\begin{definition}[Composition factors and equivalent series]
+\label{def:3.62}
+Let $M$ be a module and let $L \le M$. If $L$ has a maximal submodule $K$,
+then the simple module $L/K$ is a \emph{composition factor} of $M$. Let
+\[
+  M = M_0 > M_1 > \dots > M_n = 0
+  \quad\text{and}\quad
+  M = N_0 > N_1 > \dots > N_p = 0
+\]
+be two composition series of $M$. They are \emph{equivalent} when $n=p$
+and there is a permutation $\sigma$ of $\{1,\dots,n\}$ such that
+\[
+  M_{i-1}/M_i \cong N_{\sigma(i)-1}/N_{\sigma(i)}
+  \qquad (i=1,\dots,n).
+\]
+Thus two series are equivalent exactly when each simple module occurs the
+same number of times among their composition factors.
+\end{definition}
+
+\begin{theorem}[Jordan-Hölder]
+\label{thm:3.63}
+If a module $M$ has a composition series, then every pair of composition
+series for $M$ are equivalent.
+\end{theorem}
+\lean{ModulesBook.Chapter3.jordan_holder}
+\leancaption{Lean proof of Theorem~\ref{thm:3.63} (the Jordan-Hölder Theorem for composition series)}
+\begin{leancode}
+-- Lean proof: Jordan-Hölder theorem for composition series of modules.
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.RingTheory.FiniteLength
+import Mathlib.Order.JordanHolder
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- Two composition series of a module with the same endpoints are
+equivalent (Jordan-Hölder). -/
+theorem jordan_holder {R M : Type u} [Ring R] [AddCommGroup M]
+    [Module R M] (s₁ s₂ : CompositionSeries (Submodule R M))
+    (h₁ : s₁.head = s₂.head) (h₂ : s₁.last = s₂.last) :
+    s₁.Equivalent s₂ :=
+  CompositionSeries.jordan_holder s₁ s₂ h₁ h₂
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+Let $c(M)$ be the minimum length of a composition series of $M$. We
+use induction on $c(M)$: If $c(M)=1$, then $M$ is simple and there is nothing to
+prove. Assume that $c(M)=n>1$, and that every module with a shorter
+composition series has all its composition series equivalent. Let
+\[
+  M = M_0 > M_1 > \dots > M_n = 0
+\]
+be a composition series of minimal length, and let
+\[
+  M = N_0 > N_1 > \dots > N_p = 0
+\]
+be a second composition series. If $M_1=N_1$, then the two series from
+$M_1=0$ onward are equivalent by the induction hypothesis, because
+$c(M_1) \le n-1$. Thus the original series are equivalent.
+
+Suppose now that $M_1 \ne N_1$. Since $M_1$ and $N_1$ are maximal
+submodules of $M$, we have $M_1+N_1=M$. Hence
+\[
+  M/M_1 \cong N_1/(M_1 \cap N_1),
+  \qquad
+  M/N_1 \cong M_1/(M_1 \cap N_1).
+\]
+Both quotients are simple, so $M_1 \cap N_1$ is maximal in $M_1$ and in
+$N_1$. By Corollary~\ref{cor:3.61}, the module $M_1 \cap N_1$ has a
+composition series
+\[
+  M_1 \cap N_1 = L_0 > L_1 > \dots > L_k = 0.
+\]
+Then
+\[
+  M_1 > L_0 > \dots > L_k = 0
+  \quad\text{and}\quad
+  N_1 > L_0 > \dots > L_k = 0
+\]
+are composition series for $M_1$ and $N_1$. Since $c(M_1)<n$, every two
+composition series of $M_1$ are equivalent. Therefore the two series
+\[
+  M = M_0 > M_1 > M_2 > \dots > M_n = 0
+\]
+and
+\[
+  M = M_0 > M_1 > L_0 > \dots > L_k = 0
+\]
+are equivalent. In particular $k<n-1$, so $c(N_1)<n$. By the induction
+hypothesis, every two composition series of $N_1$ are equivalent. Thus
+\[
+  M = N_0 > N_1 > L_0 > \dots > L_k = 0
+\]
+is equivalent to both series above. Using
+$M/M_1 \cong N_1/(M_1 \cap N_1)$ and $M/N_1 \cong
+M_1/(M_1 \cap N_1)$, we conclude that the original two series are
+equivalent.
+\end{proof}
+
+\begin{definition}[Composition length]
+\label{def:3.64}
+By the Jordan-Hölder Theorem, all composition series of a module $M$ have
+the same length. If $M=0$, we set $c(M)=0$. If $M$ has a composition
+series of length $n$, we set $c(M)=n$. A module of finite length is one
+with a composition series; then $c(M)$ is its \emph{composition length}.
+If $M$ has no composition series, we write $c(M)=\infty$.
+\end{definition}
+
+\begin{example}[Composition length]
+\label{ex:3.65}
+A finite dimensional vector space $V$ over a field has composition length
+$\dim V$. Every composition series of $V$ comes from a complete flag, and
+its length equals the number of steps in the flag. The module
+$\mathbb{Z}/12\mathbb{Z}$ has composition length $3$, as shown in
+Example~\ref{ex:3.58}.
+\end{example}
+
+\begin{corollary}[Additivity of composition length]
+\label{cor:3.66}
+Let $K$, $M$ and $N$ be modules and suppose that there is an exact
+sequence
+\[
+  0 \longrightarrow K \xrightarrow{f} M \xrightarrow{g} N \longrightarrow 0.
+\]
+Then
+\[
+  c(M)=c(N)+c(K).
+\]
+\end{corollary}
+
+\begin{proof}
+Assume first that $K$ and $N$ have composition series
+\[
+  K = K_0 > K_1 > \dots > K_n = 0,
+  \qquad
+  N = N_0 > N_1 > \dots > N_p = 0.
+\]
+Let $K_i' = f(K_i)$ and let $N_j' = g^{-1}(N_j)$. Then the quotient
+$N_{j-1}'/N_j'$ is isomorphic to $N_{j-1}/N_j$ by the isomorphism
+theorem, and $K_{i-1}'/K_i' \cong K_{i-1}/K_i$. Hence
+\[
+  M = N_0' > N_1' > \dots > N_p' = K_n' > K_{n-1}' > \dots > K_0' = 0
+\]
+is a composition series for $M$ of length $n+p$. Thus
+$c(M)=c(K)+c(N)$ when all three lengths are finite. If one of $c(K)$ or
+$c(N)$ is infinite, then the formula holds with $\infty$ on both sides by
+Corollary~\ref{cor:3.61}.
+\end{proof}
+
+\begin{corollary}[The Dimension Theorem]
+\label{cor:3.67}
+Let $M$ be a module of finite length and let $K$ and $N$ be submodules of
+$M$. Then
+\[
+  c(K+N)+c(K \cap N)=c(K)+c(N).
+\]
+\end{corollary}
+
+\begin{proof}
+By the second isomorphism theorem, $(K+N)/N \cong K/(K \cap N)$. Apply
+Corollary~\ref{cor:3.66} to the two exact sequences
+\[
+  0 \to N \to K+N \to (K+N)/N \to 0
+\]
+and
+\[
+  0 \to K \cap N \to K \to K/(K \cap N) \to 0.
+\]
+This gives $c(K+N)-c(N)=c(K)-c(K \cap N)$.
+\end{proof}
+
+\subsection*{Fitting's Lemma}
+
+An endomorphism $f$ of a finite dimensional vector space gives a direct
+decomposition of the space into two subspaces. On one subspace $f$ is
+nilpotent; on the other subspace $f$ is invertible. This fact has an
+important generalization to modules of finite length.
+
+\begin{lemma}[Kernel and image of a power]
+\label{lem:3.68}
+Let $M$ be a module and let $f$ be an endomorphism of $M$.
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item If $M$ is Artinian, then $\operatorname{Im} f^n +
+  \operatorname{Ker} f^n = M$ for some $n$. Hence $f$ is an
+  automorphism if and only if it is injective.
+  \item If $M$ is Noetherian, then $\operatorname{Im} f^n \cap
+  \operatorname{Ker} f^n = 0$ for some $n$. Hence $f$ is an
+  automorphism if and only if it is surjective.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The images form a descending chain
+\[
+  M = \operatorname{Im} f^0 \ge \operatorname{Im} f \ge
+  \operatorname{Im} f^2 \ge \dots
+\]
+Since $M$ is Artinian, this chain stabilizes: there is an $n$ with
+$\operatorname{Im} f^n = \operatorname{Im} f^{2n}$. Let $x \in M$. Then
+$f^n(x) \in \operatorname{Im} f^{2n}$, so $f^n(x)=f^{2n}(y)$ for some
+$y \in M$. Then
+\[
+  x = f^n(y) + (x - f^n(y)) \in \operatorname{Im} f^n +
+  \operatorname{Ker} f^n.
+\]
+If $f$ is injective, then $\operatorname{Ker} f^n=0$. Hence
+$\operatorname{Im} f^n=M$. Then $\operatorname{Im} f=M$, so $f$ is
+surjective and hence an automorphism. The converse is clear.
+
+(2) The kernels form an ascending chain
+\[
+  0 = \operatorname{Ker} f^0 \le \operatorname{Ker} f \le
+  \operatorname{Ker} f^2 \le \dots
+\]
+Since $M$ is Noetherian, this chain stabilizes: there is an $n$ with
+$\operatorname{Ker} f^{2n} = \operatorname{Ker} f^n$. Let $y \in
+\operatorname{Im} f^n \cap \operatorname{Ker} f^n$. Write
+$y=f^n(x)$ with $f^n(y)=0$. Then $f^{2n}(x)=0$, so
+$x \in \operatorname{Ker} f^{2n} = \operatorname{Ker} f^n$. Hence
+$y=f^n(x)=0$. Thus the intersection is zero. If $f$ is surjective, then
+$\operatorname{Im} f^n=M$, so $\operatorname{Ker} f^n=0$. Hence $f^n$ is
+injective, and so $f$ is injective. Thus $f$ is an automorphism.
+\end{proof}
+
+\begin{proposition}[Fitting's Lemma]
+\label{prop:3.69}
+Let $M$ be a module of finite length and let $f$ be an endomorphism of
+$M$. Then
+\[
+  M = \operatorname{Im} f^n \oplus \operatorname{Ker} f^n
+\]
+for some $n$.
+\end{proposition}
+\lean{ModulesBook.Chapter3.fitting_decomposition}
+\leancaption{Lean proof of Proposition~\ref{prop:3.69} (Fitting's Lemma for modules of finite length)}
+\begin{leancode}
+-- Lean proof: Fitting's Lemma for a module of finite length.
+import Mathlib.RingTheory.Artinian.Module
+import Mathlib.RingTheory.Noetherian.Basic
+import Mathlib.RingTheory.FiniteLength
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- Fitting's Lemma: for a finite-length module `M` and an endomorphism
+`f`, some power gives `M = ker fⁿ ⊕ range fⁿ`. -/
+theorem fitting_decomposition {R M : Type u} [Ring R] [AddCommGroup M]
+    [Module R M] [IsArtinian R M] [IsNoetherian R M]
+    (f : Module.End R M) :
+    ∃ n : ℕ, 0 < n ∧
+      IsCompl (LinearMap.ker (f ^ n)) (LinearMap.range (f ^ n)) := by
+  obtain ⟨a, ha⟩ :=
+    Filter.eventually_atTop.mp (f.eventually_isCompl_ker_pow_range_pow)
+  refine ⟨a + 1, Nat.succ_pos a, ha (a + 1) (Nat.le_succ a)⟩
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+By Proposition~\ref{prop:3.60}, $M$ is Artinian and Noetherian. By
+Lemma~\ref{lem:3.68}, there is $n$ with $\operatorname{Im} f^n +
+\operatorname{Ker} f^n = M$, and there is $m$ with
+$\operatorname{Im} f^m \cap \operatorname{Ker} f^m = 0$. We may increase
+$n$ to $m$ and replace both by a common index $k$. Indeed, the images
+decrease and the kernels increase, so both relations hold for all
+sufficiently large indices. Thus $M = \operatorname{Im} f^k \oplus
+\operatorname{Ker} f^k$.
+\end{proof}
+
+\begin{corollary}[Endomorphisms of indecomposable modules]
+\label{cor:3.70}
+Let $M$ be an indecomposable module of finite length. For an endomorphism
+$f$ of $M$ the following statements are equivalent:
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item $f$ is injective;
+  \item $f$ is surjective;
+  \item $f$ is an automorphism;
+  \item $f$ is not nilpotent.
+\end{enumerate}
+\end{corollary}
+\lean{ModulesBook.Chapter3.isNilpotent_of_not_isUnit}
+\leancaption{Lean proof of Corollary~\ref{cor:3.70} (a non-automorphism of an indecomposable finite-length module is nilpotent)}
+\begin{leancode}
+-- Lean proof: a non-automorphism of an indecomposable finite-length
+-- module is nilpotent.
+import Mathlib.RingTheory.Artinian.Module
+import Mathlib.RingTheory.Noetherian.Basic
+import Mathlib.RingTheory.Noetherian.Orzech
+import Mathlib.RingTheory.FiniteLength
+import Mathlib.Algebra.Module.Equiv.Basic
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- A module is indecomposable if it is nontrivial and has no nontrivial
+direct summands. -/
+def IsIndecomposable (R M : Type u) [Ring R] [AddCommGroup M]
+    [Module R M] : Prop :=
+  Nontrivial M ∧
+    ∀ (N L : Submodule R M), IsCompl N L → N = ⊥ ∨ N = ⊤
+
+/-- Fitting's Lemma: for a finite-length module `M` and an endomorphism
+`f`, some power gives `M = ker fⁿ ⊕ range fⁿ`. -/
+theorem fitting_decomposition {R M : Type u} [Ring R] [AddCommGroup M]
+    [Module R M] [IsArtinian R M] [IsNoetherian R M]
+    (f : Module.End R M) :
+    ∃ n : ℕ, 0 < n ∧
+      IsCompl (LinearMap.ker (f ^ n)) (LinearMap.range (f ^ n)) := by
+  obtain ⟨a, ha⟩ :=
+    Filter.eventually_atTop.mp (f.eventually_isCompl_ker_pow_range_pow)
+  refine ⟨a + 1, Nat.succ_pos a, ha (a + 1) (Nat.le_succ a)⟩
+
+/-- On a finite-length indecomposable module, every non-automorphism is
+nilpotent. -/
+theorem isNilpotent_of_not_isUnit {R M : Type u} [Ring R]
+    [AddCommGroup M] [Module R M] [IsArtinian R M] [IsNoetherian R M]
+    (hM : IsIndecomposable R M) (f : Module.End R M) (hf : ¬ IsUnit f) :
+    IsNilpotent f := by
+  obtain ⟨n, hnpos, hcompl⟩ := fitting_decomposition f
+  rcases hM.2 (LinearMap.ker (f ^ n)) (LinearMap.range (f ^ n))
+      hcompl with hK | hK
+  · have hL : LinearMap.range (f ^ n) = ⊤ := by
+      have h := hcompl.codisjoint.eq_top
+      rw [hK, bot_sup_eq] at h
+      exact h
+    have hsurj : Function.Surjective (f ^ n) :=
+      LinearMap.range_eq_top.mp hL
+    obtain ⟨k, rfl⟩ :=
+      Nat.exists_eq_succ_of_ne_zero (Nat.pos_iff_ne_zero.mp hnpos)
+    have hsurjf : Function.Surjective f := by
+      intro y
+      obtain ⟨x, hx⟩ := hsurj y
+      refine ⟨(f ^ k) x, ?_⟩
+      simpa [pow_succ'] using hx
+    have hb : Function.Bijective f :=
+      IsNoetherian.bijective_of_surjective_endomorphism f hsurjf
+    exact (hf ((Module.End.isUnit_iff f).mpr hb)).elim
+  · refine ⟨n, ?_⟩
+    ext x
+    have hx : x ∈ LinearMap.ker (f ^ n) := by
+      rw [hK]
+      exact Submodule.mem_top
+    simpa using hx
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+We prove (a) $\Leftrightarrow$ (b) $\Leftrightarrow$ (c)
+$\Leftrightarrow$ (d). Clearly (c) implies (a), (b) and (d).
+By Fitting's Lemma, $M = \operatorname{Im} f^n \oplus
+\operatorname{Ker} f^n$ for some $n$. If $f$ is injective, then
+$\operatorname{Ker} f^n=0$, so $\operatorname{Im} f^n=M$. Hence
+$\operatorname{Im} f=M$, and $f$ is surjective. Conversely, if $f$ is
+surjective, then $\operatorname{Im} f^n=M$, so $\operatorname{Ker}
+f^n=0$. Hence $f^n$ is injective, and $f$ is injective. Thus (a), (b)
+and (c) are equivalent.
+
+If $f^n=0$, then $\operatorname{Im} f^n=0$, so $f$ is not surjective and
+not an automorphism. Conversely, if $f$ is not an automorphism, then $f$
+is not injective and not surjective. By Fitting's Lemma and
+indecomposability of $M$, one of the summands $\operatorname{Im} f^n$ and
+$\operatorname{Ker} f^n$ is zero. If $\operatorname{Ker} f^n=0$, then
+$f$ is injective, a contradiction. Therefore $\operatorname{Im} f^n=0$,
+and $f^n=0$. Thus $f$ is nilpotent.
+\end{proof}
+
+\subsection*{Exercises 3.3}
+
+\begin{exercise}
+\label{exr:3.3.1}
+Let $n$ be a positive integer.
+(1) Determine the composition length $c(\mathbb{Z}_n)$ of the
+$\mathbb{Z}$-module $\mathbb{Z}_n$.
+(2) Describe the integers $n$ for which $\mathbb{Z}_n$ has a unique
+composition series.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.2}
+Give examples of modules $M$ with $c(M)=2$ such that:
+(1) $M$ has exactly one composition series;
+(2) $M$ has exactly two composition series;
+(3) $M$ has infinitely many composition series.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.3}
+Give an example of a module $M$ without a composition series such that
+every nonzero submodule of $M$ has a maximal submodule and every nonzero
+quotient of $M$ has a minimal submodule.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.4}
+Let $M_1,\dots,M_n$ be submodules of $M$ such that each $M/M_i$ has finite
+length. Show that $M/(M_1 \cap \dots \cap M_n)$ has finite length. Find a
+formula for its composition length.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.5}
+(1) Let $M$ be a module of finite length and let $(M_\alpha)_{\alpha \in A}$
+be a family of submodules with $M=\sum_{\alpha \in A} M_\alpha$. Show
+that $c(M)=\sum_{\alpha \in A} c(M_\alpha)$ if and only if
+$M=\bigoplus_{\alpha \in A} M_\alpha$.
+(2) Let $M$ be semisimple. Show that $c(M)$ is finite if and only if $M$
+is finitely generated.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.6}
+Prove the Schreier Refinement Theorem. If $M$ has finite length and
+\[
+  M=N_0>N_1>\dots>N_p=0
+\]
+is a chain of submodules, then there is a composition series of $M$ whose
+terms include $N_0,N_1,\dots,N_p$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.7}
+Show that if $L \le M/K$ and $T$ is isomorphic to a composition factor of
+$M$, then $T$ is isomorphic to a composition factor of $K$ or of $L$.
+This holds even when $M$ does not have finite length.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.8}
+Let $M$ be Noetherian and let $f$ be an endomorphism of $M$. Suppose that
+$\operatorname{Coker} f$ has finite length. Show that both
+$\operatorname{Coker} f^n$ and $\operatorname{Ker} f^n$ have finite
+length for every $n \ge 1$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.9}
+(1) Show that if ${}_R M$ is Artinian or Noetherian and
+$M^{(m)} \cong M^{(n)}$, then $m=n$.
+(2) Deduce that if $R$ has an ideal $I$ such that $R/I$ is left Artinian
+or left Noetherian, then $R$ has the invariant basis number property.
+(3) Find a simple ring that is neither left nor right Artinian and
+neither left nor right Noetherian.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.10}
+Prove that every two maximal chains in a complete modular lattice with a
+maximal chain of finite length have the same length.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.11}
+Show that if a module $M$ has two semisimple decompositions
+$M=\bigoplus_{\alpha \in A} T_\alpha=\bigoplus_{\beta \in B} S_\beta$,
+then these decompositions are equivalent: there is a bijection
+$\sigma \colon A \to B$ with $T_\alpha \cong S_{\sigma(\alpha)}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.3.12}
+Prove the following version of Fitting's Lemma. If $M$ has finite length
+and $f \colon M \to M$ is an endomorphism, then there are submodules $I$
+and $K$ such that $M=I \oplus K$, the restriction $f|_I$ is an
+automorphism of $I$, and $f|_K$ is nilpotent.
+\end{exercise}
+
+\paragraph{Selected answers.}
+Exercise~\ref{exr:3.3.1}. (1) Write $n=p_1^{a_1}\cdots p_r^{a_r}$.
+Then $c(\mathbb{Z}_n)=a_1+\dots+a_r$. (2) $\mathbb{Z}_n$ has a unique
+composition series exactly when $n$ is a prime power.
+
+Exercise~\ref{exr:3.3.2}. (1) $\mathbb{Z}/p^2\mathbb{Z}$ has the unique
+series $\mathbb{Z}/p^2\mathbb{Z} > p\mathbb{Z}/p^2\mathbb{Z} > 0$.
+(2) $\mathbb{Z}/6\mathbb{Z}$ has the two series through
+$2\mathbb{Z}/6\mathbb{Z}$ and through $3\mathbb{Z}/6\mathbb{Z}$.
+(3) For an infinite-dimensional vector space $V$ over a field, any flag
+with a one-dimensional quotient at each step gives a different composition
+series of length $2$. For example, take a two-dimensional space and vary
+the intermediate line over an infinite field.
+
+Exercise~\ref{exr:3.3.4}. Induct on $n$ using
+\[
+  M/(M_1\cap\dots\cap M_n) \cong
+  (M/(M_1\cap\dots\cap M_{n-1})) \big/ (M_n/(M_1\cap\dots\cap M_{n-1}))
+\]
+and Corollary~\ref{cor:3.66}. One formula is
+$c(M/(M_1\cap\dots\cap M_n)) \le c(M/M_1)+\dots+c(M/M_n)$.
+
+Exercise~\ref{exr:3.3.12}. Let $n=c(M)$ and set $I=\operatorname{Im} f^n$
+and $K=\operatorname{Ker} f^n$. By Proposition~\ref{prop:3.69},
+$M=I \oplus K$. On $I$, $f$ is surjective; on $K$, $f^n=0$.
+
+\section{Indecomposable Decompositions of Modules}
+\label{sec:3.4}
+
+A module is \emph{indecomposable} when it is nonzero and has no nontrivial
+direct summands. A direct decomposition
+\[
+  M = \bigoplus_{\alpha \in A} M_\alpha
+\]
+of a module $M$ as a direct sum of indecomposable submodules
+$(M_\alpha)_{\alpha \in A}$ is an \emph{indecomposable decomposition}.
+Semisimple modules, Artinian modules and Noetherian modules (by
+Proposition~\ref{prop:3.50}) all have such decompositions.
+
+Not every module has an indecomposable decomposition. For example, let
+$R$ be the ring of continuous functions from $[0,1]$ to $\mathbb{R}$. Then
+the left regular module ${}_R R$ has no indecomposable direct summands.
+Thus it has no indecomposable decomposition. Many modules that occur in
+practice do have indecomposable decompositions, and the study of these
+decompositions is a central part of ring theory.
+
+\subsection*{Equivalent decompositions}
+
+We begin with a concept that extends a basic property of bases in
+vector spaces. Let $M$ be a module. Two direct decompositions
+\[
+  M = \bigoplus_{\alpha \in A} M_\alpha
+    = \bigoplus_{\beta \in B} N_\beta
+\]
+of $M$ are \emph{equivalent} when there is a bijection
+$\sigma \colon A \to B$, called an \emph{equivalence map}, such that
+$M_\alpha \cong N_{\sigma(\alpha)}$ for every $\alpha \in A$. For
+example, every two indecomposable decompositions of a semisimple module
+are equivalent.
+
+\begin{example}[Indecomposable decompositions]
+\label{ex:3.71}
+The module $\mathbb{Z}/4\mathbb{Z}$ is indecomposable as a
+$\mathbb{Z}$-module. Its only nonzero proper subgroup is
+$2\mathbb{Z}/4\mathbb{Z}$, and this has no complement. The module
+$\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \oplus
+\mathbb{Z}/3\mathbb{Z}$ is not indecomposable. Its two simple summands
+are indecomposable, so this is an indecomposable decomposition. A
+semisimple module over a field is indecomposable exactly when its
+dimension is one.
+\end{example}
+
+\begin{definition}[Indecomposable module and decomposition]
+\label{def:3.72}
+A nonzero left $R$-module $M$ is \emph{indecomposable} when
+$M = N \oplus N'$ for submodules $N,N' \le M$ implies $N=0$ or $N'=0$.
+An \emph{indecomposable decomposition} of a module $M$ is a direct
+decomposition of $M$ whose summands are indecomposable modules.
+\end{definition}
+\lean{ModulesBook.Chapter3.IsIndecomposable}
+\leancaption{Lean definition: indecomposable module (Definition~\ref{def:3.72})}
+\begin{leancode}
+-- Lean definition: indecomposable module.
+import Mathlib.Algebra.Module.Submodule.Lattice
+open Module
+namespace ModulesBook.Chapter3
+universe u
+
+/-- A module is indecomposable if it is nontrivial and has no nontrivial
+direct summands. -/
+def IsIndecomposable (R M : Type u) [Ring R] [AddCommGroup M]
+    [Module R M] : Prop :=
+  Nontrivial M ∧
+    ∀ (N L : Submodule R M), IsCompl N L → N = ⊥ ∨ N = ⊤
+
+end ModulesBook.Chapter3
+\end{leancode}
+
+\begin{definition}[Equivalent decompositions]
+\label{def:3.73}
+Two direct decompositions
+\[
+  M = \bigoplus_{\alpha \in A} M_\alpha
+    = \bigoplus_{\beta \in B} N_\beta
+\]
+of a module $M$ are \emph{equivalent} when there is a bijection
+$\sigma \colon A \to B$ such that $M_\alpha \cong N_{\sigma(\alpha)}$ for
+every $\alpha \in A$.
+\end{definition}
+
+\begin{proposition}[Automorphisms and equivalent decompositions]
+\label{prop:3.74}
+Let $(M_\alpha)_{\alpha \in A}$ and $(N_\beta)_{\beta \in B}$ be
+indexed families of nonzero submodules of $M$ such that
+\[
+  M = \bigoplus_{\alpha \in A} M_\alpha
+    = \bigoplus_{\beta \in B} N_\beta.
+\]
+Let $\sigma \colon A \to B$ be a map. These two decompositions are
+equivalent via $\sigma$ if and only if there is an automorphism $f$ of $M$
+with $f(M_\alpha) = N_{\sigma(\alpha)}$ for every $\alpha \in A$.
+\end{proposition}
+
+\begin{proof}
+Suppose first that the decompositions are equivalent via $\sigma$. For
+each $\alpha \in A$ choose an isomorphism $f_\alpha \colon M_\alpha \to
+N_{\sigma(\alpha)}$. Since $\sigma$ is bijective, the direct sum
+$f = \bigoplus_{\alpha \in A} f_\alpha \colon M \to M$ is an
+automorphism. For $x \in M_\alpha$ we have $f(x) = f_\alpha(x) \in
+N_{\sigma(\alpha)}$. Hence $f(M_\alpha) = N_{\sigma(\alpha)}$.
+
+Conversely, suppose that $f$ is an automorphism with
+$f(M_\alpha) = N_{\sigma(\alpha)}$ for all $\alpha$. We first show that
+$\sigma$ is bijective. If $\alpha \ne \alpha'$, then $M_\alpha \cap
+M_{\alpha'}=0$, so $N_{\sigma(\alpha)} \cap
+N_{\sigma(\alpha')}=0$. Hence $\sigma(\alpha) \ne \sigma(\alpha')$, and
+$\sigma$ is injective. Also
+\[
+  M = f(M) = f\left(\bigoplus_{\alpha \in A} M_\alpha\right)
+  = \bigoplus_{\alpha \in A} N_{\sigma(\alpha)}.
+\]
+If $\beta \in B$ is not in the image of $\sigma$, then $N_\beta = N_\beta
+\cap \bigoplus_{\alpha \in A} N_{\sigma(\alpha)} = 0$, contradicting
+$N_\beta \ne 0$. Thus $\sigma$ is surjective, hence bijective. Each
+restriction $f|_{M_\alpha} \colon M_\alpha \to N_{\sigma(\alpha)}$ is an
+isomorphism. Hence the decompositions are equivalent via $\sigma$.
+\end{proof}
+
+\begin{definition}[Complementing direct summands]
+\label{def:3.75}
+Let $M$ be a module with a direct decomposition
+$M=\bigoplus_{\alpha \in A} M_\alpha$ into nonzero submodules. We say
+that this decomposition \emph{complements direct summands} when for every
+direct summand $K$ of $M$ there is a subset $B \subseteq A$ with
+\[
+  M = K \oplus \left(\bigoplus_{\beta \in B} M_\beta\right).
+\]
+It \emph{complements maximal direct summands} when the same holds for
+every maximal direct summand $K$ of $M$.
+\end{definition}
+
+A direct summand $K$ of $M$ is maximal exactly when it has an
+indecomposable direct complement. A decomposition that complements direct
+summands complements maximal direct summands. The converse fails: there
+are modules with no indecomposable direct summands, and for such a module
+every decomposition complements maximal direct summands. A decomposition
+that complements all direct summands is automatically indecomposable.
+
+If $M'$ is isomorphic to $M$ via $f$, then $M' = \bigoplus_{\alpha \in A}
+f(M_\alpha)$ complements maximal direct summands when
+$M = \bigoplus_{\alpha \in A} M_\alpha$ does. Similarly, by
+Proposition~\ref{prop:3.74}, equivalent decompositions share this
+property.
+
+\begin{lemma}[Exchange for maximal direct summands]
+\label{lem:3.76}
+Let $M = \bigoplus_{\alpha \in A} M_\alpha$ be a decomposition that
+complements maximal direct summands. If
+\[
+  M = N_1 \oplus \dots \oplus N_n \oplus K
+\]
+with each $N_i$ indecomposable, then there are $\alpha_1,\dots,\alpha_n
+\in A$ with $M_{\alpha_i} \cong N_i$ for $i=1,\dots,n$, and for each
+$1 \le l \le n$,
+\[
+  M = M_{\alpha_1} \oplus \dots \oplus M_{\alpha_l}
+    \oplus N_{l+1} \oplus \dots \oplus N_n \oplus K.
+\]
+\end{lemma}
+
+\begin{proof}
+We use induction on $n$. If $n=1$, then $K$ is a maximal direct summand of $M$.
+By hypothesis, $M = K \oplus \bigoplus_{\beta \in B} M_\beta$ for some
+subset $B \subseteq A$. Choose $\alpha \in B$. Since $K \oplus
+\bigoplus_{\beta \in B} M_\beta = N_1 \oplus K$, the modular law gives
+$M_{\alpha} \cong N_1$ and $M = M_\alpha \oplus K$.
+
+Suppose now that $M = N_1 \oplus \dots \oplus N_n \oplus N_{n+1} \oplus K$
+with all $N_i$ indecomposable. By the induction hypothesis, there are
+$\alpha_1,\dots,\alpha_n \in A$ such that
+\[
+  M = M_{\alpha_1} \oplus \dots \oplus M_{\alpha_n}
+      \oplus N_{n+1} \oplus K
+\]
+and $M_{\alpha_i} \cong N_i$. The sum
+$M_{\alpha_1} \oplus \dots \oplus M_{\alpha_n} \oplus K$ is a maximal
+direct summand of $M$ with complement $N_{n+1}$. Since the decomposition
+complements maximal direct summands, there is a subset $B \subseteq A$
+with
+\[
+  M = \left(M_{\alpha_1} \oplus \dots \oplus M_{\alpha_n} \oplus K\right)
+      \oplus \bigoplus_{\beta \in B} M_\beta.
+\]
+Comparing with the given decomposition, we see that one summand
+$M_{\alpha_{n+1}}$ with $\alpha_{n+1} \in B$ is isomorphic to $N_{n+1}$.
+Hence the required decomposition holds for $l=n+1$.
+\end{proof}
+
+\begin{lemma}[Restriction of complementing decompositions]
+\label{lem:3.77}
+Let $M = \bigoplus_{\alpha \in A} M_\alpha$ be a decomposition that
+complements (maximal) direct summands. Let $A' \subseteq A$ and set
+$M' = \sum_{\alpha \in A'} M_\alpha$. Then
+\[
+  M' = \bigoplus_{\alpha \in A'} M_\alpha
+\]
+is a decomposition of $M'$ that complements (maximal) direct summands.
+Moreover, if $M$ has a decomposition that complements direct summands,
+then so does every direct summand of $M$.
+\end{lemma}
+
+\begin{proof}
+It is clear that $M' = \bigoplus_{\alpha \in A'} M_\alpha$. Suppose that
+$K$ is a (maximal) direct summand of $M'$. Then
+\[
+  \left(\bigoplus_{\alpha \in A \setminus A'} M_\alpha\right) \oplus K
+\]
+is a (maximal) direct summand of $M$. By hypothesis there is a subset
+$B' \subseteq A$ with
+\[
+  M = \left(\bigoplus_{\alpha \in A \setminus A'} M_\alpha\right)
+      \oplus \left(\bigoplus_{\beta \in B'} M_\beta\right) \oplus K.
+\]
+Then $B' \subseteq A'$, and
+$M' = \left(\bigoplus_{\beta \in B'} M_\beta\right) \oplus K$. This
+proves the first statement.
+
+For the last statement, let $N$ be a direct summand of $M$, and write
+$M = N \oplus N'$. Choose $B \subseteq A$ with $N = \bigoplus_{\beta \in
+B} M_\beta$ by hypothesis. Then $M = \left(\bigoplus_{\beta \in B}
+M_\beta\right) \oplus N'$. The decomposition of $N$ by the summands
+$M_\beta$ ($\beta \in B$) is precisely the restriction handled above.
+\end{proof}
+
+The next theorem is the main result on decompositions that complement
+maximal direct summands. It shows that such a decomposition is unique up to
+equivalence. The proof uses the exchange lemma (Lemma~\ref{lem:3.76}) and
+cardinality estimates.
+
+\begin{theorem}[Equivalence of indecomposable decompositions]
+\label{thm:3.78}
+If a module $M$ has an indecomposable decomposition that complements
+maximal direct summands, then all indecomposable decompositions of $M$
+are equivalent.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  M = \bigoplus_{\alpha \in A} M_\alpha
+    = \bigoplus_{\gamma \in C} N_\gamma
+\]
+be indecomposable decompositions of $M$. Suppose that the first
+decomposition complements maximal direct summands. For each
+indecomposable module $L$, put
+\[
+  A(L) = \{\alpha \in A \mid M_\alpha \cong L\},\qquad
+  C(L) = \{\gamma \in C \mid N_\gamma \cong L\}.
+\]
+The sets $A$ and $C$ are disjoint unions of the sets $A(L)$ and $C(L)$
+over all isomorphism classes of indecomposable summands $L$ of $M$. We
+show that $\operatorname{card} A(L) = \operatorname{card} C(L)$ for each
+such $L$.
+
+Suppose first that $A(L)$ is finite. Let $F=\{\gamma_1,\dots,\gamma_n\}$ be
+a finite subset of $C(L)$. Write $K=\bigoplus_{\gamma\notin F}
+N_\gamma$. The hypothesis and Lemma~\ref{lem:3.76} give an injection
+$\tau_F \colon F \to A$ such that
+$M_{\tau_F(\gamma_i)} \cong N_{\gamma_i} \cong L$ for each $i$.
+Hence $\operatorname{Im}\tau_F \subseteq A(L)$, and
+$\operatorname{card} F \le \operatorname{card} A(L)$. Therefore
+$\operatorname{card} C(L) \le \operatorname{card} A(L)$.
+
+Suppose next that $A(L)$ is infinite. Let $(p_\gamma)_{\gamma \in C}$ be
+the projections for the decomposition
+$M=\bigoplus_{\gamma \in C} N_\gamma$. For each $\alpha \in A$, set
+\[
+  F_\alpha = \{\gamma \in C \mid M = M_\alpha \oplus
+    \bigoplus_{\beta \ne \gamma} N_\beta\}.
+\]
+By the criterion for direct summands, $\gamma \in F_\alpha$ exactly when
+$p_\gamma|_{M_\alpha} \colon M_\alpha \to N_\gamma$ is an isomorphism.
+Since the modules $N_\gamma$ span $M$, there are
+$\gamma_1,\dots,\gamma_n \in C$ with
+$M_\alpha \cap (N_{\gamma_1}+\dots+N_{\gamma_n}) \ne 0$.
+If $\gamma \notin \{\gamma_1,\dots,\gamma_n\}$, then this intersection
+lies in $\ker(p_\gamma|_{M_\alpha})$, so $p_\gamma|_{M_\alpha}$ is not
+injective. Thus $F_\alpha$ is finite. Also
+$C(L)=\bigcup_{\alpha \in A(L)} F_\alpha$. Indeed, let
+$\gamma \in C(L)$. The decomposition $M=\bigoplus_A M_\alpha$ complements
+the maximal direct summand $\bigoplus_{\beta\ne\gamma} N_\beta$. By
+Lemma~\ref{lem:3.76} there is $\alpha \in A(L)$ with
+$\gamma \in F_\alpha$. Hence
+$\operatorname{card} C(L) \le \operatorname{card}(\mathbb{N}\times A(L))
+=\operatorname{card} A(L)$.
+
+We have shown that $\operatorname{card} C(L) \le
+\operatorname{card} A(L)$ for every $L$. Choose for each $L$ an injection
+$C(L)\to A(L)$, and let $\sigma \colon C \to A$ be their union. Then
+$N_\gamma \cong M_{\sigma(\gamma)}$ for every $\gamma \in C$. The direct
+sum of these isomorphisms is an isomorphism
+$f \colon M=\bigoplus_C N_\gamma \to \bigoplus_C M_{\sigma(\gamma)}$
+with $f(N_\gamma)=M_{\sigma(\gamma)}$. By Lemma~\ref{lem:3.77} the
+decomposition $M=\bigoplus_{\alpha \in \sigma(C)} M_\alpha$ complements
+maximal direct summands. Since $f$ is an isomorphism, the equivalent
+decomposition $M=\bigoplus_C N_\gamma$ also complements maximal direct
+summands (see the remarks after Definition~\ref{def:3.75}). We now
+reverse the roles of $A$ and $C$ and obtain
+$\operatorname{card} A(L) \le \operatorname{card} C(L)$. Hence the two
+cardinals are equal, and the decompositions are equivalent.
+\end{proof}
+
+\begin{corollary}[All indecomposable decompositions complement]
+\label{cor:3.79}
+If a module $M$ has an indecomposable decomposition that complements
+direct summands, then every indecomposable decomposition of $M$
+complements direct summands. The same statement holds for decompositions
+that complement maximal direct summands.
+\end{corollary}
+
+\begin{proof}
+A decomposition that complements direct summands also complements maximal
+direct summands (Definition~\ref{def:3.75}). By Theorem~\ref{thm:3.78} any
+two indecomposable decompositions of $M$ are equivalent. By
+Proposition~\ref{prop:3.74} and the remarks after
+Definition~\ref{def:3.75}, equivalent decompositions share the property of
+complementing direct summands and the property of complementing maximal
+direct summands.
+\end{proof}
+
+\subsection*{Azumaya's decomposition theorem}
+
+We now recall a class of rings whose modules have local endomorphism
+rings. The ring $\mathbb{Z}/4\mathbb{Z}$ is an example: the sum of two
+even classes is even, so a sum that is invertible has an odd summand. In a
+ring with this property, the only idempotents are $0$ and $1$
+(Exercise~\ref{exr:3.4.9}).
+
+\begin{definition}[Local ring]
+\label{def:3.80}
+A ring $R$ is \emph{local} when for all $a,b \in R$ such that $a+b$ is
+invertible, either $a$ or $b$ is invertible. Equivalently, the set of
+non-invertible elements of $R$ is closed under addition.
+\end{definition}
+
+A local ring has no idempotents other than $0$ and $1$. Hence a module
+with a local endomorphism ring is indecomposable. Indeed, if
+$M=N\oplus N'$ with $N\ne 0$ and $N'\ne 0$, then the projection $e$ onto
+$N$ is an idempotent of $\operatorname{End}(M)$ different from $0$ and
+$1$. This gives the first assertion of the following theorem of Azumaya.
+
+\begin{theorem}[Azumaya]
+\label{thm:3.81}
+Let $M=\bigoplus_{\alpha \in A} M_\alpha$ be a direct decomposition such
+that each endomorphism ring $\operatorname{End}(M_\alpha)$ is local. Then
+this is an indecomposable decomposition, and:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item Every nonzero direct summand of $M$ has an indecomposable direct
+  summand.
+  \item The decomposition $M=\bigoplus_{\alpha \in A} M_\alpha$ complements
+  maximal direct summands. Hence it is equivalent to every indecomposable
+  decomposition of $M$ by Theorem~\ref{thm:3.78}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We treat the elements of endomorphism rings as right operators. Suppose
+that
+\[
+  M = \bigoplus_{\alpha \in A} M_\alpha
+\]
+is a decomposition whose terms have local endomorphism rings, and let
+$M=N\oplus N'$ with $N\ne 0$. Let $e$ and $e'=1-e$ be the orthogonal
+idempotents in $\operatorname{End}(M)$ with $N=Me$ and $N'=Me'$. We claim
+that $N$ has a decomposition $N=K\oplus N''$ such that, for some
+$\alpha \in A$, the restriction $e|_{M_\alpha} \colon M_\alpha \to K$ is
+an isomorphism.
+
+Since the submodules $M_\alpha$ span $M$, there are
+$\alpha_1,\dots,\alpha_n \in A$ with
+\[
+  N \cap (M_{\alpha_1} \oplus \dots \oplus M_{\alpha_n}) \ne 0.
+\]
+Let $e_1$ be the idempotent for $M_{\alpha_1}$ in this decomposition.
+Then $e_1 \operatorname{End}(M) e_1$ is isomorphic to
+$\operatorname{End}(M_{\alpha_1})$ (Proposition~\ref{prop:idempotent-endRe}),
+so it is a local ring with identity $e_1$. Since
+\[
+  e_1 = e_1 e e_1 + e_1 e' e_1,
+\]
+one of these terms is invertible in $e_1 \operatorname{End}(M) e_1$. Thus
+there is $f_1 \in \{e,e'\}$ such that $e_1 f_1 e_1$ is invertible in
+$e_1 \operatorname{End}(M) e_1$. Set $K_1 = \operatorname{Im}(e_1 f_1)$.
+Since both $e_1 f_1 e_1$ and $e_1$ are isomorphisms from $M_{\alpha_1}$
+to $M_{\alpha_1}$, the maps
+\[
+  (f_1|_{M_{\alpha_1}}) \colon M_{\alpha_1} \to K_1,\qquad
+  (e_1|_{K_1}) \colon K_1 \to M_{\alpha_1}
+\]
+are isomorphisms. The second of these together with the direct summand
+criterion gives a decomposition
+\[
+  M = K_1 \oplus \bigoplus_{\alpha \ne \alpha_1} M_\alpha
+\]
+in which every term has a local endomorphism ring. If $n>1$, let $e_2$ be
+the idempotent for $M_{\alpha_2}$ in the original decomposition. The same
+argument gives $f_2 \in \{e,e'\}$ and an isomorphism between
+$M_{\alpha_2}$ and $K_2=\operatorname{Im}(e_2 f_2)$ with
+\[
+  M = K_1 \oplus K_2 \oplus \bigoplus_{\alpha \ne \alpha_1,\alpha_2}
+  M_\alpha.
+\]
+We continue in this way until we have
+\[
+  M = K_1 \oplus \dots \oplus K_n \oplus \bigoplus_{\alpha \notin
+  \{\alpha_1,\dots,\alpha_n\}} M_\alpha
+\]
+and a sequence $f_1,\dots,f_n$ from $\{e,e'\}$ such that each
+$(f_i|_{M_{\alpha_i}}) \colon M_{\alpha_i} \to K_i$ is an isomorphism.
+At least one $f_i$ equals $e$. Otherwise every $f_i$ equals $e'$, and
+then $e'=1-e$ would restrict to an isomorphism
+\[
+  M_{\alpha_1} \oplus \dots \oplus M_{\alpha_n}
+  \longrightarrow K_1 \oplus \dots \oplus K_n.
+\]
+This is impossible because
+\[
+  (\operatorname{Ker} e') \cap (M_{\alpha_1} \oplus \dots \oplus
+  M_{\alpha_n})
+  = N \cap (M_{\alpha_1} \oplus \dots \oplus M_{\alpha_n}) \ne 0.
+\]
+Hence $f_i=e$ for some $i$. Put $\alpha=\alpha_i$ and $K=K_i$. Then
+$K \subseteq N=Me$, $K$ is a direct summand of $M$, and
+$e|_{M_\alpha} \colon M_\alpha \to K$ is an isomorphism. It follows that
+$N=K\oplus N''$ for some submodule $N''$ of $N$. In particular, $K$ is an
+indecomposable direct summand of $N$.
+
+If $N$ is indecomposable, then $K=N$. Hence $M_\alpha \cong N$, and
+$M = N \oplus N'$ is a decomposition of $M$ with one summand $N'$ that is
+maximal. Thus the original decomposition complements maximal direct
+summands. The last assertion follows from Theorem~\ref{thm:3.78}.
+\end{proof}
+
+\begin{corollary}[Finite decompositions with local endomorphism rings]
+\label{cor:3.82}
+If $M$ has a finite direct decomposition
+\[
+  M = M_1 \oplus \dots \oplus M_n
+\]
+where each endomorphism ring $\operatorname{End}(M_i)$ is local, then this
+decomposition complements direct summands.
+\end{corollary}
+
+\begin{proof}
+Let $M=N\oplus K$ with $N\ne 0$. By Theorem~\ref{thm:3.81} there is an
+index $i_1$ and a direct summand $N_1$ of $N$ with
+$M = M_{i_1} \oplus N_1 \oplus K$ and $N=M_{i_1}\oplus N_1$. If
+$N_1\ne 0$, then Theorem~\ref{thm:3.81} again gives an index $i_2$ and a
+summand $N_2$ of $N_1$ with
+$M = M_{i_1} \oplus M_{i_2} \oplus N_2 \oplus K$. Clearly $i_2\ne i_1$.
+After at most $n$ steps we obtain distinct indices $i_1,\dots,i_k$ with
+\[
+  M = M_{i_1} \oplus \dots \oplus M_{i_k} \oplus K.
+\]
+Thus $M=N\oplus K$ and $N$ is the direct sum of the corresponding summands
+$M_{i_j}$.
+\end{proof}
+
+The condition that the endomorphism rings are local is not necessary for
+a decomposition to complement maximal direct summands. For example, any
+indecomposable module has a decomposition that complements direct
+summands. Also a module with no indecomposable direct summands has a
+decomposition that complements maximal direct summands.
+
+\subsection*{The Krull-Schmidt Theorem}
+
+The classical Krull-Schmidt Theorem follows from Azumaya's Theorem and
+the next lemma.
+
+\begin{lemma}[Endomorphisms of indecomposable finite-length modules]
+\label{lem:3.83}
+If $M$ is an indecomposable module of finite length, then
+$\operatorname{End}(M)$ is a local ring.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be indecomposable of finite length $c(M)=n$. Let
+$f,g \in \operatorname{End}(M)$ and suppose that $f+g$ is invertible. We
+show that if $g$ is not invertible, then $f$ is invertible. Choose an
+automorphism $h$ with $(f+g)h=1_M$. Since $g$ is not invertible and $h$
+is invertible, $gh$ is not invertible. By Corollary~\ref{cor:3.70}, $gh$
+is nilpotent. In fact $(gh)^n=0$ by the definition of $c(M)$. Hence
+\[
+  (1-gh)(1+gh+\dots+(gh)^{n-1})=1.
+\]
+Thus $fh=1-gh$ is invertible, and so $f$ is invertible. Therefore
+$\operatorname{End}(M)$ is local.
+\end{proof}
+
+\begin{theorem}[Krull-Schmidt]
+\label{thm:3.84}
+Let $M$ be a nonzero module of finite length. Then $M$ has a finite
+indecomposable decomposition
+\[
+  M = M_1 \oplus \dots \oplus M_n
+\]
+such that for every indecomposable decomposition
+$M = N_1 \oplus \dots \oplus N_k$, we have $n=k$, and there is a
+permutation $\sigma$ of $\{1,\dots,n\}$ with $N_i \cong M_{\sigma(i)}$ for
+$i=1,\dots,n$. Moreover, for each $1 \le l \le n$,
+\[
+  M = M_{\sigma(1)} \oplus \dots \oplus M_{\sigma(l)}
+    \oplus N_{l+1} \oplus \dots \oplus N_n.
+\]
+In fact the decomposition $M = M_1 \oplus \dots \oplus M_n$ complements
+direct summands.
+\end{theorem}
+
+\begin{proof}
+Since $M$ has finite length, it is Artinian and Noetherian
+(Proposition~\ref{prop:3.60}). By Proposition~\ref{prop:3.50}, $M$ has a
+finite indecomposable decomposition $M=M_1 \oplus \dots \oplus M_n$. By
+Lemma~\ref{lem:3.83}, each ring $\operatorname{End}(M_i)$ is local.
+Hence Corollary~\ref{cor:3.82} shows that this decomposition complements
+direct summands. By Theorem~\ref{thm:3.78}, every indecomposable
+decomposition is equivalent to it. Thus $n=k$, and after a permutation
+of the indices we have $N_i \cong M_i$ for each $i$. The partial
+decompositions follow from the exchange lemma (Lemma~\ref{lem:3.76})
+applied to the decomposition $M_1 \oplus \dots \oplus M_n$ and the
+decomposition $N_1 \oplus \dots \oplus N_n$.
+\end{proof}
+
+\begin{proposition}[A repeated summand forces a local endomorphism ring]
+\label{prop:3.85}
+Let $M=\bigoplus_{\alpha \in A} M_\alpha$ be an indecomposable
+decomposition that complements maximal direct summands. If $M_\alpha$
+appears at least twice in this decomposition, that is, if there is
+$\beta \ne \alpha$ in $A$ with $M_\beta \cong M_\alpha$, then
+$\operatorname{End}(M_\alpha)$ is a local ring.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:3.77} it is enough to show the following statement. Let
+$M$ be indecomposable and suppose that the decomposition
+\[
+  M^{(2)} = M \times M = M_1 \oplus M_2,
+  \qquad
+  M_1 = \{(m,0) \mid m \in M\},\quad
+  M_2 = \{(0,m) \mid m \in M\},
+\]
+complements maximal direct summands. Then $\operatorname{End}(M)$ is
+local. Let $\pi_1,\pi_2 \colon M^{(2)} \to M$ be the coordinate
+projections, so that $\ker\pi_i=M_j$ for $i\ne j$. Let $f,g \in
+\operatorname{End}(M)$ satisfy $f-g=1_M$. We show that $f$ or $g$ is an
+automorphism. Set
+\[
+  M' = \{(mf,mg) \mid m \in M\},\qquad
+  M_d = \{(m,m) \mid m \in M\}.
+\]
+If $(mf,mg)=(n,n)$, then $m(f-g)=0$, so $m=0$. Also
+\[
+  (m,n) = \bigl((m-n)f,(m-n)g\bigr)
+    + \bigl(m-(m-n)f,\,m-(m-n)f\bigr).
+\]
+Hence $M^{(2)} = M_d \oplus M'$. Since $M_d \cong M$ is indecomposable,
+$M'$ is a maximal direct summand of $M^{(2)}$. By hypothesis, either
+$M^{(2)} = M_1 \oplus M'$ or $M^{(2)} = M_2 \oplus M'$. In the first case
+the restriction $\pi_2|_{M'}$ is an isomorphism, and in the second case
+$\pi_1|_{M'}$ is an isomorphism. The map $m \mapsto (mf,mg)$ is injective,
+because $mf=mg=0$ gives $m=m(f-g)=0$. Hence in the first case $g$ is
+injective and surjective, so $g$ is an automorphism. In the second case
+the same argument shows that $f$ is an automorphism. Thus
+$\operatorname{End}(M)$ is local.
+\end{proof}
+
+\subsection*{Exercises 3.4}
+
+\begin{exercise}
+\label{exr:3.4.1}
+Let $f \colon M \to N$ be an isomorphism and let
+$M = \bigoplus_{\alpha \in A} M_\alpha$. Prove that this decomposition
+complements (maximal) direct summands if and only if
+$N = \bigoplus_{\alpha \in A} f(M_\alpha)$ complements (maximal) direct
+summands.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.4.2}
+Prove that if $M = \bigoplus_{\alpha \in A} M_\alpha$ is a decomposition
+that complements direct summands, then each $M_\alpha$ is indecomposable.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.4.3}
+Let $A$ be an infinite set and let $S = \mathbb{N}^A$.
+(1) Prove that ${}_S S$ does not have an indecomposable decomposition.
+(2) The constant functions in $S$ form a subring of $S$ isomorphic to
+$\mathbb{N}$. Prove that the resulting module ${}_{\mathbb{N}} S$ has an
+indecomposable decomposition.
+(3) Give an example of an indecomposable $\mathbb{N}$-direct summand of
+$S$ that is not an $S$-direct summand of $S$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.4.4}
+(1) Let $I$ and $J$ be left ideals of a ring $R$ with $I+J=R$. Prove that
+$I \oplus J \cong R \oplus (I \cap J)$ as left $R$-modules.
+[Hint: The natural epimorphism $I \oplus J \to R$ splits.]
+(2) Let $R = \mathbb{Z}[\sqrt{-5}]$. Prove that $R$ has a module $M$ with
+two indecomposable decompositions that are not equivalent.
+[Hint: For $r = a+b\sqrt{-5}$, define
+$\bar r = a-b\sqrt{-5}$ and $|r|^2 = r\bar r = a^2+5b^2$. Show that
+$|rs|^2 = |r|^2 |s|^2$. Deduce that the ideal generated by
+$\{3,2+\sqrt{-5}\}$ is not principal, and the same for the ideal generated
+by $\{3,2-\sqrt{-5}\}$.]
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.4.5}
+An indexed set $(M_\alpha)_{\alpha \in A}$ has \emph{no maps between
+distinct terms} when $\alpha \ne \beta$ implies
+$\operatorname{Hom}_R(M_\alpha,M_\beta)=0$. Let
+$M = \bigoplus_{\alpha \in A} M_\alpha$ for such a family
+$(M_\alpha)_{\alpha \in A}$.
+(1) Prove that if each $M_\alpha$ is indecomposable and $K$ is a nonzero
+direct summand of $M$, then $K = \bigoplus_{\beta \in B} M_\beta$ for some
+subset $B \subseteq A$.
+[Hint: Let $(e_\alpha)_{\alpha \in A}$ be the idempotents in
+$\operatorname{End}(M)$ for the decomposition. If $e=e^2 \in
+\operatorname{End}(M)$, then $\alpha \ne \beta$ implies
+$e_\beta e e_\alpha = 0$.]
+(2) Prove that if each $M_\alpha$ has an indecomposable decomposition that
+complements (maximal) direct summands, then so does $M$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.4.6}
+Give an example of an indecomposable decomposition
+$M = \bigoplus_{\alpha \in A} M_\alpha$ with $A$ infinite that complements
+direct summands and has no local endomorphism ring
+$\operatorname{End}(M_\alpha)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.4.7}
+Let $M$ be a left $R$-module and set $B=\operatorname{BiEnd}({}_R M)$. Let
+$K$, $L$, $M_\alpha$ ($\alpha \in A$) and $N_\beta$ ($\beta \in C$) be
+submodules of ${}_R M$. Prove the following statements.
+(1) $K$ is an (indecomposable) direct summand of ${}_R M$ if and only if
+$K$ is an (indecomposable) direct summand of ${}_B M$.
+(2) If $K$ is a direct summand of $M$, then
+$\operatorname{End}({}_R K)=\operatorname{End}({}_B K)$.
+(3) $K$ and $L$ are $R$-isomorphic direct summands of ${}_R M$ if and only
+if they are $B$-isomorphic direct summands of ${}_B M$.
+(4) $M=\bigoplus_A M_\alpha = \bigoplus_C N_\beta$ are equivalent
+decompositions of ${}_R M$ if and only if they are equivalent
+decompositions of ${}_B M$.
+(5) $M=\bigoplus_A M_\alpha$ complements (maximal) direct summands in
+${}_R M$ if and only if it complements (maximal) direct summands in ${}_B M$.
+(6) If ${}_R M$ is simple (semisimple), then ${}_B M$ is simple
+(semisimple).
+(7) If ${}_B M$ is semisimple, then ${}_R M$ has a decomposition that
+complements direct summands.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.4.8}
+Let $M$ have the property that every direct summand has an indecomposable
+decomposition. Prove that if $M$ has a decomposition that complements
+maximal direct summands, then so does every direct summand.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.4.9}
+Prove that if $R$ is a local ring, then $0$ and $1$ are its only
+idempotents. Show that the converse is false.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:3.4.10}
+(1) Deduce from Proposition~\ref{prop:3.85} that the $\mathbb{Z}$-module
+$\mathbb{Z} \oplus \mathbb{Z}$ does not have an indecomposable
+decomposition that complements maximal direct summands. Observe,
+however, that every two indecomposable decompositions of
+$\mathbb{Z}\oplus\mathbb{Z}$ are equivalent.
+(2) Determine a maximal direct summand of $\mathbb{Z}\oplus\mathbb{Z}$
+that is not complemented by the decomposition
+$\mathbb{Z}(1,1) \oplus \mathbb{Z}(1,2)$.
+\end{exercise}
+
+\paragraph{Selected answers.}
+
+\textbf{Exercise \ref{exr:3.4.1}.} Let $f \colon M \to N$ be an
+isomorphism. A submodule $K$ of $M$ is a direct summand of $M$ exactly
+when $f(K)$ is a direct summand of $N$. Also $K$ is maximal among direct
+summands exactly when $f(K)$ is maximal. Finally, for a subset
+$B \subseteq A$, the equality $M = K \oplus \bigoplus_{\beta \in B}
+M_\beta$ is equivalent to $N = f(K) \oplus \bigoplus_{\beta \in B}
+f(M_\beta)$. This proves both implications.
+
+\textbf{Exercise \ref{exr:3.4.4}.} (1) The map
+$\varphi \colon I \oplus J \to R$, $(x,y) \mapsto x+y$, is surjective
+because $I+J=R$. Its kernel is
+$\{(x,-x) \mid x \in I \cap J\} \cong I \cap J$. The exact sequence
+$0 \to I \cap J \to I \oplus J \to R \to 0$ splits, since the identity
+map on the free module $R$ lifts to $I \oplus J$. Hence
+$I \oplus J \cong R \oplus (I \cap J)$.
+
+\textbf{Exercise \ref{exr:3.4.9}.} Let $e \in R$ be idempotent. Then
+$e+(1-e)=1$ is invertible. Since $R$ is local, $e$ or $1-e$ is
+invertible. If $e$ is invertible, then $e=1$ because $e^2=e$. If $1-e$
+is invertible, then $1-e=1$ and $e=0$. The converse is false: the ring
+$\mathbb{Z}$ has only the idempotents $0$ and $1$, but it is not local,
+because $2+(-3)=-1$ is invertible while $2$ and $-3$ are not.
+
+\textbf{Exercise \ref{exr:3.4.10}.} (2) The submodule
+$K = \mathbb{Z}(2,7)$ is a direct summand of $\mathbb{Z}^2$, because the
+map $(a,b) \mapsto 7a-2b$ is surjective with kernel $K$. Also
+$\mathbb{Z}^2/K \cong \mathbb{Z}$ is indecomposable, so $K$ is maximal.
+For the decomposition $\mathbb{Z}(1,1) \oplus \mathbb{Z}(1,2)$, the only
+possible subsets are $\emptyset$, $\{(1,1)\}$, $\{(1,2)\}$ and both.
+For $B=\emptyset$ the sum is $K \ne M$, and the case $B$ with both
+summands is not direct. The middle two fail because the determinants
+$|2\cdot 1 - 7\cdot 1| = 5$ and $|2\cdot 2 - 7\cdot 1| = 3$ are not
+$\pm 1$. So $K$ is not complemented.

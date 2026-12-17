@@ -1,0 +1,3318 @@
+\chapter{Classical Artinian Rings}
+\label{chap:8}
+
+This chapter studies several classes of artinian rings that play a central
+role in ring and module theory. These are the rings with duality, the
+Quasi-Frobenius rings, the QF-3 rings, the QF-2 rings, and the serial rings.
+We follow Anderson and Fuller \cite[Chapter 8]{modules}. Numbers in
+parentheses such as (18.13) are the numbered items of the original book; they
+are proved in Chapters 1--7 of this rewrite.
+
+Throughout, $R$ is an associative ring with identity, and modules are unital
+left $R$-modules unless the side is stated. We write $J(R)$ or $J$ for the
+Jacobson radical of $R$. For a module $M$ of finite length, $c(M)$ is its
+composition length. We write $R\text{-}\mathbf{mod}$ for the category of
+finitely generated left $R$-modules. Similarly, $\mathbf{mod}\text{-}S$ is
+the category of finitely generated right $S$-modules. The original book
+writes these categories as ${}_R\mathbf{FM}$ and $\mathbf{FM}_S$.
+
+\section{Artinian rings with duality}
+\label{sec:30}
+
+We begin with a concrete duality. Let $K$ be a field and let $U=K$ be the
+regular $K$-$K$-bimodule. Let $M$ be a finite-dimensional left $K$-vector
+space and let $M^\ast=\operatorname{Hom}_K(M,K)$ be its dual space. Define
+\[
+  \mu\colon M\times M^\ast\longrightarrow K, \qquad
+  \mu(m,f)=f(m).
+\]
+This map is $K$-bilinear. If $f(m)=0$ for all $m\in M$, then $f=0$. If
+$f(m)=0$ for all $f\in M^\ast$, then $m=0$. Thus $\mu$ is non-degenerate in
+the sense defined below. The map $m\mapsto (f\mapsto f(m))$ is the usual
+isomorphism $M\to M^{\ast\ast}$, and the dual functor sends simple modules to
+simple modules. The results of this section turn these elementary facts into
+general theorems about bimodules.
+
+Let ${}_R U_S$ be a bimodule, let ${}_R M$ be a left $R$-module, and let
+$N_S$ be a right $S$-module. A map
+\[
+  \mu\colon M\times N\longrightarrow U
+\]
+is \emph{$(R,S)$-bilinear} when it is additive in each variable and
+\[
+  \mu(rm,ns)=r\,\mu(m,n)\,s
+\]
+for all $r\in R$, $s\in S$, $m\in M$, and $n\in N$. For a subset $A\subseteq
+M$ put
+\[
+  r_N(A)=\{n\in N\mid \mu(a,n)=0\text{ for all }a\in A\}.
+\]
+For a subset $B\subseteq N$ put
+\[
+  \ell_M(B)=\{m\in M\mid \mu(m,b)=0\text{ for all }b\in B\}.
+\]
+These are submodules. They are the annihilators of Section~6.4, written for
+the pairing $\mu$.
+
+\begin{example}[A non-degenerate pairing from a vector space duality]
+\label{ex:30.1}
+Let $K$ be a field, let $M$ be a finite-dimensional $K$-space, and let
+$N=M^\ast=\operatorname{Hom}_K(M,K)$. The evaluation map
+$\mu(m,f)=f(m)$ is $(K,K)$-bilinear and non-degenerate. For a subspace
+$W\le M$, the annihilator $r_N(W)$ is the space of linear maps that vanish
+on $W$. Then $\ell_M(r_N(W))=W$ and, similarly, $r_N(\ell_M(L))=L$ for every
+subspace $L\le N$. Also $R=K$ is a field, so ${}_K K$ is faithful. Scalar
+multiplication $K\times V\to V$ is non-degenerate for every faithful
+$K$-module $V$. Another example is the canonical map
+$M\times M^\ast\to U$ over a general ring $R$ and bimodule ${}_R U_S$. It is
+non-degenerate exactly when ${}_R M$ is $U\text{-torsionless}$.
+\end{example}
+
+\begin{definition}[Non-degenerate bilinear map]
+\label{def:30.1}
+Let ${}_R U_S$ be a bimodule. An $(R,S)$-bilinear map
+$\mu\colon M\times N\to U$ is \emph{non-degenerate} when
+\[
+  \ell_M(N)=0 \qquad\text{and}\qquad r_N(M)=0.
+\]
+\end{definition}
+
+The next theorem is the main tool of this section. It relates double
+annihilators, $U\text{-reflexivity}$, and injectivity. Recall from Section~6.4 that
+the $U$-dual of a left $R$-module $M$ is $M^\ast=\operatorname{Hom}_R(M,U)$
+with its right $S$-module structure. For a right $S$-module $N$ we use the
+analogous definition with $\operatorname{Hom}_S(N,U)$. The evaluation maps
+are $\alpha_M\colon M\to M^{\ast\ast}$ and $\alpha_N\colon N\to N^{\ast\ast}$.
+
+\begin{theorem}
+\label{thm:30.1}
+Let ${}_R U_S$ be a bimodule such that the $U$-dual $(\ )^\ast$ takes
+simple modules to simple modules. Let
+\[
+  \mu\colon M\times N\longrightarrow U
+\]
+be an $(R,S)$-bilinear map. Assume that $\mu$ is non-degenerate and that
+either ${}_R M$ or $N_S$ has a composition series. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item for every $K\le M$ and every $L\le N$,
+        \[
+          \ell_M(r_N(K))=K \qquad\text{and}\qquad r_N(\ell_M(L))=L;
+        \]
+  \item the maps
+        \[
+          \lambda\colon M\longrightarrow N^\ast, \quad
+          \lambda(m)(n)=\mu(m,n),
+        \]
+        and
+        \[
+          \rho\colon N\longrightarrow M^\ast, \quad
+          \rho(n)(m)=\mu(m,n),
+        \]
+        are isomorphisms;
+  \item every submodule and every quotient module of $M$ and $N$ is
+        $U$-reflexive;
+  \item ${}_R U$ is $M$-injective and $U_S$ is $N$-injective.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose that the $U$-dual takes simple modules to simple modules. Let $W$ be
+a left $R$-module or a right $S$-module of finite length. Let $K$ be a
+maximal submodule of $W$. The exact sequence
+\[
+  0\longrightarrow K\longrightarrow W\longrightarrow W/K\longrightarrow 0
+\]
+gives an exact sequence
+\[
+  0\longrightarrow (W/K)^\ast\longrightarrow W^\ast
+  \longrightarrow K^\ast.
+\]
+The module $(W/K)^\ast$ is simple or zero, because $W/K$ is simple. Thus
+$c(W^\ast)\le c(K^\ast)+1$. Induction on $c(W)$ gives $c(W^\ast)\le c(W)$.
+Also the evaluation map $\alpha_W\colon W\to W^{\ast\ast}$ is injective when
+$W$ is $U\text{-torsionless}$. Since $c(W^{\ast\ast})\le c(W^\ast)\le c(W)$, a
+module $W$ of finite length is $U$-reflexive if and only if it is
+$U\text{-torsionless}$.
+
+Assume first that ${}_R M$ has a composition series. For a submodule $K\le M$,
+the map
+\[
+  \theta_K\colon \ell_M(r_N(K))\longrightarrow (N/r_N(K))^\ast,
+  \qquad
+  \theta_K(x)(n+r_N(K))=\mu(x,n),
+\]
+is well defined. It is injective because $\mu$ is non-degenerate. The map
+\[
+  \rho_K\colon N/r_N(K)\longrightarrow K^\ast, \qquad
+  \rho_K(n+r_N(K))(k)=\mu(k,n),
+\]
+is also injective, by the definition of $r_N(K)$. Let
+$K'=\ell_M(r_N(K))$. The inclusion $K\le K'$ holds by Proposition~6.24.3.
+The maps $\theta_K$ and $\rho_K$ give a chain of inequalities
+\[
+  c(K)\le c(K')\le c((N/r_N(K))^\ast)\le c(N/r_N(K))\le c(K^\ast)\le c(K).
+\]
+Every inequality here is an equality. In particular, $K=K'$ because $K$ and
+$K'$ have the same finite length and $K\le K'$. Also $\rho_K$ is an
+isomorphism because it is injective between modules of the same finite
+length.
+
+Now take $K=M$. Since $r_N(M)=0$, we get $c(M)=c(N^\ast)$ and
+$c(N)=c(M^\ast)$. The maps $\lambda\colon M\to N^\ast$ and
+$\rho\colon N\to M^\ast$ are injective. Hence they are isomorphisms. So (2)
+holds. Also (1) holds for $K\le M$. The module $N$ has finite length because
+it embeds in $M^\ast$. We can therefore repeat the argument with the roles of
+$M$ and $N$ exchanged. This gives (1) for all $L\le N$.
+
+For (3), let $K\le M$. The map $\theta_K$ embeds $K'$ in a $U$-dual, and
+$K'=K$. Thus $K$ is $U\text{-torsionless}$. Since $K$ has finite length, $K$ is
+$U$-reflexive. For a quotient $N/L$ of $N$, write $K=\ell_M(L)$. Then
+$r_N(K)=L$, so $\rho_K$ identifies $N/L$ with $K^\ast$. Hence $N/L$ is
+$U\text{-torsionless}$. It has finite length, so it is $U$-reflexive. By symmetry,
+quotients of $M$ are $U$-reflexive as well. This proves (3).
+
+For (4), let $K\le M$ and let $h\colon K\to U$ be an $R$-homomorphism. The
+map $\rho_K$ is an isomorphism, so there is $n\in N$ with $h(k)=\mu(k,n)$ for
+all $k\in K$. Define $\bar h\colon M\to U$ by $\bar h(m)=\mu(m,n)$. Then
+$\bar h$ extends $h$. Hence ${}_R U$ is $M$-injective. The symmetric argument
+shows that $U_S$ is $N$-injective.
+\end{proof}
+
+The hypothesis that either module has a composition series is essential. It
+is satisfied when $R$ is left artinian and $M$ is finitely generated.
+
+\begin{lemma}
+\label{lem:30.2}
+Let $R$ be a ring such that $R/J(R)$ is semisimple. Let ${}_R V$ be a
+finitely cogenerated injective cogenerator, and put
+$S=\operatorname{End}({}_R V)$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\operatorname{Soc}({}_R V)=\operatorname{Soc}(V_S)$;
+  \item the $V$-dual $(\ )^\ast$ takes simple modules to simple modules.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since ${}_R V$ is finitely cogenerated and injective, it is a finite
+direct sum of indecomposable injective modules (18.18). By (25.4) and
+(27.6), the ring $S=\operatorname{End}({}_R V)$ is semiperfect. Put
+$V_0=\operatorname{Soc}({}_R V)$ and write $V=V_0\oplus V'$. By (18.21),
+\[
+  J(S)=\{s\in S\mid s(V_0)=0\}=r_S(V_0).
+\]
+We use (15.17) for the right $S$-module $V_S$. It gives
+\[
+  \operatorname{Soc}(V_S)=\ell_V(J(S))=\ell_V(r_S(V_0)).
+\]
+By (24.4.2), the double annihilator of $V_0$ in $V$ is $V_0$ itself, because
+$V$ cogenerates every quotient of $V$. Hence
+$\ell_V(r_S(V_0))=V_0$. This proves (1).
+
+(2) By (1) we can write $V=\operatorname{Soc}({}_R V)=\operatorname{Soc}(V_S)$.
+The module ${}_R V$ is finitely generated by (18.18), and it contains a copy
+of every simple left $R$-module (18.15). Also, by (18.21), the ring
+$S/J(S)$ is naturally isomorphic to
+\[
+  \operatorname{End}({}_R V)=\operatorname{End}({}_{R/J(R)}V).
+\]
+These facts reduce the duality to the semisimple ring $R/J(R)$. By the
+discussion preceding the lemma, the $R/J(R)$-$V_{S/J(S)}$ dual takes simple modules
+to simple modules. Now let ${}_R T$ be simple and let $T'_S$ be simple. Since
+$J(R)$ kills $T$ and $J(S)$ kills $T'$, we have
+\[
+  \operatorname{Hom}_R(T,V)\cong
+  \operatorname{Hom}_{R/J(R)}(T,V)
+\]
+and
+\[
+  \operatorname{Hom}_S(T',V)\cong
+  \operatorname{Hom}_S(T',V_{S/J(S)}).
+\]
+Therefore the $V$-dual takes simple modules to simple modules.
+\end{proof}
+
+\begin{lemma}
+\label{lem:30.3}
+If $R$ is a left artinian ring, then every cogenerator ${}_R V$ is balanced.
+\end{lemma}
+
+\begin{proof}
+Let ${}_R V$ be a cogenerator over a left artinian ring $R$. The ring $R$ has
+only finitely many isomorphism classes of simple modules. By (18.16), we can
+write
+\[
+  V=V_0\oplus V',
+\]
+where $V_0$ is a finitely cogenerated injective cogenerator. Since $V_0$
+cogenerates $V'$, every endomorphism of $V$ restricts to an endomorphism of
+$V_0$ and is determined by it. Thus (14.1.1) gives an embedding
+\[
+  \operatorname{BiEnd}({}_R V)\hookrightarrow
+  \operatorname{BiEnd}({}_R V_0).
+\]
+It is enough to show that $V_0$ is balanced. Indeed, if the image of $R$ in
+$\operatorname{BiEnd}({}_R V_0)$ is everything, then so is its image in the
+subring $\operatorname{BiEnd}({}_R V)$.
+
+So assume that $V$ is finitely cogenerated, injective, and a cogenerator.
+Put $S=\operatorname{End}({}_R V)$. By Lemma~\ref{lem:30.2}, the $V$-duals
+of simple modules are simple. The module ${}_R V$ is faithful, because it is
+a cogenerator. Hence the scalar multiplication map
+\[
+  \mu\colon R\times V\longrightarrow V, \qquad \mu(r,v)=rv,
+\]
+is non-degenerate. Since ${}_R R$ has a composition series, Theorem~\ref{thm:30.1}(2)
+applies. It shows that the map
+\[
+  \lambda\colon R\longrightarrow V^\ast=\operatorname{End}(V_S),
+  \qquad \lambda(r)(v)=rv,
+\]
+is an isomorphism. This is exactly the statement that $V$ is balanced.
+\end{proof}
+
+We can now prove the main theorem of this section. It is due to Azumaya and
+Morita.
+
+\begin{theorem}[Azumaya--Morita]
+\label{thm:30.4}
+Let $R$ be a left artinian ring and let ${}_R V_S$ be a bimodule. The
+following statements are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item the $V$-dual $(\ )^\ast$ defines a duality between
+        $R\text{-}\mathbf{mod}$ and $\mathbf{mod}\text{-}S$;
+  \item $R$, $V$, and $S$ satisfy:
+        \begin{enumerate}[label=(\roman*)]
+          \item $S$ is right artinian;
+          \item every finitely generated left $R$-module and every finitely
+                generated right $S$-module is $V$-reflexive;
+        \end{enumerate}
+  \item $R$, $V$, and $S$ satisfy:
+        \begin{enumerate}[label=(\roman*)]
+          \item $S$ is right artinian, equivalently ${}_R V$ is finitely
+                generated;
+          \item ${}_R V$ and $V_S$ are faithful;
+          \item every simple left $R$-module and every simple right
+                $S$-module is $V$-reflexive;
+        \end{enumerate}
+  \item $R$, $V$, and $S$ satisfy:
+        \begin{enumerate}[label=(\roman*)]
+          \item ${}_R V$ is finitely generated, equivalently $S$ is right
+                artinian;
+          \item ${}_R V$ and $V_S$ are faithful;
+          \item the $V$-dual $(\ )^\ast$ takes simple modules to simple
+                modules;
+        \end{enumerate}
+  \item $R$, $V$, and $S$ satisfy:
+        \begin{enumerate}[label=(\roman*)]
+          \item $S_S$ is $V$-reflexive, equivalently the right
+                multiplication map $\rho\colon S\to\operatorname{End}({}_R V)$
+                is an isomorphism;
+          \item ${}_R V$ is a finitely generated injective cogenerator;
+        \end{enumerate}
+  \item $R$, $V$, and $S$ satisfy:
+        \begin{enumerate}[label=(\roman*)]
+          \item $S_S$ is $V$-reflexive;
+          \item ${}_R V$ and $V_S$ are injective cogenerators;
+        \end{enumerate}
+  \item $R$, $V$, and $S$ satisfy:
+        \begin{enumerate}[label=(\roman*)]
+          \item ${}_R V$ is finitely generated, equivalently $S$ is right
+                artinian;
+          \item for every left ideal $I\le {}_R R$ and every submodule
+                $W\le V_S$,
+                \[
+                  \ell_R(r_V(I))=I \qquad\text{and}\qquad
+                  r_V(\ell_R(W))=W;
+                \]
+          \item for every right ideal $K\le S_S$ and every submodule
+                $L\le {}_R V$,
+                \[
+                  r_S(\ell_V(K))=K \qquad\text{and}\qquad
+                  \ell_V(r_S(L))=L.
+                \]
+        \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)$\Rightarrow$(b). This follows from Theorem~24.8 in the original book
+(Theorem~\ref{thm:6.24.8} in this rewrite).
+
+(b)$\Rightarrow$(c). The regular modules ${}_R R$ and $S_S$ are
+$V\text{-torsionless}$ if and only if they are faithful. Indeed, the kernel of the
+evaluation map of ${}_R R$ is $\ell_R(V)$, by (20.12) and (8.22), and the
+kernel of the evaluation map of $S_S$ is analogous. Since $R$ and $S$ are
+finitely generated modules over themselves, (b) makes them $V$-reflexive,
+hence faithful. Every simple module is finitely generated, so it is
+$V$-reflexive by (b). Thus (c) holds.
+
+(c)$\Rightarrow$(d). Assume (c). Let $T$ be a simple left $R$-module. The
+ring $S$ is semi-primary by (29.3). Since $T$ is $V$-reflexive, $T^{\ast\ast}$
+is nonzero. Hence $T^\ast$ is nonzero. Choose a maximal submodule $M$ of the
+right $S$-module $T^\ast$. The natural exact sequence
+\[
+  0\longrightarrow M\xrightarrow{\iota_M} T^\ast
+  \xrightarrow{\pi_M} T^\ast/M\longrightarrow 0
+\]
+has a $V$-dual exact sequence
+\[
+  0\longrightarrow (T^\ast/M)^\ast
+  \xrightarrow{\pi_M^\ast} T^{\ast\ast}
+  \xrightarrow{\iota_M^\ast} M^\ast.
+\]
+The module $(T^\ast/M)^\ast$ is nonzero, because $T^\ast/M$ is simple and is
+$V$-reflexive. Since $T^{\ast\ast}$ is simple, the map $\pi_M^\ast$ is an
+isomorphism onto its image, so the map $\iota_M^\ast$ is zero. The module
+$T^\ast$ is $V\text{-torsionless}$ by (20.14), that is, $V$ cogenerates
+$T^\ast$. By (8.11.2), $\iota_M^\ast=0$ implies $\iota_M=0$. Hence $M=0$.
+Thus $T^\ast$ is simple for every simple left $R$-module $T$. The symmetric
+argument treats simple right $S$-modules.
+
+Now apply Theorem~\ref{thm:30.1} to the scalar multiplication map
+\[
+  \mu\colon V\times S\longrightarrow V, \qquad \mu(v,s)=vs.
+\]
+This map is non-degenerate because $V_S$ is faithful and $S$ has an identity.
+The module $S_S$ has a composition series because $S$ is right artinian.
+Theorem~\ref{thm:30.1}(2) identifies $V$ with $S^\ast$. Since $S_S$ has
+finite length, the first paragraph of the proof of Theorem~\ref{thm:30.1}
+gives $c(S^\ast)\le c(S)<\infty$. Thus $V\cong S^\ast$ has finite
+composition length, and in particular $V$ is finitely generated. This proves
+both versions of (d)(i), and (d)(ii) and (d)(iii) are now clear.
+
+(d)$\Rightarrow$(e). Apply Theorem~\ref{thm:30.1} to the two non-degenerate
+scalar multiplication maps
+\[
+  V\times S\longrightarrow V
+  \qquad\text{and}\qquad
+  R\times V\longrightarrow V.
+\]
+The first application shows that $S_S$ is $V$-reflexive. Indeed, by (20.15),
+$S_S$ is $V$-reflexive if and only if the right multiplication map
+$\rho\colon S\to\operatorname{End}({}_R V)$ is an isomorphism. The second
+application shows that ${}_R V$ is $R$-injective. Every simple left
+$R$-module is $V\text{-torsionless}$, because its dual is nonzero. Since ${}_R V$
+is injective and contains every simple module, it is an injective cogenerator
+by (18.3) and (18.15). This gives (e).
+
+(e)$\Rightarrow$(f). The hypothesis $R/J(R)$ is semisimple holds because $R$
+is left artinian. By Lemma~\ref{lem:30.2}, the $V$-dual takes simple modules to
+simple modules. Applying Theorem~\ref{thm:30.1} to the scalar multiplication map
+$V\times S\to V$ gives the claim. The module ${}_R V$ is already a finitely
+generated injective cogenerator. Theorem~\ref{thm:30.1}(4) shows that $V_S$
+is injective. To see that $V_S$ is a cogenerator, let $T$ be a simple right
+$S$-module. By (30.2)(2), $T^\ast$ is a simple left $R$-module and is
+nonzero. Hence the evaluation map $T\to T^{\ast\ast}$ is injective, so $T$
+is $S\text{-torsionless}$. Therefore $T$ embeds in a product of copies of $V_S$.
+Since $T$ is simple, it embeds in $V_S$. Thus $V_S$ contains every simple
+right $S$-module. As $V_S$ is injective, it is a cogenerator by (18.15).
+
+(f)$\Rightarrow$(a). By Lemma~\ref{lem:30.3}, the hypotheses of (f) imply
+that ${}_R V_S$ is a balanced bimodule. The implication then follows from
+(24.1) and (24.8), that is, from Theorems~\ref{thm:6.24.1} and
+\ref{thm:6.24.8} in this rewrite.
+
+(d)$\Rightarrow$(g). This follows from Theorem~\ref{thm:30.1} applied to
+the two scalar multiplication maps $R\times V\to V$ and $V\times S\to V$.
+For the first map, the left annihilator is a left ideal of $R$ and the right
+annihilator is a submodule of $V_S$. For the second map, the left
+annihilator is a submodule of ${}_R V$ and the right annihilator is a right
+ideal of $S$.
+
+(g)$\Rightarrow$(d). Assume (g). Then
+\[
+  \ell_R(V)=\ell_R(r_V(0))=0
+  \qquad\text{and}\qquad
+  r_S(V)=r_S(\ell_V(0))=0.
+\]
+Thus ${}_R V$ and $V_S$ are faithful. Let $I$ be a maximal left ideal of $R$.
+Then $r_V(I)$ is nonzero, because $\ell_R(r_V(I))=I\ne R$. We show that
+$r_V(I)$ is simple. Let $W\le r_V(I)$ be nonzero. Then $I\le\ell_R(W)$.
+If $\ell_R(W)=R$, then $W\subseteq r_V(R)=0$, a contradiction. By
+maximality of $I$, we get $\ell_R(W)=I$. Then
+$W\le r_V(I)=r_V(\ell_R(W))=W$, so $W=r_V(I)$. Thus $r_V(I)$ is a minimal
+submodule of $V_S$. Also
+\[
+  (R/I)^\ast\cong r_V(I)
+\]
+as right $S$-modules, by (4.5). This shows that the dual of a simple left
+$R$-module is simple. The symmetric argument, using a maximal right ideal,
+shows that the dual of a simple right $S$-module is simple. Hence (d)
+holds.
+\end{proof}
+
+Over a left artinian ring, every finitely cogenerated injective cogenerator
+has the form
+\[
+  {}_R V\cong E(T_1)^{n_1}\oplus\cdots\oplus E(T_k)^{n_k},
+\]
+where $T_1,\dots,T_k$ represent all simple left $R$-modules. This gives the
+following characterization.
+
+\begin{corollary}
+\label{cor:30.5}
+Let $R$ be a ring. There is a duality between $R\text{-}\mathbf{mod}$ and
+$\mathbf{mod}\text{-}S$ for some ring $S$ if and only if $R$ is left
+artinian and the injective envelope of each simple left $R$-module is
+finitely generated.
+\end{corollary}
+
+\begin{proof}
+Suppose first that a duality exists. By Theorem~\ref{thm:30.4}(a)$\Rightarrow$(e),
+there is a finitely generated injective cogenerator ${}_R V$. Since $R$ is
+left artinian, ${}_R V$ is a finite direct sum of indecomposable injectives
+(18.18), hence a finite direct sum of injective envelopes of simple modules.
+Each of these summands is a quotient of the finitely generated module $V$,
+so it is finitely generated.
+
+Conversely, suppose that $R$ is left artinian and that $E(T)$ is finitely
+generated for every simple left $R$-module $T$. Let
+\[
+  V=\bigoplus_{i=1}^k E(T_i)
+\]
+over representatives $T_1,\dots,T_k$ of the simple left $R$-modules. Then
+${}_R V$ is a finitely generated injective cogenerator. Put
+$S=\operatorname{End}({}_R V)$. By Lemma~\ref{lem:30.2}, the $V$-dual takes
+simple modules to simple modules. Also ${}_R V$ and $V_S$ are faithful. Thus condition
+(d) of Theorem~\ref{thm:30.4} holds, so the $V$-dual is a duality between
+$R\text{-}\mathbf{mod}$ and $\mathbf{mod}\text{-}S$.
+\end{proof}
+
+\subsection*{Artin algebras}
+
+Let $K$ be a field and let $R$ be a finite-dimensional $K$-algebra. For
+example, let $R=K[x]/(x^2)$ or let $R$ be the ring of $2\times2$ upper
+triangular matrices over $K$. In each case $K$ lies in the center of $R$,
+$K$ is artinian, and ${}_K R$ is finitely generated. The duality
+$D=\operatorname{Hom}_K(-,K)$ between finite-dimensional left and right
+$R$-modules is a basic example of the duality studied in this section. The
+following definitions and results explain this example in general.
+
+Let $K$ be a subring of the center of a ring $R$. Then $R$ is a $K$-algebra.
+Every left $R$-module $M$ is an $R$-$K$-bimodule with $mk=km$ for $m\in M$
+and $k\in K$. If $C$ is a $K$-module, then
+$\operatorname{Hom}_K({}_R M,C)$ is a right $R$-module by (4.4). Similarly,
+for a right $R$-module $N$ the group $\operatorname{Hom}_K(N_R,C)$ is a left
+$R$-module. If $K$ is artinian and ${}_K R$ is finitely generated, then $R$
+is called an \emph{artin algebra over $K$}. In this case $R$ is artinian, and
+an $R$-module is finitely generated if and only if it is finitely generated
+as a $K$-module. Also, $R$ is an artin algebra if and only if
+$\operatorname{Cen}(R)$ is artinian and $R$ is finitely generated as a
+$\operatorname{Cen}(R)$-module (Exercise~\ref{exer:30.2}). Every
+commutative artinian ring is an artin algebra over itself.
+
+\begin{proposition}
+\label{prop:30.6}
+Let $R$ be an artin algebra over $K$, and let $C=E(K/J(K))$ be the minimal
+cogenerator over $K$. Then $D=\operatorname{Hom}_K(-,C)$ defines a duality
+between $R\text{-}\mathbf{mod}$ and $\mathbf{mod}\text{-}R$.
+\end{proposition}
+
+\begin{proof}
+The ring $K/J(K)$ is a ring direct sum of fields. Hence
+\[
+  \operatorname{Soc} C=S_1\oplus\cdots\oplus S_n,
+\]
+where the $S_i$ are the distinct simple $K$-modules. Each $S_i$ is isomorphic
+to $K/I_i$ for some maximal ideal $I_i$ of $K$. Then
+\[
+  \operatorname{Hom}_K(S_i,C)\cong
+  \operatorname{Hom}_K(K/I_i,K/I_i)\cong S_i
+\]
+for $i=1,\dots,n$. By Theorem~\ref{thm:30.4}(d) and (b), every finitely
+generated $K$-module is $C$-reflexive. In particular, the evaluation maps
+$\alpha_M$ and $\alpha_N$ are isomorphisms for every finitely generated
+left $R$-module $M$ and every finitely generated right $R$-module $N$.
+These evaluation maps are $R$-linear because $K$ lies in the center of $R$.
+Thus $DD\cong 1$ on $R\text{-}\mathbf{mod}$ and $DD\cong 1$ on
+$\mathbf{mod}\text{-}R$.
+\end{proof}
+
+\subsection*{QF rings}
+
+We turn to rings for which the regular bimodule ${}_R R_R$ defines a duality
+on finitely generated modules. Consider first the matrix ring $R=M_n(D)$
+over a division ring $D$. It is left and right artinian. It is also
+semisimple, so ${}_R R$ and $R_R$ are injective and every simple module
+embeds in $R$. Thus $R$ is a ring of the type studied here. The same holds
+for the group algebra $KG$ of a finite group $G$ over a field $K$ whose
+characteristic does not divide $|G|$, by Maschke's theorem. Nakayama
+introduced these rings in 1938. They form a minimal categorical
+generalization of group algebras.
+
+\begin{definition}[Quasi-Frobenius ring]
+\label{def:30.2}
+A ring $R$ is \emph{Quasi-Frobenius} (or \emph{QF}) when $R$ is left and
+right artinian and left and right self-injective.
+\end{definition}
+
+The properties of QF rings are collected in the next theorem. We assume
+throughout that $R$ is left artinian, so $R$ is also left noetherian.
+
+\begin{theorem}
+\label{thm:30.7}
+Let $R$ be a left artinian ring. The following statements are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is QF;
+  \item $R$ is left or right self-injective;
+  \item ${}_R R$ or $R_R$ is a cogenerator;
+  \item for every left ideal $I\le {}_R R$ and every right ideal $K\le R_R$,
+        \[
+          \ell_R(r_R(I))=I \qquad\text{and}\qquad
+          r_R(\ell_R(K))=K;
+        \]
+  \item the $R$-$R$-bimodule ${}_R R_R$ defines a duality between
+        $R\text{-}\mathbf{mod}$ and $\mathbf{mod}\text{-}R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)$\Leftrightarrow$(d)$\Leftrightarrow$(e). Take $V=R$ and $S=R$ in
+Theorem~\ref{thm:30.4}. Condition (d) is condition (30.4)(g) for this
+bimodule, and condition (e) is condition (30.4)(a). The equivalence follows
+from Theorem~\ref{thm:30.4}. Condition (a) gives the injectivity and the
+double annihilators in (30.4)(e) and (f), while (e) gives left and right
+artinian rings and injective cogenerators for ${}_R R$ and $R_R$.
+
+(a)$\Rightarrow$(b). This is immediate from Definition~\ref{def:30.2}.
+
+(b)$\Leftrightarrow$(c). Let $e_1,\dots,e_n$ be a basic set of primitive
+idempotents for $R$. Suppose first that $R_R$ is injective. Then
+$e_1R,\dots,e_nR$ are pairwise non-isomorphic indecomposable injective
+right $R$-modules. Their socles are essential by (28.8) and (28.5). Hence
+they are the injective envelopes of the $n$ distinct simple right
+$R$-modules. Thus every simple right $R$-module embeds in $R_R$, so $R_R$
+is a cogenerator by (18.15). Conversely, if $R_R$ is a cogenerator, then by
+(18.16) the module $R_R$ has direct summands isomorphic to the $n$
+indecomposable injective right $R$-modules. These summands must be
+$e_1R,\dots,e_nR$, so $R_R$ is injective. The proof for ${}_R R$ is the
+same.
+
+(c)$\Rightarrow$(e). By (b)$\Leftrightarrow$(c), we may assume that $R_R$
+is a cogenerator. Then $R_R$ is injective, and by (25.2) we have
+$r_R(\ell_R(K))=K$ for every right ideal $K\le R_R$. Since $R$ is left
+noetherian, it follows that $R$ is right artinian. Indeed, the right ideals
+satisfy the descending chain condition because the left ideals satisfy the
+ascending chain condition and the annihilator maps reverse inclusions. Now
+apply Theorem~\ref{thm:30.4} to the left artinian ring $R$ with $V=R$ and
+$S=R$. The double annihilator identities above and the absence of nonzero
+annihilators give the hypotheses of (30.4)(d), hence the duality (e). The
+case where ${}_R R$ is a cogenerator follows by symmetry.
+\end{proof}
+
+\begin{corollary}
+\label{cor:30.8}
+Let $R$ be a left artinian ring. The following statements are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is QF;
+  \item every finitely generated left and right $R$-module is $R$-reflexive;
+  \item every simple left and right $R$-module is $R$-reflexive;
+  \item the $R$-dual $(\ )^\ast$ takes simple modules to simple modules;
+  \item every left and every right cyclic $R$-module is $R\text{-torsionless}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The equivalence of (a), (b), (c), and (d) follows from
+Theorem~\ref{thm:30.7} and Theorem~\ref{thm:30.4} with $V=R$ and $S=R$.
+For (e), recall that a cyclic left module $R/I$ is $R\text{-torsionless}$ exactly
+when $I=\ell_R(r_R(I))$. The analogous statement holds for cyclic right
+modules. Therefore (e) is equivalent to condition (d) of
+Theorem~\ref{thm:30.7}, by (25.2). Hence (e) is equivalent to (a).
+\end{proof}
+
+A left noetherian ring that is left or right self-injective is also QF. We
+prove this with the following lemma.
+
+\begin{lemma}
+\label{lem:30.9}
+If $R$ is left self-injective, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $r_R(I_1\cap I_2)=r_R(I_1)+r_R(I_2)$ for every pair of left ideals
+        $I_1,I_2\le {}_R R$;
+  \item $r_R(\ell_R(K))=K$ for every finitely generated right ideal
+        $K\le R_R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) As noted in (2.16), we always have
+\[
+  r_R(I_1)+r_R(I_2)\le r_R(I_1\cap I_2).
+\]
+Let $x\in r_R(I_1\cap I_2)$. Define
+\[
+  \varphi\colon I_1+I_2\longrightarrow R, \qquad
+  \varphi(a_1+a_2)=a_2x \quad (a_i\in I_i).
+\]
+The map $\varphi$ is well defined. Indeed, if $a_1+a_2=a'_1+a'_2$, then
+$a_2-a'_2=a'_1-a_1\in I_1\cap I_2$, so $(a_2-a'_2)x=0$. The map is also
+$R$-linear. Since ${}_R R$ is injective, the injective test lemma gives
+$y\in R$ with $\varphi(a)=ay$ for all $a\in I_1+I_2$. For $a_1\in I_1$ we
+have
+\[
+  a_1y=\varphi(a_1+0)=0,
+\]
+so $y\in r_R(I_1)$. For $a_2\in I_2$ we have
+\[
+  a_2y=\varphi(a_2)=a_2x,
+\]
+so $x-y\in r_R(I_2)$. Therefore
+\[
+  x=y+(x-y)\in r_R(I_1)+r_R(I_2).
+\]
+The reverse inclusion already holds, so (1) follows.
+
+(2) We first show that $r_R(\ell_R(x))=xR$ for every $x\in R$. The
+inclusion $xR\le r_R(\ell_R(x))$ holds by (2.15). Let $a\in
+r_R(\ell_R(x))$. If $rx=0$ for some $r\in R$, then $ra=0$. Hence the rule
+\[
+  \theta(rx)=ra
+\]
+defines a well-defined $R$-homomorphism $\theta\colon Rx\to R$. Since
+${}_R R$ is injective, $\theta$ extends to an $R$-endomorphism of ${}_R R$.
+Every such map is right multiplication by some $y\in R$. Thus
+\[
+  a=\theta(x)=xy\in xR.
+\]
+This proves the claim.
+
+Now let $K=x_1R+\cdots+x_nR$ be a finitely generated right ideal. The
+annihilator of $x_iR$ in $R$ equals $\ell_R(x_i)$. Therefore
+\[
+  \ell_R(K)=\ell_R(x_1)\cap\cdots\cap\ell_R(x_n).
+\]
+Repeated use of (1) gives
+\[
+  r_R(\ell_R(K))
+  =r_R(\ell_R(x_1))+\cdots+r_R(\ell_R(x_n))
+  =x_1R+\cdots+x_nR=K.
+\]
+This proves (2).
+\end{proof}
+
+\lean{ModulesBook.Chapter8.mem_rightAnnihilator_inter_iff}
+\leancaption{Lean proof of Lemma~\ref{lem:30.9}(1) (right annihilator of an intersection)}
+\begin{leancode}
+-- Lean proof of Lemma 30.9(1) (right annihilator of an intersection).
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Isomorphisms
+
+namespace ModulesBook.Chapter8
+
+section RightAnnihilator
+
+variable {R : Type*} [Ring R]
+
+/-- The right annihilator in `R` of a left ideal `I`. -/
+def rightAnnihilator (I : Ideal R) : Set R := {x : R | ∀ a ∈ I, a * x = 0}
+
+/-- Lemma 30.9(1): in a left self-injective ring, the right annihilator of an
+intersection of two left ideals is the sum of the right annihilators. -/
+theorem mem_rightAnnihilator_inter_iff [Module.Injective R R]
+    (I J : Ideal R) (x : R) :
+    x ∈ rightAnnihilator (I ⊓ J) ↔
+      ∃ y z : R, y ∈ rightAnnihilator I ∧ z ∈ rightAnnihilator J ∧ x = y + z := by
+  constructor
+  · intro hx
+    let g : (I × J) →ₗ[R] R := I.subtype.coprod J.subtype
+    have hg_range : LinearMap.range g = (I ⊔ J : Submodule R R) := by
+      simpa [g] using (Submodule.sup_eq_range I J).symm
+    let hJ : J →ₗ[R] R :=
+      { toFun := fun b => (b : R) * x
+        map_add' := by
+          intro b₁ b₂
+          simp [add_mul]
+        map_smul' := by
+          intro r b
+          simp [smul_eq_mul, mul_assoc] }
+    let h : (I × J) →ₗ[R] R := (0 : I →ₗ[R] R).coprod hJ
+    have hker : LinearMap.ker g ≤ LinearMap.ker h := by
+      intro p hp
+      rw [LinearMap.mem_ker] at hp ⊢
+      have hsum : (p.1 : R) + (p.2 : R) = 0 := by
+        simpa [g, LinearMap.coprod_apply] using hp
+      have hbI : (p.2 : R) ∈ I := by
+        have : (p.2 : R) = - (p.1 : R) := eq_neg_of_add_eq_zero_right hsum
+        rw [this]
+        exact I.neg_mem p.1.2
+      have hbIJ : (p.2 : R) ∈ I ⊓ J := ⟨hbI, p.2.2⟩
+      have hzero : (p.2 : R) * x = 0 := hx (p.2 : R) hbIJ
+      simpa [h, hJ, LinearMap.coprod_apply] using hzero
+    let hQ : ((I × J) ⧸ LinearMap.ker g) →ₗ[R] R :=
+      (LinearMap.ker g).liftQ h hker
+    let e1 : ((I × J) ⧸ LinearMap.ker g) ≃ₗ[R] LinearMap.range g :=
+      g.quotKerEquivRange
+    let e2 : LinearMap.range g ≃ₗ[R] (I ⊔ J : Submodule R R) :=
+      LinearEquiv.ofEq _ _ hg_range
+    let φ : (I ⊔ J : Submodule R R) →ₗ[R] R :=
+      hQ.comp ((e1.trans e2).symm.toLinearMap)
+    have hφ_apply : ∀ (a : I) (b : J),
+        φ ⟨(a : R) + (b : R), Submodule.add_mem_sup a.2 b.2⟩ = (b : R) * x := by
+      intro a b
+      have hg_ab : g (a, b) = (a : R) + (b : R) := by
+        simp [g, LinearMap.coprod_apply]
+      have hquot_ab : (e1.trans e2) (Submodule.Quotient.mk (a, b)) =
+          ⟨(a : R) + (b : R), Submodule.add_mem_sup a.2 b.2⟩ := by
+        apply Subtype.ext
+        simp [e1, e2, LinearMap.quotKerEquivRange_apply_mk, g,
+          LinearMap.coprod_apply]
+      calc
+        φ ⟨(a : R) + (b : R), Submodule.add_mem_sup a.2 b.2⟩
+            = hQ ((e1.trans e2).symm
+                ⟨(a : R) + (b : R), Submodule.add_mem_sup a.2 b.2⟩) := rfl
+        _ = hQ (Submodule.Quotient.mk (a, b)) := by
+              rw [← hquot_ab, LinearEquiv.symm_apply_apply]
+        _ = h (a, b) := rfl
+        _ = (b : R) * x := by simp [h, hJ, LinearMap.coprod_apply]
+    let incl : (I ⊔ J : Submodule R R) →ₗ[R] R := (I ⊔ J).subtype
+    have hincl : Function.Injective incl := Submodule.subtype_injective _
+    obtain ⟨Ψ, hΨ⟩ := Module.Injective.out incl hincl φ
+    let y : R := Ψ 1
+    have hΨ_apply : ∀ r : R, Ψ r = r * y := by
+      intro r
+      calc
+        Ψ r = Ψ (r • (1 : R)) := by rw [smul_eq_mul, mul_one]
+        _ = r • Ψ 1 := by rw [map_smul]
+        _ = r * y := by rw [smul_eq_mul]
+    have hy : y ∈ rightAnnihilator I := by
+      intro a ha
+      have hap : (a : R) ∈ I ⊔ J := Submodule.mem_sup_left ha
+      have hφ : φ ⟨a, hap⟩ = 0 := by
+        have := hφ_apply ⟨a, ha⟩ ⟨0, J.zero_mem⟩
+        simpa using this
+      calc
+        a * y = Ψ a := (hΨ_apply a).symm
+        _ = φ ⟨a, hap⟩ := by
+              have := hΨ ⟨a, hap⟩
+              simpa [incl] using this
+        _ = 0 := hφ
+    refine ⟨y, x - y, hy, ?_, by abel⟩
+    intro b hb
+    have hbp : (b : R) ∈ I ⊔ J := Submodule.mem_sup_right hb
+    have hφ : φ ⟨b, hbp⟩ = b * x := by
+      have := hφ_apply ⟨0, I.zero_mem⟩ ⟨b, hb⟩
+      simpa using this
+    calc
+      b * (x - y) = b * x - b * y := by rw [mul_sub]
+      _ = b * x - Ψ b := by rw [hΨ_apply]
+      _ = b * x - φ ⟨b, hbp⟩ := by
+            congr 1
+            have := hΨ ⟨b, hbp⟩
+            simpa [incl] using this
+      _ = 0 := by rw [hφ, sub_self]
+  · rintro ⟨y, z, hy, hz, hxz⟩ c hc
+    rw [hxz, mul_add, hy c hc.1, hz c hc.2, add_zero]
+
+end RightAnnihilator
+
+end ModulesBook.Chapter8
+\end{leancode}
+\lean{ModulesBook.Chapter8.rightAnnihilator_leftAnnihilator_set}
+\leancaption{Lean proof of Lemma~\ref{lem:30.9}(2) for a principal right ideal (double annihilator)}
+\begin{leancode}
+-- Lean proof of Lemma 30.9(2) for a principal right ideal (double annihilator).
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Isomorphisms
+
+namespace ModulesBook.Chapter8
+
+section Principal
+
+variable {R : Type*} [Ring R]
+
+/-- The left annihilator in `R` of the element `x`. -/
+def leftAnnihilatorSet (x : R) : Set R := {r : R | r * x = 0}
+
+/-- The right annihilator in `R` of a subset `S`. -/
+def rightAnnihilatorSet (S : Set R) : Set R := {y : R | ∀ a ∈ S, a * y = 0}
+
+/-- Lemma 30.9(2), principal case: over a left self-injective ring, the right
+annihilator of the left annihilator of `x` is `xR`. -/
+theorem rightAnnihilator_leftAnnihilator_set [Module.Injective R R] (x : R) :
+    rightAnnihilatorSet (leftAnnihilatorSet x) = {y : R | ∃ a : R, y = x * a} := by
+  ext y
+  constructor
+  · intro hy
+    let π : R →ₗ[R] R :=
+      { toFun := fun r => r * x
+        map_add' := by
+          intro r s
+          rw [add_mul]
+        map_smul' := by
+          intro c r
+          simp [smul_eq_mul, mul_assoc] }
+    let f : R →ₗ[R] R :=
+      { toFun := fun r => r * y
+        map_add' := by
+          intro r s
+          rw [add_mul]
+        map_smul' := by
+          intro c r
+          simp [smul_eq_mul, mul_assoc] }
+    have hker : LinearMap.ker π ≤ LinearMap.ker f := by
+      intro r hr
+      rw [LinearMap.mem_ker] at hr ⊢
+      exact hy r hr
+    let g : (R ⧸ LinearMap.ker π) →ₗ[R] R :=
+      (LinearMap.ker π).liftQ f hker
+    let e : (R ⧸ LinearMap.ker π) ≃ₗ[R] LinearMap.range π :=
+      π.quotKerEquivRange
+    let θ : LinearMap.range π →ₗ[R] R :=
+      g.comp e.symm.toLinearMap
+    let incl : LinearMap.range π →ₗ[R] R := (LinearMap.range π).subtype
+    have hincl : Function.Injective incl := Submodule.subtype_injective _
+    obtain ⟨Ψ, hΨ⟩ := Module.Injective.out incl hincl θ
+    let a : R := Ψ 1
+    have hΨ_apply : ∀ r : R, Ψ r = r * a := by
+      intro r
+      calc
+        Ψ r = Ψ (r • (1 : R)) := by rw [smul_eq_mul, mul_one]
+        _ = r • Ψ 1 := by rw [map_smul]
+        _ = r * a := by rw [smul_eq_mul]
+    have hx_mem : x ∈ LinearMap.range π := ⟨1, by simp [π]⟩
+    have hq : e.symm ⟨x, hx_mem⟩ = Submodule.Quotient.mk (1 : R) := by
+      apply e.injective
+      rw [LinearEquiv.apply_symm_apply]
+      apply Subtype.ext
+      simp [e, LinearMap.quotKerEquivRange_apply_mk, π]
+    have hθx : θ ⟨x, hx_mem⟩ = y := by
+      have hg1 : g (Submodule.Quotient.mk (1 : R)) = y := by
+        simp [g, f]
+      calc
+        θ ⟨x, hx_mem⟩ = g (e.symm ⟨x, hx_mem⟩) := rfl
+        _ = g (Submodule.Quotient.mk (1 : R)) := by rw [hq]
+        _ = y := hg1
+    refine ⟨a, ?_⟩
+    calc
+      y = θ ⟨x, hx_mem⟩ := hθx.symm
+      _ = Ψ (incl ⟨x, hx_mem⟩) := (hΨ ⟨x, hx_mem⟩).symm
+      _ = Ψ x := rfl
+      _ = x * a := hΨ_apply x
+  · rintro ⟨a, rfl⟩ b hb
+    rw [← mul_assoc, hb, zero_mul]
+
+end Principal
+
+end ModulesBook.Chapter8
+\end{leancode}
+
+
+\begin{theorem}
+\label{thm:30.10}
+Every left self-injective left or right noetherian ring is QF.
+\end{theorem}
+
+\begin{proof}
+Suppose that ${}_R R$ is injective and that $R$ is left noetherian or right
+noetherian. The ascending chain condition gives a complete set of primitive
+orthogonal idempotents $e_1,\dots,e_n$ for $R$ by (10.14) and (7.5). Each
+$Re_i$ is an indecomposable injective module, so its endomorphism ring
+$e_iRe_i$ is local by (25.4). Hence $R$ is semiperfect by (27.6).
+
+Put $J=J(R)$. The ideals
+\[
+  0\le \ell_R(J)\le \ell_R(J^2)\le\cdots
+\]
+form an ascending chain. Thus there is $n>0$ with
+\[
+  \ell_R(J^n)=\ell_R(J^{n+1}).
+\]
+By (15.17(e)), the right socle of $R/\ell_R(J^n)$ is
+$\ell_R(J^{n+1})/\ell_R(J^n)$. If $R$ is left noetherian, then Lemma~\ref{lem:30.9}
+implies that $R$ has the descending chain condition on principal right
+ideals. The equality above then forces $R/\ell_R(J^n)=0$, as in (28.8). In
+this case $RJ^n=0$, so $J^n=0$.
+
+If $R$ is right noetherian, then Lemma~\ref{lem:30.9}(2) applies to the
+finitely generated right ideal $J^n$. Applying $r_R$ to the equality
+$\ell_R(J^n)=\ell_R(J^{n+1})$ gives
+\[
+  J^n=r_R(\ell_R(J^n))=r_R(\ell_R(J^{n+1}))=J^{n+1}.
+\]
+Since $J^n$ is a finitely generated right ideal, Lemma~15.13 gives
+$J^n=0$.
+
+In both cases $R$ is semi-primary and noetherian. Hence $R$ is artinian on
+one side. By Theorem~\ref{thm:30.7} and its right-hand version, $R$ is QF.
+\end{proof}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{exer:30.1}
+Let $R$ be a QF ring with basic idempotent $e$. Prove that the following
+statements are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item ${}_R M$ is faithful;
+  \item ${}_R M$ is a cogenerator;
+  \item ${}_R M$ is a generator;
+  \item $Re$ is isomorphic to a direct summand of ${}_R M$.
+\end{enumerate}
+In particular, every faithful $R$-module is balanced.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:30.2}
+Let $R$ be an artin algebra over a subring $K\le\operatorname{Cen}(R)$.
+Prove that:
+\begin{enumerate}[label=(\arabic*)]
+  \item a left $R$-module $M$ is finitely generated if and only if it is
+        finitely generated over $K$;
+  \item $\operatorname{Cen}(R)$ is artinian and $R$ is finitely generated
+        over $\operatorname{Cen}(R)$;
+  \item $R$ is indecomposable if and only if $\operatorname{Cen}(R)$ is
+        local;
+  \item Exercise~(23.6) holds with $(\ )^\ast$ replaced by the artin
+        algebra duality $D$;
+  \item let $L=\operatorname{Cen}(R)$, $C_1=E(K/J(K))$, and
+        $C_2=E(L/J(L))$. Then the functors
+        $\operatorname{Hom}_K(-,C_1)$ and $\operatorname{Hom}_L(-,C_2)$
+        are isomorphic on $L\text{-}\mathbf{mod}$, and hence on
+        $R\text{-}\mathbf{mod}$.
+\end{enumerate}
+[Hint: $L$ is an artin $K$-algebra; show that
+$C_2\cong\operatorname{Hom}_K(L,C_1)$.]
+\end{exercise}
+
+\begin{exercise}
+\label{exer:30.3}
+Let $I$ be a two-sided ideal of $R$ and let $M$ be a left $R$-module.
+\begin{enumerate}[label=(\arabic*)]
+  \item Prove that if $IM=0$, then
+        \[
+          E(R/I)=r_E(I),
+        \]
+        where $E$ is an injective envelope of $M$.
+  \item Conclude that if $R$ is left artinian and has a Morita duality,
+        then so is $R/I$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:30.4}
+Schofield showed that there is a division ring $E$ with a division subring
+$F$ such that $\dim{}_F E=2$, $\dim E_F=3$, and
+\[
+  \dim(\operatorname{Hom}_F(E_F,F_F))_E=1.
+\]
+Prove that the ring
+\[
+  R=\begin{bmatrix} F & E \\ 0 & E \end{bmatrix}
+\]
+is artinian, that all indecomposable left and right injective modules over
+$R$ are finitely generated, and that $R$ does not have self-duality. [Hint:
+See Exercise~(24.9).]
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}
+  \item \ref{exer:30.1}. A QF ring is left and right self-injective, and
+        $Re$ is a faithful injective cogenerator. If ${}_R M$ contains $Re$
+        as a direct summand, then $M$ is faithful. Faithful modules
+        are cogenerators for all projective modules (Exercise~(17.6)), so $M$ is a
+        generator. A generator is faithful. Also, a faithful module over a
+        QF ring is a cogenerator because $R$ has only finitely many simple
+        modules and each simple embeds in $R$. This gives the cycle. For
+        balancedness, use that $Re$ is a basic generator and appeal to
+        (22.4).
+  \item \ref{exer:30.2}. (1) If $M$ is generated over $R$ by $x_1,\dots,x_n$
+        and ${}_K R$ is generated by $r_1,\dots,r_m$, then the products
+        $r_jx_i$ generate $M$ over $K$. The converse is clear.
+        (2) $L=\operatorname{Cen}(R)$ acts faithfully on the finitely
+        generated module ${}_K R$, so $L$ embeds in
+        $\operatorname{End}_K(R)$. The center $L$ is a finite-dimensional
+        $K$-algebra, hence artinian. The module $R$ is a finitely generated
+        $L$-module because it is finitely generated over $K$ and
+        $L\subseteq R$. (3) An idempotent in the center decomposes $R$ as a
+        ring direct sum. (4) The duality $D$ preserves the same categorical
+        properties as $(\ )^\ast$. (5) Since $L$ is an artin
+        $K$-algebra, the functor $\operatorname{Hom}_K(L,C_1)$ is an
+        injective cogenerator over $L$. It has the same socle as $C_2$,
+        because $L/J(L)$ is the direct sum of the residue fields of $K$.
+        Hence $C_2\cong\operatorname{Hom}_K(L,C_1)$ and the two dualities
+        agree on $L$-modules.
+  \item \ref{exer:30.3}. (1) The annihilator $r_E(I)$ is an $R/I$-module.
+        Every $R/I$-injective module that contains $M$ is $R$-injective, and
+        an essential extension over $R$ is essential over $R/I$. Thus
+        $r_E(I)$ is an injective envelope of $M$ over $R/I$. (2) Let $V$ be
+        the bimodule of a Morita duality. Then $I$ is an $R$-submodule of
+        the reflexive module $R$, so $I$ is reflexive. The same holds for
+        $r_V(I)$ and for $V$ as a module over $R/I$. The double
+        annihilator property is preserved by passing to $R/I$, so the
+        quotient inherits a duality.
+  \item \ref{exer:30.4}. The ring $R$ is the triangular matrix ring of the
+        explicit bimodules ${}_F E_E$ and ${}_E E_E$. It is left and right
+        artinian because its radical is the strictly upper triangular part
+        and the diagonal rings are division rings. The classification of
+        indecomposable injectives over triangular rings gives
+        $E({}_R R)\cong R$ and the required finite generation. If $R$ had
+        self-duality, its dual would exchange the two simple modules. This
+        forces an isomorphism between the Hom spaces of Exercise~(24.9),
+        which contradicts $\dim{}_F E=2$ and $\dim E_F=3$.
+\end{itemize}
+
+\section{Injective projective modules}
+\label{sec:31}
+
+In this section we study modules that are both injective and projective over
+artinian rings. We also study QF, QF-3, and QF-2 rings. We begin with a
+description of projective and injective modules over a left artinian ring
+$R$ with radical $J=J(R)$.
+
+Since $R$ is semiperfect, (27.10) gives a basic set of primitive idempotents
+$e_1,\dots,e_n$ for $R$. The modules
+\[
+  Re_1,\dots,Re_n \qquad\text{and}\qquad e_1R,\dots,e_nR
+\]
+are complete irredundant sets of indecomposable projective left and right
+$R$-modules. The simple left and right modules are represented by
+\[
+  Re_1/Je_1,\dots,Re_n/Je_n
+  \qquad\text{and}\qquad
+  e_1R/e_1J,\dots,e_nR/e_nJ.
+\]
+The ring $R$ is perfect, and indeed semi-primary, by (28.8). Hence every
+$R$-module has an essential socle by (28.4(f)). Therefore the indecomposable
+injective left modules are
+\[
+  E(Re_1/Je_1),\dots,E(Re_n/Je_n),
+\]
+and the indecomposable injective right modules are
+\[
+  E(e_1R/e_1J),\dots,E(e_nR/e_nJ).
+\]
+By (27.11), the projective left modules are the direct sums of copies of the
+$Re_i$, and the projective right modules are the direct sums of copies of the
+$e_iR$. Since $R$ is left noetherian, (25.6) shows that the injective left
+modules are the direct sums of copies of the $E(Re_i/Je_i)$. The right-hand
+statement is analogous. These decompositions are unique in the strong sense
+of (25.6), (28.14), and Section~12.
+
+\begin{example}[Injective and projective modules over a field]
+\label{ex:31.1}
+Let $R=K$ be a field. Every vector space is free, hence projective, and
+every vector space is injective, because linear maps into a vector space
+extend from subspaces. Thus a module over the QF ring $K$ is injective if
+and only if it is projective. The ring $R=K[x]/(x^2)$ gives a second
+example. Its only simple module is $K$, the module $R$ is injective (it is
+a Frobenius ring), and a module is projective exactly when it is a direct
+sum of copies of $R$. Thus the same equivalence holds.
+\end{example}
+
+\begin{proposition}
+\label{prop:31.1}
+A module over a QF ring is injective if and only if it is projective.
+\end{proposition}
+
+\begin{proof}
+Let $R$ be a QF ring with basic set of idempotents $e_1,\dots,e_n$. Each
+$Re_i$ is projective by (27.10). Since $R$ is self-injective, each $Re_i$ is
+also injective, because it is a direct summand of ${}_R R$. Also $Re_i$ is
+indecomposable and has a simple socle. Thus $Re_i\cong E(T)$ for some simple
+left $R$-module $T$. As $i$ varies, the modules $Re_i$ must be the injective
+envelopes $E(Re_j/Je_j)$ in some order. Therefore the indecomposable
+injective modules and the indecomposable projective modules form the same
+set of isomorphism classes.
+
+By (25.6), every injective left module is a direct sum of indecomposable
+injectives. By (27.11), every projective left module is a direct sum of
+copies of the $Re_i$. Thus a module is injective if and only if it is a
+direct sum of copies of the $Re_i$, and this holds if and only if it is
+projective.
+\end{proof}
+
+The next lemma is the main tool for deciding when an indecomposable
+projective module $Re$ is injective.
+
+\begin{lemma}
+\label{lem:31.2}
+Let $E$ be an injective left module over a ring $R$, and put
+$S=\operatorname{End}({}_R E)$. Let $f\in R$ be an idempotent such that
+$r_E(fR)=0$. Then the natural homomorphism
+\[
+  \theta\colon \operatorname{Hom}_R(-,E_S)
+  \longrightarrow \operatorname{Hom}_{fRf}(fR\otimes_R -,fE)
+\]
+is an isomorphism. Thus $fE\cong fR\otimes_R E$ is $fRf$-injective, and
+there is a natural isomorphism
+\[
+  S\cong\operatorname{End}_{fRf}(fE).
+\]
+\end{lemma}
+
+\begin{proof}
+First let $\gamma\in\operatorname{Hom}_R(R/RfR,E)$. Then $fR\cdot
+\operatorname{im}\gamma=0$, because $RfR$ annihilates the quotient
+$R/RfR$. By hypothesis, $r_E(fR)=0$, so $\gamma=0$. The exact sequence
+\[
+  0\longrightarrow RfR\longrightarrow R\longrightarrow R/RfR\longrightarrow 0
+\]
+and the injectivity of $E$ give an exact sequence
+\[
+  0\longrightarrow 0\longrightarrow \operatorname{Hom}_R(R,E)
+  \longrightarrow \operatorname{Hom}_R(RfR,E)\longrightarrow 0.
+\]
+Thus $E\cong\operatorname{Hom}_R(R,E)\cong\operatorname{Hom}_R(RfR,E)$.
+
+Next consider the epimorphism $Rf\otimes_{fRf}fR\to RfR$ given by
+multiplication. Let $K$ be its kernel. We have
+\[
+  0\longrightarrow K\longrightarrow Rf\otimes_{fRf}fR
+  \longrightarrow RfR\longrightarrow 0.
+\]
+Take $\sum_i(a_if\otimes fb_i)\in K$ and $\gamma\in
+\operatorname{Hom}_R(K,E)$. Then
+\[
+  fR\,\gamma\Bigl(\sum_i(a_if\otimes fb_i)\Bigr)
+  =\gamma\Bigl(f\otimes fR\sum_i a_ifb_i\Bigr)=0.
+\]
+Since $r_E(fR)=0$, we get $\gamma=0$. Thus
+$\operatorname{Hom}_R(K,E)=0$, and hence
+\[
+  \operatorname{Hom}_R(RfR,E)
+  \cong\operatorname{Hom}_R((Rf\otimes_{fRf}fR),E).
+\]
+We conclude that
+\[
+\begin{aligned}
+  E&\cong\operatorname{Hom}_R(R,E)\\
+   &\cong\operatorname{Hom}_R(Rf\otimes_{fRf}fR,E)\\
+   &\cong\operatorname{Hom}_{fRf}(fR,\operatorname{Hom}_R(Rf,E))
+     &&\text{by (20.6)}\\
+   &\cong\operatorname{Hom}_{fRf}(fR,fE).
+\end{aligned}
+\]
+Then, for every left $R$-module $M$, we obtain
+\[
+\begin{aligned}
+  \operatorname{Hom}_R(M,E)
+  &\cong\operatorname{Hom}_R(M,\operatorname{Hom}_{fRf}(fR,fE))\\
+  &\cong\operatorname{Hom}_{fRf}(fR\otimes_R M,fE)
+    &&\text{by (20.6)}\\
+  &\cong\operatorname{Hom}_{fRf}(fM,fE).
+\end{aligned}
+\]
+Now $\operatorname{Hom}_R(-,E)$ is exact. For every left $fRf$-module $N$,
+the isomorphism
+\[
+  N\cong fR\otimes_{fRf}\operatorname{Hom}_{fRf}(fR,N)
+\]
+is natural. Hence $\operatorname{Hom}_{fRf}(-,fE)$ is exact on modules of
+the form $fM$, and $fE$ is $fRf$-injective.
+
+Finally, apply the natural isomorphism $\theta$ to ${}_R E$. We get
+\[
+  S\cong\operatorname{End}_{fRf}(fE).
+\]
+This completes the proof.
+\end{proof}
+
+\begin{theorem}
+\label{thm:31.3}
+Let $R$ be a left or right artinian ring with $J=J(R)$, and let $e$ be a
+primitive idempotent in $R$. Then $Re$ is injective if and only if there is
+a primitive idempotent $f\in R$ such that
+\[
+  \operatorname{Soc} Re\cong Rf/Jf
+  \qquad\text{and}\qquad
+  \operatorname{Soc} fR\cong eR/eJ.
+\]
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Assume that $Re$ is injective. Then $Re=E(T)$ for some
+simple module $T$. Choose a primitive idempotent $f\in R$ with
+$T\cong Rf/Jf$. We claim that
+\[
+  \ell_{fR}(Re)=r_{Re}(fR)=0.
+\]
+To see that $\ell_{fR}(Re)=0$, take $fr\ne0$ with $r\in R$. Then
+\[
+  Rfr/Jfr\cong Rf/Jf\cong T.
+\]
+The injective test lemma then gives $frRe\ne0$. On the other hand, $fT\ne0$
+because $T\cong Rf/Jf$. If $x\in r_{Re}(fR)$ were nonzero, then $Rx$ would
+meet $T=\operatorname{Soc}(Re)$ in a nonzero submodule. Since $T$ is simple,
+this gives $T\le Rx$, and then $fT\le fRx=0$, a contradiction. Hence
+$r_{Re}(fR)=0$. Now $Re$ is injective and $r_{Re}(fR)=0$. By
+Lemma~\ref{lem:31.2}, the module $fRe$ is $fRf$-injective and
+\[
+  eRe\cong\operatorname{End}(Re)\cong
+  \operatorname{End}_{fRf}(fRe).
+\]
+
+We claim next that $fT\cong f(\operatorname{Soc} Re)$ is simple. Let
+$0\ne L\le {}_{fRf}fRe$. Then $T\le RL$, so $fT\le fRL=L$. Hence
+$fT=\operatorname{Soc}({}_{fRf}fRe)$. Also $fT\cong Rf/Jf$, and therefore
+\[
+  fRe=E(fRf/Jf)
+\]
+is a finitely cogenerated injective cogenerator over $fRf$. By (30.2)(1),
+\[
+\begin{aligned}
+  \operatorname{Soc}(fRe_{eRe})
+  &=\operatorname{Soc}({}_{fRf}fRe)\\
+  &\cong\operatorname{Hom}_{fRf}(fRf,\operatorname{Soc} fRe)\\
+  &\cong\operatorname{Hom}_{fRf}(fRf/Jf,fRe),
+\end{aligned}
+\]
+which is simple by (30.2)(2). Since $\ell_{fR}(Re)=0$, no minimal right
+ideal in $fR$ is annihilated by $e$. From
+$(\operatorname{Soc} fR)e\le\operatorname{Soc}(fRe_{eRe})$ we get
+$\operatorname{Soc} fR\cong eR/eJ$.
+
+($\Leftarrow$) Conversely, suppose that $e$ and $f$ are primitive idempotents
+with
+\[
+  T=\operatorname{Soc} Re\cong Rf/Jf
+  \qquad\text{and}\qquad
+  S=\operatorname{Soc} fR\cong eR/eJ.
+\]
+Then $S$ is not contained in $\ell_{fR}(Re)$ and $T$ is not contained in
+$r_{Re}(fR)$, so
+\[
+  \ell_{fR}(Re)=0=r_{Re}(fR).
+\]
+One checks that $fT$ and $Se$ are the unique minimal submodules of
+${}_{fRf}fRe$ and $fRe_{eRe}$, respectively. Hence
+\[
+  \operatorname{Soc}({}_{fRf}fRe)=fTe=fSe=\operatorname{Soc}(fRe_{eRe}),
+\]
+and both are simple. From
+\[
+  \operatorname{Hom}_{fRf}(fRf/Jf,fRe)
+  \cong\operatorname{Hom}_{fRf}(fRf,fSe),
+\]
+we see that the ${}_{fRf}fRe_{eRe}$-duals of simple modules are simple.
+Since $R$ is left or right artinian, either ${}_{fRf}fR$ or $Re_{eRe}$ has
+a composition series. We can therefore apply Theorem~\ref{thm:30.1} to the
+non-degenerate multiplication map
+\[
+  fR\times Re\longrightarrow {}_{fRf}fRe_{eRe}.
+\]
+It shows that ${}_{fRf}fRe$ is injective (see also (16.13) and (18.3)) and
+that
+\[
+  Re\cong\operatorname{Hom}_{fRf}(fR,fRe)
+\]
+over $R$ and over $eRe$, via $\rho(re)\colon fx\mapsto fxre$. Using (20.6),
+we obtain natural isomorphisms of functors
+\[
+\begin{aligned}
+  \operatorname{Hom}_R(-,Re)
+  &\cong\operatorname{Hom}_R(-,\operatorname{Hom}_{fRf}(fR,fRe))\\
+  &\cong\operatorname{Hom}_{fRf}((fR\otimes_R -),fRe).
+\end{aligned}
+\]
+Since $fRe$ is $fRf$-injective and $fR$ is $R$-projective, the functor
+$\operatorname{Hom}_R(-,Re)$ is exact. Thus $Re$ is injective, as in
+Exercise~(20.8)(1).
+\end{proof}
+
+The condition in the next corollary was Nakayama's defining condition for QF
+rings. The permutation $\sigma$ is called the \emph{Nakayama permutation}.
+
+\begin{corollary}
+\label{cor:31.4}
+Let $R$ be a left artinian ring with basic set of idempotents
+$e_1,\dots,e_n$ and $J=J(R)$. Then $R$ is QF if and only if there is a
+permutation $\sigma$ of $\{1,\dots,n\}$ such that
+\[
+  \operatorname{Soc} Re_i\cong Re_{\sigma(i)}/Je_{\sigma(i)}
+  \qquad\text{and}\qquad
+  \operatorname{Soc} e_{\sigma(i)}R\cong e_iR/e_iJ
+\]
+for $i=1,\dots,n$.
+\end{corollary}
+
+\begin{proof}
+If $R$ is QF, then each $Re_i$ is injective by Lemma~\ref{prop:31.1} and
+Definition~\ref{def:30.2}. Theorem~\ref{thm:31.3} gives primitive
+idempotents $f_i$ with $\operatorname{Soc} Re_i\cong Rf_i/Jf_i$ and
+$\operatorname{Soc} f_iR\cong e_iR/e_iJ$. Since $R$ is basic, the simple
+modules $Rf_i/Jf_i$ are the distinct modules $Re_j/Je_j$, so the $f_i$ can
+be numbered as $e_{\sigma(i)}$ for a permutation $\sigma$.
+
+Conversely, if such a permutation exists, Theorem~\ref{thm:31.3} shows that
+each $Re_i$ is injective. Then ${}_R R$ is a direct sum of injective
+modules, so $R$ is left self-injective. The right-hand identities and the
+symmetric version of Theorem~\ref{thm:31.3} show that $R_R$ is injective as
+well. Thus $R$ is QF by Definition~\ref{def:30.2}.
+\end{proof}
+
+\subsection*{QF-3 rings}
+
+Consider first a QF ring $R$ with basic idempotent $e$. Then $Re$ is a
+faithful module. Indeed, $Re$ contains one copy of each simple left
+$R$-module, and it is projective and injective by Proposition~\ref{prop:31.1}.
+Moreover, if $U$ is any faithful left $R$-module, then $U$ is a generator by
+Exercise~\ref{exer:30.1}, so $R$ is a direct summand of $U^{(m)}$ for some
+$m$. It follows that $Re$ is a direct summand of $U$. Thus $Re$ is a
+smallest faithful module up to summands. This motivates the following
+definition.
+
+A faithful left or right $R$-module $U$ is a \emph{minimal faithful module}
+when it is isomorphic to a direct summand of every faithful left or right
+$R$-module, respectively. This use of the word ``minimal'' is standard in
+this context. Finite-dimensional algebras with minimal faithful modules were
+first studied by R. M. Thrall. A full account of more general cases appears
+in Tachikawa's book. It includes the following characterization of minimal
+faithful modules by Colby and Rutter.
+
+\begin{lemma}
+\label{lem:31.5}
+Let ${}_R U$ be a left $R$-module. If ${}_R U$ is minimal faithful, then
+${}_R U$ is both injective and projective, and there is a sum
+$e=e_1+\cdots+e_k$ of orthogonal primitive idempotents in $R$ with
+\[
+  U\cong Re_1\oplus\cdots\oplus Re_k=Re
+\]
+such that
+\[
+  Re_i\cong E(T_i) \qquad (i=1,\dots,k),
+\]
+where $T_1,\dots,T_k$ is an irredundant set of representatives of the
+minimal left ideals in $R$. Conversely, if $T_1,\dots,T_k$ are pairwise
+non-isomorphic simple modules with
+\[
+  U=E(T_1\oplus\cdots\oplus T_k)=E(T_1)\oplus\cdots\oplus E(T_k)
+\]
+faithful and projective, then ${}_R U$ is a minimal faithful left $R$-module.
+\end{lemma}
+
+\begin{proof}
+Suppose that ${}_R U$ is minimal faithful. Then $U$ is a direct summand of
+the regular module ${}_R R$, so $U\cong Re$ for some idempotent $e\in R$.
+Also $U$ is a direct summand of the faithful minimal cogenerator
+\[
+  C_0=\bigoplus_{T\in\mathcal{S}_0}E(T),
+\]
+where $\mathcal{S}_0$ is a set of representatives of the simple left
+$R$-modules; see (18.16). Since $U\cong Re$ is cyclic, the image of any
+embedding of $U$ in $C_0$ lies in a finite direct sum of modules $E(T)$.
+Thus there is a finite irredundant set of simple left $R$-modules
+$(T_\varphi)_{\varphi\in F}$ such that $U$ is isomorphic to a direct summand
+of $\bigoplus_{\varphi\in F}E(T_\varphi)$. By (25.5), among the
+$T_\varphi$ there are $T_1,\dots,T_k$ with
+\[
+  U\cong E(T_1)\oplus\cdots\oplus E(T_k)\cong Re.
+\]
+We can write $e=e_1+\cdots+e_k$ with orthogonal primitive idempotents and
+$Re_i\cong E(T_i)$ for $i=1,\dots,k$. Every minimal left ideal embeds in a
+faithful module, so $T_1,\dots,T_k$ is an irredundant set of representatives
+of the minimal left ideals in $R$.
+
+Conversely, let $T_1,\dots,T_k$ be pairwise non-isomorphic simple modules
+such that $E(T_i)$ is projective for $i=1,\dots,k$. Faithful modules
+are cogenerators for all projective modules by Exercise~(17.6). Hence, if ${}_R M$ is
+faithful, there are monomorphisms
+\[
+  0\longrightarrow E(T_i)\xrightarrow{\gamma_i}M
+  \qquad (i=1,\dots,k)
+\]
+whose kernels avoid $T_i$. Since the $T_i$ are pairwise non-isomorphic simple
+modules, the maps $\gamma_1(T_1),\dots,\gamma_k(T_k)$ are independent. By
+(6.24), their essential extensions $\operatorname{Im}\gamma_1,\dots,
+\operatorname{Im}\gamma_k$ are also independent. Hence the injective module
+\[
+  E(T_1\oplus\cdots\oplus T_k)\cong
+  \operatorname{Im}\gamma_1+\cdots+\operatorname{Im}\gamma_k
+\]
+is isomorphic to a direct summand of $M$. Thus $U$ is a minimal faithful
+module.
+\end{proof}
+
+A ring $R$ is a \emph{left} (or \emph{right}) \emph{QF-3 ring} when it has
+a minimal faithful left (or right) $R$-module. A ring is a \emph{QF-3 ring}
+when it is both left and right QF-3. Every QF ring is QF-3.
+
+The next theorem describes one-sided artinian QF-3 rings. In particular,
+in the presence of either minimum condition, ``left QF-3'' and ``right
+QF-3'' are equivalent. Unlike the QF case, there are left artinian QF-3
+rings that are not right artinian; see Exercise~\ref{exer:31.2}.
+
+\begin{theorem}
+\label{thm:31.6}
+The following statements about a left artinian ring $R$ are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is left (or right) QF-3;
+  \item $R$ has a faithful injective left (or right) ideal;
+  \item $R$ has a faithful injective projective left (or right) module;
+  \item $E({}_R R)$ (respectively $E(R_R)$) is projective.
+\end{enumerate}
+Moreover, if $R$ is QF-3, then the minimal faithful $R$-modules have the
+form
+\[
+  Re=Re_1\oplus\cdots\oplus Re_k
+  \qquad\text{and}\qquad
+  fR=f_1R\oplus\cdots\oplus f_kR,
+\]
+with $e=e_1+\cdots+e_k$ and $f=f_1+\cdots+f_k$ sums of orthogonal primitive
+idempotents such that
+\[
+  \operatorname{Soc} Re_i\cong Rf_i/Jf_i
+  \qquad\text{and}\qquad
+  \operatorname{Soc} f_iR\cong e_iR/e_iJ
+  \qquad (i=1,\dots,k),
+\]
+and these simple modules are irredundant sets of representatives of the
+minimal left and right ideals.
+\end{theorem}
+
+\begin{proof}
+(a)$\Rightarrow$(b). These are consequences of Lemma~\ref{lem:31.5}.
+
+(b)$\Rightarrow$(c). This is trivial.
+
+(c)$\Rightarrow$(d). Hypothesis (c) implies that $R$ is cogenerated by an
+injective projective left (or right) module $Q$, by (8.22). Thus there is a
+left (or right) $R$-monomorphism
+\[
+  0\longrightarrow R\longrightarrow Q^A
+\]
+for some set $A$. In the left-hand case, ${}_R R$ is finitely cogenerated,
+so we may take $A$ finite. In the right-hand case, direct products of
+projective right $R$-modules are projective by (28.9). In both cases the
+regular module $R$ embeds in an injective projective module, so its injective
+envelope is projective.
+
+(d)$\Rightarrow$(a). If (d) holds, then $E({}_R R)$ is a direct sum of
+injective envelopes of simple modules. Choosing one module from each
+isomorphism class, we obtain pairwise non-isomorphic simple modules
+$T_1,\dots,T_k$ such that $E(T_1\oplus\cdots\oplus T_k)$ is projective and
+has the same annihilator as $E({}_R R)$, namely zero. Thus
+Lemma~\ref{lem:31.5} applies. The proof for the right-hand version is
+similar.
+
+Now let $R$ be left QF-3 with minimal faithful module
+$Re=Re_1\oplus\cdots\oplus Re_k$ as in (31.5). From a basic set of primitive
+idempotents of $R$ we can choose $f_1,\dots,f_k$ with
+$Rf_i/Jf_i\cong\operatorname{Soc} Re_i$. Put $f=f_1+\cdots+f_k$. Then
+$fR=f_1R\oplus\cdots\oplus f_kR$ is injective, and
+\[
+  \operatorname{Soc} f_iR\cong e_iR/e_iJ
+  \qquad (i=1,\dots,k)
+\]
+by Theorem~\ref{thm:31.3}. No two of these simple modules are isomorphic.
+By (31.5), every minimal left ideal is isomorphic to one of the
+$\operatorname{Soc}(Re_i)\cong Rf_i/Jf_i$. Hence $fR$ is faithful, because
+$r_R(fR)$ contains no minimal left ideals. By (31.5) again, $fR$ is a
+minimal faithful right ideal. This proves the concluding statement. It also
+shows that the left-hand version of (a) implies the right-hand version. The
+converse is symmetric.
+\end{proof}
+
+\subsection*{QF-2 rings}
+
+Every QF ring is QF-2, because its indecomposable projectives are injective
+and therefore have simple socles. A second example is the ring of upper
+triangular $2\times2$ matrices over a field. Its two indecomposable
+projective left modules have simple socles, and the same holds on the right.
+This ring is QF-2 but not QF. Finite-dimensional QF-2 algebras were shown
+to be QF-3 by Thrall. The next result extends this fact to the artinian
+case.
+
+A left or right artinian ring is a \emph{QF-2 ring} when each of its
+indecomposable projective left and right modules has a simple socle.
+
+\begin{theorem}
+\label{thm:31.7}
+Every left or right artinian QF-2 ring is QF-3.
+\end{theorem}
+
+\begin{proof}
+Let $J=J(R)$. For a left $R$-module $M$, define $L(M)=\ell$ when
+$J^\ell M=0$ and $J^{\ell-1}M\ne0$. Let $T$ be a minimal left ideal of $R$.
+Then there is a primitive left ideal $Re$ such that $L(Re)$ is maximal among
+the primitive left ideals satisfying $\operatorname{Soc} Re\cong T$.
+
+Let $e'$ be any primitive idempotent in $R$. We claim that
+\[
+  (\operatorname{Soc} Re)\cdot Je'=0.
+\]
+Suppose not. Choose $t\in\operatorname{Soc} Re$ and $a\in Je'$ with
+$ta\ne0$. Right multiplication by $a$ defines an $R$-homomorphism from $Re$
+into $Je'$. Its kernel is zero. Indeed, a nonzero kernel contains a minimal
+left ideal, and the only minimal left ideal in $Re$ is
+$\operatorname{Soc} Re=T$; but $Ta\ne0$, so $T$ is not in the kernel. Thus
+$Re$ embeds in $Je'$. This gives $L(Re)\le L(Je')<L(Re')$, a contradiction
+to the maximality of $L(Re)$.
+
+It follows that $(\operatorname{Soc} Re)J=0$. Therefore
+\[
+  \operatorname{Soc} Re\le\ell_R(J)=\operatorname{Soc}({}_R R).
+\]
+Now choose a primitive idempotent $f$ with $\operatorname{Soc} Re\cong
+Rf/Jf$. Then
+\[
+  0\ne f(\operatorname{Soc} Re)
+  \le f(\operatorname{Soc}({}_R R))e
+  =(\operatorname{Soc} fR)e.
+\]
+Since $f$ acts nonzero on the simple module $Rf/Jf$, we have $fT\ne0$. Also
+$\operatorname{Soc} fR$ is simple by the QF-2 hypothesis. Hence
+$\operatorname{Soc} fR\cong eR/eJ$. Thus $Re$ is injective by
+Theorem~\ref{thm:31.3}, and Theorem~\ref{thm:31.6} applies.
+\end{proof}
+
+\begin{corollary}
+\label{cor:31.8}
+The following statements about a left or right artinian ring $R$ are
+equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is QF;
+  \item $R$ is QF-2 and $\operatorname{Soc}({}_R R)=\operatorname{Soc}(R_R)$;
+  \item $R$ is QF-2 and every simple left $R$-module embeds in $R$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+This is Exercise~3.14 of the original book. The proof combines
+Theorem~\ref{thm:31.7}, Lemma~\ref{lem:31.5}, and
+Corollary~\ref{cor:31.4}. If $R$ is QF, then $R$ is QF-2 and both socles
+contain one copy of each simple module, so (b) holds. Also every simple left
+module embeds in $R$, so (c) holds. Conversely, (b) and (c) let us match the
+injective envelopes of the simple modules with the projective summands of
+$R$, which gives a Nakayama permutation as in Corollary~\ref{cor:31.4}.
+\end{proof}
+
+\subsection*{The Faith--Walker characterization of QF rings}
+
+We conclude this section with a characterization of QF rings by their
+projective and injective modules. It is due to Faith and Walker.
+
+\begin{theorem}
+\label{thm:31.9}
+The following statements about a ring $R$ are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is QF;
+  \item every projective left $R$-module is injective;
+  \item every injective left $R$-module is projective.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)$\Rightarrow$(b) and (a)$\Rightarrow$(c). These follow from
+Proposition~\ref{prop:31.1}.
+
+(b)$\Rightarrow$(a). Suppose that ${}_R R^{(A)}$ is injective for some
+infinite set $A$. Then, by (25.1) and the discussion preceding it, $R$ has
+the ascending and descending chain conditions on annihilator left and right
+ideals. By Lemma~\ref{lem:30.9}, every principal right ideal is an
+annihilator right ideal. Hence $R$ is left perfect by (28.4(e)). As in the
+proof of Theorem~\ref{thm:30.10}, $R$ is semi-primary.
+
+Let $e_1,\dots,e_n$ be a basic set of idempotents for $R$. Then
+$Re_1,\dots,Re_n$ are the injective envelopes of the $n$ distinct simple
+left $R$-modules, so ${}_R R$ is a cogenerator by (18.15). By (25.2),
+every left ideal is an annihilator left ideal. Thus the left self-injective
+ring $R$ is left noetherian, and Theorem~\ref{thm:30.10} shows that $R$ is
+QF.
+
+(c)$\Rightarrow$(a). Suppose that all injective left $R$-modules are
+projective. Then every injective module is isomorphic to a direct summand of
+a free module. It follows that every left $R$-module embeds in a direct sum
+of copies of $R$. Thus $R$ is left noetherian by (26.3). By considering
+projections on the terms of $R^{(A)}$, we see that each simple left
+$R$-module is isomorphic to a minimal left ideal.
+
+Any collection of pairwise non-isomorphic simple submodules of a module is
+independent. Since $R$ is left noetherian, it follows that $R$ has only
+finitely many isomorphism classes of simple modules. Let $T_1,\dots,T_n$
+represent these classes. By hypothesis, the pairwise non-isomorphic
+indecomposable injective modules $E(T_1),\dots,E(T_n)$ are projective.
+Their endomorphism rings are local by (25.4), so they are projective covers
+of the pairwise non-isomorphic simple modules by (17.20) and (17.18). Let
+\[
+  E=E(T_1)\oplus\cdots\oplus E(T_n).
+\]
+Then the projective module $E$ maps onto each of $T_1,\dots,T_n$, so $E$ is
+a generator by (17.10). Therefore $R\oplus R'=E^{(m)}$ by (17.6), and $R$
+is QF.
+\end{proof}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{exer:31.1}
+Prove that if $R$ is a left artinian QF-3 ring, then
+$\operatorname{Soc}(R_R)$ is a finite direct sum of simple modules.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:31.2}
+Let $C$ be a division subring of a division ring $D$ such that ${}_C D$
+has finite dimension and $D_C$ does not. Prove that the ring of matrices
+\[
+  \begin{bmatrix} D & 0 & 0 \\ D & C & 0 \\ D & D & D \end{bmatrix}
+\]
+is a left artinian QF-3 ring that is not right artinian.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:31.3}
+Show that the ring of matrices, over any division ring, of the form
+\[
+  \begin{bmatrix}
+    a & 0 & 0 & 0 \\
+    u & b & 0 & 0 \\
+    v & 0 & b & 0 \\
+    w & x & y & c
+  \end{bmatrix}
+\]
+is a QF-3 ring that is not QF-2.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:31.4}
+\begin{enumerate}[label=(\arabic*)]
+  \item Prove that if $R$ is a left or right artinian QF-3 ring and $e$ is
+        a primitive idempotent in $R$, then $Re$ is injective if and only
+        if $\operatorname{Soc} Re\le\operatorname{Soc}(R_R)$.
+  \item Prove Corollary~\ref{cor:31.8}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:31.5}
+A QF ring $R$ is called a \emph{Frobenius ring} when
+$\operatorname{Soc}(R_R)\cong R_R/J$. Prove:
+\begin{enumerate}[label=(\arabic*)]
+  \item an artinian ring $R$ is Frobenius if and only if
+        $\operatorname{Soc}(R_R)\cong R/J$ and
+        $\operatorname{Soc}({}_R R)\cong R/J$;
+  \item the basic ring of every QF ring is Frobenius;
+  \item if $R$ is a finite-dimensional algebra over a field $K$, the
+        following are equivalent:
+        \begin{enumerate}[label=(\alph*)]
+          \item $R$ is Frobenius;
+          \item there is an isomorphism
+                $\varphi\colon R_R\to\operatorname{Hom}_K(R_R,K)$;
+          \item there is a non-degenerate $R$-balanced $K$-bilinear map
+                $\theta\colon R\times R\to K$.
+        \end{enumerate}
+        [Hint for (c): try $\theta(r,s)=(\varphi(s))(r)$.]
+  \item ${}_R R\cong\operatorname{Hom}_K(R_R,K)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:31.6}
+A QF ring $R$ is called \emph{weakly symmetric} when
+$\operatorname{Soc} Re\cong Re/Je$ for all primitive idempotents $e\in R$.
+Prove that:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $R$ is artinian, then the following are equivalent:
+        \begin{enumerate}[label=(\alph*)]
+          \item $R$ is weakly symmetric;
+          \item $\operatorname{Soc} Re\cong Re/Je$ and
+                $\operatorname{Soc} eR\cong eR/eJ$ for all primitive
+                idempotents $e\in R$;
+          \item $\operatorname{Hom}_R(Re/Je,R)\cong eR/eJ$ and
+                $\operatorname{Hom}_R(eR/eJ,R)\cong Re/Je$ for all primitive
+                idempotents $e\in R$;
+        \end{enumerate}
+  \item the algebra of matrices, over a field $K$, of the form
+        \[
+          \begin{bmatrix}
+            a & y & 0 & 0 \\
+            0 & b & 0 & 0 \\
+            0 & 0 & b & x \\
+            0 & 0 & 0 & a
+          \end{bmatrix}
+        \]
+        is Frobenius but not weakly symmetric.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:31.7}
+A finite-dimensional algebra $R$ over a field $K$ is a \emph{symmetric
+algebra} when there is a bimodule isomorphism
+$\varphi\colon {}_R R_R\to\operatorname{Hom}_K(R,K)$. Prove that:
+\begin{enumerate}[label=(\arabic*)]
+  \item the following are equivalent:
+        \begin{enumerate}[label=(\alph*)]
+          \item $R$ is a symmetric algebra;
+          \item the functors $\operatorname{Hom}_R(-,R)$ and
+                $\operatorname{Hom}_K(-,K)\colon R\text{-}\mathbf{mod}\to
+                \mathbf{mod}\text{-}R$ are isomorphic;
+          \item there is a non-degenerate $R$-balanced symmetric
+                $K$-bilinear map $\theta\colon R\times R\to K$, with
+                $\theta(r,s)=\theta(s,r)$;
+        \end{enumerate}
+  \item if $G$ is a finite group, then the group algebra $KG$ is symmetric
+        via
+        \[
+          \theta\Bigl(\sum_{g\in G}a_g g,\;\sum_{g\in G}b_g g\Bigr)
+          =\sum_{g\in G}a_gb_{g^{-1}}.
+        \]
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:31.8}
+Let $R$ be a two-sided QF-3 ring with no chain conditions. Let
+$Re=Re_1\oplus\cdots\oplus Re_m$ and $fR=f_1R\oplus\cdots\oplus f_kR$ be
+its minimal faithful modules as in Lemma~\ref{lem:31.5}. Prove that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $k=m$ and the $f_1,\dots,f_m$ can be renumbered so that
+        $\operatorname{Soc} Re_i\cong Rf_i/Jf_i$ and
+        $\operatorname{Soc} f_iR\cong e_iR/e_iJ$.
+  \item ${}_{fRf}fRe_{eRe}$ defines a Morita duality such that $Re$ and
+        $fR$ are reflexive.
+\end{enumerate}
+[Hint for (1): $Je_i$ is maximal by (25.4) and (17.20).]
+\end{exercise}
+
+\begin{exercise}
+\label{exer:31.9}
+Suppose that $R$ is a left artinian ring and $0\ne f=f^2\in R$. Let
+$E=E(Rf/J(R))$. Prove:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\ell_{fRf}(E)=0$ and $r_E(fR)=0$;
+  \item ${}_{fRf}fE$ is a cogenerator;
+  \item let $\mathcal{D}(E)$ denote the full subcategory of
+        ${}_R\mathbf{Mod}$ whose objects are the modules $M$ for which
+        there are sets $X,Y$ and an exact sequence
+        \[
+          0\longrightarrow M\longrightarrow E^{(X)}
+          \longrightarrow E^{(Y)}.
+        \]
+        Prove that, for $H=\operatorname{Hom}_{fRf}(fR,-)$ and
+        $T=fR\otimes_R-$, the functors
+        \[
+          T\colon\mathcal{D}(E)\to {}_{fRf}\mathbf{Mod},
+          \qquad
+          H\colon{}_{fRf}\mathbf{Mod}\to\mathcal{D}(E)
+        \]
+        define an equivalence of categories. That is,
+        $T\circ H\cong 1$ and $H\circ T\cong 1$. (Compare
+        Exercise~(20.18).)
+\end{enumerate}
+[Hint: the first isomorphism follows from (20.11); the second uses (31.2)
+and the five lemma.]
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}
+  \item \ref{exer:31.1}. Let $S=\operatorname{Soc}(R_R)$. Since $R$ is left
+        artinian, $S$ is a finite direct sum of simple right modules; the
+        statement asks that the socle of a left artinian QF-3 ring be
+        finitely generated as a right module. Choose a minimal faithful
+        right ideal $fR$ as in Theorem~\ref{thm:31.6}. Every simple right
+        module embeds in $R$, and its injective envelope is a direct summand
+        of $fR$. Hence only finitely many simple right modules occur in
+        $S$, and each occurs with finite multiplicity because $S$ is
+        contained in $R$. This gives the claim.
+  \item \ref{exer:31.2}. The ring is the triangular matrix ring of the
+        bimodules ${}_D D_C$ and ${}_D D_D$. Its left regular module has
+        finite length because ${}_D D$ and ${}_C D$ are finite
+        dimensional. On the right, the module $D_C$ is not artinian, so
+        $R$ is not right artinian. The idempotent at the $(2,2)$ entry
+        gives a minimal faithful left module, so the ring is left QF-3.
+  \item \ref{exer:31.3}. Take the four primitive diagonal idempotents. The
+        right module at the third entry has socle of length two, so the
+        ring is not QF-2. The first three entries form a minimal faithful
+        left module, so the ring is QF-3.
+  \item \ref{exer:31.4}. (1) If $Re$ is injective, then its socle is the
+        socle of an injective summand of $R$, hence lies in
+        $\operatorname{Soc}(R_R)$. Conversely, if $\operatorname{Soc} Re$
+        lies in $\operatorname{Soc}(R_R)$, then the simple module
+        $\operatorname{Soc} Re$ is a summand of the socle of $R$. The
+        QF-3 condition supplies the matching primitive idempotent $f$, and
+        Theorem~\ref{thm:31.3} shows that $Re$ is injective. (2) Use
+        Theorem~\ref{thm:31.7} and Corollary~\ref{cor:31.4}.
+  \item \ref{exer:31.5}. (1) A QF ring is left and right artinian and
+        self-injective, so its socles are simple up to multiplicity. The
+        Frobenius condition identifies the socle of $R_R$ with the top
+        $R/J$; the two-sided statement follows from the Nakayama
+        permutation. (2) Passing to the basic ring replaces each matrix
+        block by one copy of its division ring and preserves the socle
+        condition. (3) The isomorphism in (b) is the Frobenius form
+        $\varphi$; it gives the balanced bilinear map in (c) by
+        $\theta(r,s)=\varphi(s)(r)$. Conversely, a non-degenerate balanced
+        form determines an isomorphism of $R$-modules
+        $R_R\to\operatorname{Hom}_K(R_R,K)$. (4) This is the dual
+        statement of (b) when the form is on the left.
+  \item \ref{exer:31.6}. (1) The equivalence of (a) and (b) follows from
+        the definition of the socle and the primitive idempotent
+        decomposition. Part (c) is the dual description of the same
+        conditions: a homomorphism from $Re/Je$ to $R$ is determined by
+        the image of a minimal left ideal and lands in the right socle.
+        (2) The matrix ring is Frobenius because its socle is generated by
+        the matrix unit at the $(4,1)$ entry. It is not weakly symmetric
+        because the two middle primitive idempotents have non-isomorphic
+        left and right socles.
+  \item \ref{exer:31.7}. (1) The bimodule isomorphism of (a) identifies
+        $\operatorname{Hom}_R(-,R)$ with $\operatorname{Hom}_K(-,K)$
+        because $R$ is finite dimensional over $K$. A symmetric form
+        gives the same isomorphism in the opposite direction. (2) For a
+        finite group $G$, the formula defines a non-degenerate symmetric
+        $KG$-balanced form: the basis elements of $G$ are orthogonal with
+        respect to $\theta$, and $\theta(g,h)=\theta(h,g)$ because
+        $g^{-1}=h$ exactly when $h^{-1}=g$.
+  \item \ref{exer:31.8}. (1) The minimal faithful left module is a sum of
+        injective envelopes of simple modules, one for each simple class.
+        The right minimal faithful module is a sum of projective covers of
+        the same simple classes. Hence the two sums have the same number
+        of summands. Theorem~\ref{thm:31.3} matches the summands and gives
+        the stated socle isomorphisms. (2) The double annihilator
+        identities of Theorem~\ref{thm:30.4}(g) follow from the pairing
+        between $fR$ and $Re$. They give a duality on the reflexive
+        modules, and $Re$, $fR$ are reflexive by construction.
+  \item \ref{exer:31.9}. (1) Apply Lemma~\ref{lem:31.2} to $E$ and the
+        idempotent $f$, and use that $E$ is injective. (2) The module
+        $fE$ is injective over $fRf$ and contains every simple
+        $fRf$-module, so it is a cogenerator. (3) The adjunction of
+        Lemma~\ref{lem:31.2} identifies the two functors on the stated
+        subcategory. On projective presentations the natural map is an
+        isomorphism, and the five lemma extends this to all objects of
+        $\mathcal{D}(E)$.
+\end{itemize}
+
+\section{Serial rings}
+\label{sec:32}
+
+Serial rings give a detailed picture of the relation between the structure
+of a ring and its module categories. They were among the first examples of
+rings of finite module type. Nakayama introduced them around 1940, and they
+became central to the representation theory of artinian rings and
+finite-dimensional algebras. We follow Anderson and Fuller
+\cite[Chapter 8]{modules}.
+
+\subsection*{Loewy series and uniserial modules}
+
+Let $R$ be a semi-primary ring, and let $M\ne0$ be a left $R$-module. The
+module $M$ is annihilated by some power of $J=J(R)$. Let $\ell$ be the
+smallest positive integer with $J^\ell M=0$. Then $\ell$ is the
+\emph{Loewy length} of $M$, written $L(M)=\ell$. We put $L(0)=0$.
+
+For example, let $R=\mathbb{Z}/p^n\mathbb{Z}$ for a prime $p$. This is a
+local artinian ring with radical $J=pR$. The only simple module is
+$\mathbb{Z}/p\mathbb{Z}$. For $M=R$ we have $J^kM=p^kR/p^nR$, and
+$J^nM=0$. Thus $L(R)=n$. Every submodule of $M=R$ is a power of $J$, so the
+submodules form a chain. This is the basic example of a uniserial module.
+
+\begin{definition}[Loewy series]
+\label{def:32.1}
+Let $R$ be a semi-primary ring and let $M\ne0$ be a left $R$-module with
+$L(M)=\ell$. The \emph{upper Loewy series} or \emph{radical series} of $M$
+is
+\[
+  M>JM>\cdots>J^\ell M=0.
+\]
+The \emph{lower Loewy series} of $M$ is
+\[
+  0<r_M(J)<\cdots<r_M(J^\ell)=M.
+\]
+With $J^0=R$, the module $J^{k-1}M/J^kM$ is the \emph{$k$-th upper Loewy
+factor} of $M$. The module $r_M(J^k)/r_M(J^{k-1})$ is the \emph{$k$-th
+lower Loewy factor} of $M$. All these notions have analogues for right
+modules. We often write
+\[
+  \operatorname{Soc}^k M=r_M(J^k)
+\]
+and call the lower Loewy series the \emph{socle series}. Each factor is
+semisimple and nonzero, unless $M=0$. Also
+\[
+  r_M(J^k)/r_M(J^{k-1})
+  =\operatorname{Soc}\bigl(M/r_M(J^{k-1})\bigr)
+  \qquad (k=1,\dots,\ell).
+\]
+\end{definition}
+
+\begin{definition}[Uniserial module]
+\label{def:32.2}
+A module $M$ is \emph{uniserial} when its lattice of submodules is a finite
+chain. Equivalently, any two submodules of $M$ are comparable.
+\end{definition}
+
+Thus simple modules and $\mathbb{Z}/p^n\mathbb{Z}$ for a prime $p$ are
+uniserial modules.
+
+\begin{lemma}
+\label{lem:32.1}
+Let $R$ be a semi-primary ring and let $M\ne0$ be a left $R$-module. The
+following statements are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $M$ is uniserial;
+  \item $M$ has a unique composition series;
+  \item the upper Loewy series
+        \[
+          M>JM>\cdots>J^\ell M=0
+        \]
+        is a composition series for $M$;
+  \item the lower Loewy series
+        \[
+          0<\operatorname{Soc} M<\operatorname{Soc}^2M
+          <\cdots<\operatorname{Soc}^\ell M=M
+        \]
+        is a composition series for $M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a)$\Leftrightarrow$(b). A finite chain of submodules from $0$ to $M$ is a
+composition series exactly when every step is simple. If the lattice is a
+chain, the simple factors occur only once, so the series is unique.
+Conversely, a unique composition series must contain every submodule.
+
+(a)$\Rightarrow$(c) and (a)$\Rightarrow$(d). Suppose that a Loewy factor of
+$M$ is not simple. Then that factor is a semisimple module with two
+independent simple summands. Their inverse images in $M$ are incomparable
+submodules. This contradicts the fact that $M$ is uniserial.
+
+(d)$\Rightarrow$(a). Let $L\le M$, and choose $k$ maximal with
+$\operatorname{Soc}^kM\le L$. Then
+$L\cap\operatorname{Soc}^{k+1}M<\operatorname{Soc}^{k+1}M$. By hypothesis,
+the lower series is a composition series, so
+\[
+  L\cap\operatorname{Soc}^{k+1}M=\operatorname{Soc}^kM.
+\]
+Thus
+\[
+  (L/\operatorname{Soc}^kM)\cap
+  \operatorname{Soc}(M/\operatorname{Soc}^kM)=0.
+\]
+The socle of every $R$-module is essential. Hence
+$L/\operatorname{Soc}^kM=0$, that is, $L=\operatorname{Soc}^kM$. Therefore
+every submodule of $M$ is a term of the lower Loewy series, and (a) follows.
+
+(c)$\Rightarrow$(a). Let $L\le M$. Choose the least $k$ with $J^kM\le L$.
+If $k=0$, then $L=M$. Suppose $k\ge1$ and $L\ne J^kM$. Then
+$J^{k-1}M\not\le L$, and the image of $L$ in the simple module
+$J^{k-1}M/J^kM$ is nonzero. Choose $x\in L$ whose image is nonzero. Then
+$Rx+J^kM=J^{k-1}M$. The module $J^{k-1}M$ is finitely generated, and
+$J^kM=J(J^{k-1}M)$ is superfluous in $J^{k-1}M$ by Nakayama's lemma. Hence
+$Rx=J^{k-1}M\le L$, which contradicts the choice of $k$. Therefore
+$L=J^kM$. So every submodule of $M$ is a term of the upper series, and $M$
+is uniserial.
+\end{proof}
+
+\subsection*{Serial rings characterized}
+
+Let $D$ be a division ring and let $n\ge1$. The ring
+$\mathbb{UTM}_n(D)$ of $n\times n$ upper triangular matrices over $D$ is a
+concrete example of a serial ring. Its left regular module decomposes into
+the indecomposable projectives $Re_1,\dots,Re_n$, and each $Re_i$ is
+uniserial. Its admissible sequence is $1,2,\dots,n$; we describe this
+sequence below. The path algebra of a linearly oriented quiver gives another
+example.
+
+An artinian ring is a \emph{left} (or \emph{right}) \emph{serial ring} when
+each of its left (or right) indecomposable projective modules is uniserial.
+Thus $R$ is a (two-sided) \emph{serial ring} if and only if $R$ is
+semi-primary and ${}_R R$ and $R_R$ are direct sums of uniserial modules.
+
+\begin{theorem}
+\label{thm:32.2}
+The following statements about a left artinian ring $R$ with $J=J(R)$ are
+equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is a serial ring;
+  \item every factor ring of $R$ is QF-2;
+  \item every factor ring of $R$ is QF-3;
+  \item $R/J^2$ is serial.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)$\Rightarrow$(b). Let $I$ be a two-sided ideal of $R$ and let
+$e_1,\dots,e_n$ be a complete orthogonal set of idempotents in $R$. Then
+\[
+  R/I\cong Re_1/Ie_1\oplus\cdots\oplus Re_n/Ie_n.
+\]
+Each quotient $Re_i/Ie_i$ is a quotient of the uniserial module $Re_i$,
+hence is uniserial. Similarly, $R/I$ is a direct sum of quotients of the
+uniserial right modules $e_iR$. Thus $R/I$ is serial. In particular, $R/I$
+is QF-2, because the socle of a uniserial projective is simple.
+
+(b)$\Rightarrow$(c). This follows from Theorem~\ref{thm:31.7}.
+
+(c)$\Rightarrow$(d). Apply (c) to the ideal $J^2$. Thus we may assume that
+$J^2=0$ and that $R$ is QF-3. Let $f$ be a primitive idempotent in $R$ with
+$fJ\ne0$. Then $J\subseteq\operatorname{Soc}({}_R R)$, because $J^2=0$. The
+module $Rf/Jf$ is simple. Choose $a\in J$ with $fa\ne0$. The map
+$Rf\to J$, $rf\mapsto rfa$, is nonzero and kills $Jf$. Hence it induces an
+injection
+\[
+  Rf/Jf\longrightarrow J.
+\]
+Thus $Rf/Jf$ is isomorphic to a minimal left ideal. By
+Theorem~\ref{thm:31.6}, the module $fR$ is injective. Hence
+$fJ=\operatorname{Soc} fR$ is simple. This proves that $R$ is right serial.
+The same argument on the left shows that $R$ is left serial.
+
+(d)$\Rightarrow$(a). Assume that $R/J^2$ is serial. We prove by induction on
+$k\ge1$ that $J^ke_i/J^{k+1}e_i$ is simple. Since $R$ is semiperfect, $J^ke_i$ has a projective cover
+$Re_j\to J^ke_i\to0$. Then
+\[
+  Je_j/J^2e_j\cong J^{k+1}e_i/J^{k+2}e_i
+\]
+unless the latter is zero. Iterating this relation shows that each successive
+quotient is simple. Thus every $Re_i$ is uniserial, and $R$ is serial.
+\end{proof}
+
+The next result describes serial rings by their left modules and
+describes those modules.
+
+\begin{theorem}
+\label{thm:32.3}
+If $R$ is a left artinian ring, then the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is a serial ring;
+  \item every left $R$-module is a direct sum of uniserial modules;
+  \item every finitely generated indecomposable left $R$-module is
+        uniserial;
+  \item the projective cover and the injective envelope of every simple left
+        $R$-module are uniserial.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)$\Rightarrow$(b). Let $J=J(R)$ and $\ell=L(R)$. Then $J^\ell=0$ and
+$J^{\ell-1}\ne0$. If $e$ is a primitive idempotent in $R$ with
+$J^{\ell-1}e\ne0$, then $Re$ is injective by Theorem~\ref{thm:31.6}
+(applied to the QF-3 property of serial rings). Let $M$ be a left
+$R$-module. Let $\mathcal{B}$ be the set of submodules $Rex$ such that $e$
+is a primitive idempotent in $R$, $x\in M$, and $J^{\ell-1}ex\ne0$. Let $E$
+be the sum of a maximal independent subset of $\mathcal{B}$. This sum is
+direct. Each summand $Rex$ is isomorphic to $Re$ by multiplication by $x$,
+because $Re$ is uniserial and $J^{\ell-1}ex\ne0$. Hence $E$ is injective.
+Since $E$ is a direct summand of $M$, we have $M=E\oplus M'$.
+
+By maximality, $J^{\ell-1}M'=0$. Otherwise, some submodule $Rex$ in
+$\mathcal{B}$ would lie in $M'$. Thus $M'$ is a module over the quotient
+ring $R/J^{\ell-1}$. Induction on $L(R)$ shows that $M'$ is a direct sum of
+uniserial modules. Therefore $M$ is a direct sum of uniserial modules.
+
+(b)$\Rightarrow$(c). This is clear, because an indecomposable direct sum of
+uniserial modules has exactly one summand.
+
+(c)$\Rightarrow$(d). Suppose that $\operatorname{Soc}^kE/
+\operatorname{Soc}^{k-1}E$ is not simple for some $k$. Then $E$ contains a
+finitely generated submodule that is not uniserial. On the other hand, every
+submodule of the injective envelope of a simple module is indecomposable.
+This contradicts (c).
+
+(d)$\Rightarrow$(a). By Exercise~\ref{exer:30.3}, if $S$ is a simple left
+$R$-module with $E=E(S)$, then $JS=0$. Hence the injective envelope of $S$
+over $R/J^2$ is $r_E(J^2)=\operatorname{Soc}^2E$. Also the projective
+modules over $R/J^2$ are quotients of those over $R$. Thus
+Theorem~\ref{thm:32.2}(d) lets us reduce to the case $J^2=0$.
+
+Let $f$ be a primitive idempotent in $R$. If $fJ=0$, then $fR$ is simple
+and hence uniserial. Suppose that $fJ\ne0$. Then $J$ contains a copy of
+$Rf/Jf$, so there is a nonzero map from $J$ to $E=E(Rf/Jf)$. By (18.3),
+this map is multiplication by an element of $E$. Thus $JE\ne0$, and
+$c(E)=2$. If $E/JE\cong Re/Je$, then $E\cong Re$. By
+Theorem~\ref{thm:31.3}, $fR$ is injective with
+$\operatorname{Soc} fR=fJ\cong eR/eJ$, and $fR$ is uniserial. This proves
+that $R$ is serial.
+\end{proof}
+
+\subsection*{The Kupisch series}
+
+Let $R$ be a serial ring with basic set of primitive idempotents
+$e_1,\dots,e_n$ and radical $J=J(R)$. For $i=1,\dots,n$ put
+\[
+  S_i=Re_i/Je_i \qquad\text{and}\qquad T_i=e_iR/e_iJ.
+\]
+Then $S_1,\dots,S_n$ and $T_1,\dots,T_n$ are complete irredundant sets of
+simple left and right $R$-modules. The \emph{right quiver} $Q(R)$ of $R$ is
+the directed graph with vertex set $\{e_1,\dots,e_n\}$. There is an arrow
+$e_i\to e_j$ if and only if $e_iJe_j\not\subseteq J^2$. Equivalently,
+\[
+\begin{aligned}
+  e_i\to e_j\text{ in }Q(R)
+  &\iff Je_j/J^2e_j\cong S_i\\
+  &\iff e_iJ/e_iJ^2\cong T_j\\
+  &\iff Re_i\to Je_j\to0\text{ is a projective cover}\\
+  &\iff e_jR\to e_iJ\to0\text{ is a projective cover}.
+\end{aligned}
+\]
+By (27.18), $R$ is indecomposable if and only if $Q(R)$ is connected after we ignore the directions of the arrows. Since $R$ is serial, the modules $Je_j$ and $e_iJ$ have
+unique projective covers of the form $Re_i$ and $e_jR$. Hence in $Q(R)$ the
+in-valence and out-valence of every vertex are at most one. Thus neither
+configuration $e_i\to e_j\leftarrow e_k$ nor
+$e_i\leftarrow e_j\to e_k$ can occur. If $R$ is also indecomposable, then
+$Q(R)$ is connected, so it is either a single directed path of length $n$
+or a single directed cycle of length $n$.
+
+\begin{theorem}
+\label{thm:32.4}
+If $R$ is an indecomposable serial ring with $J=J(R)$, then a basic set of
+idempotents can be numbered so that the quiver $Q(R)$ of $R$ is either
+\[
+\begin{tikzcd}[column sep=large]
+  e_1 \arrow[r] & e_2 \arrow[r] & \cdots \arrow[r] & e_n
+\end{tikzcd}
+\]
+or
+\[
+\begin{tikzcd}[column sep=large]
+  e_1 \arrow[r] & e_2 \arrow[r] & \cdots \arrow[r] & e_n
+  \arrow[lll, bend left=35]
+\end{tikzcd}
+\]
+so that there are projective covers
+\[
+  Re_{i-1}\longrightarrow Je_i\longrightarrow0 \qquad (i=2,\dots,n)
+\]
+and
+\[
+  Re_n\longrightarrow Je_1\longrightarrow0
+\]
+if $Je_1\ne0$.
+\end{theorem}
+
+\begin{proof}
+Let $e_1,\dots,e_n$ be a basic set of primitive idempotents. Since $R$ is
+serial, each $Je_i$ is uniserial and has a projective cover of the form
+$Re_j\to Je_i$. The quiver description above shows that every vertex has
+in-valence and out-valence at most one. Since $R$ is indecomposable, the
+graph is connected. Hence it is a directed path or a directed cycle. We
+number the idempotents along the path or cycle. The projective covers are
+exactly the arrows of the quiver, which gives the displayed covers.
+\end{proof}
+
+The list of indecomposable projective modules $Re_1,\dots,Re_n$ of
+Theorem~\ref{thm:32.4} is called the \emph{Kupisch series} for $R$. It is
+unique up to cyclic permutation when $Je_1\ne0$. If $c_i=c(Re_i)$, then
+\[
+  Je_i\cong Re_{i-1}/J^{c_{i-1}}e_{i-1} \qquad (i=2,\dots,n)
+\]
+and
+\[
+  Je_1\cong Re_n/J^{c_n}e_n
+\]
+if $Je_1\ne0$. Hence
+\[
+  2\le c_i\le c_{i-1}+1 \quad (i=2,\dots,n),
+  \qquad\text{and}\qquad
+  c_1\le c_n+1.
+\]
+The sequence $c_1,\dots,c_n$ is the \emph{admissible sequence} for $R$.
+Any sequence satisfying these inequalities is called an \emph{admissible
+sequence}. All such sequences occur, as we explain below.
+
+In what follows, if $k\in\mathbb{Z}$, we write $[k]$ for the least positive
+residue of $k$ modulo $n$.
+
+\begin{lemma}
+\label{lem:32.5}
+Let $R$ be an indecomposable serial ring with Kupisch series
+$Re_1,\dots,Re_n$ and $J=J(R)$. Then there exist elements
+\[
+  a_{i-1}\in e_{i-1}Je_i \quad (i=2,\dots,n)
+  \qquad\text{and}\qquad
+  a_n\in e_nJe_1
+\]
+such that, for every $k>0$ and every $i\in\{1,\dots,n\}$,
+\[
+  J^ke_i=Ra_{[i-k]}\cdots a_{[i-2]}a_{[i-1]}
+  \qquad\text{and}\qquad
+  e_iJ^k=a_i a_{[i+1]}\cdots a_{[i+k-1]}R.
+\]
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:32.4}, there are projective covers
+\[
+  Re_{i-1}\longrightarrow Je_i\longrightarrow0 \quad (i=2,\dots,n)
+  \qquad\text{and}\qquad
+  Re_n\longrightarrow Je_1\longrightarrow0
+\]
+if $Je_1\ne0$. Let $a_{i-1}$ be the image of $e_{i-1}$ under the first
+cover, and let $a_n$ be the image of $e_n$ under the second cover. Then
+\[
+  a_{i-1}\in e_{i-1}Je_i\setminus J^2
+  \qquad (i=2,\dots,n),
+\]
+and $a_n\in e_nJe_1\setminus J^2$ if $Je_1\ne0$, while $a_n=0$ if
+$Je_1=0$. The conclusion holds for $k=1$. Suppose it holds for $k-1$. Then
+\[
+\begin{aligned}
+  J^ke_i&=J^{k-1}J e_i
+        =J^{k-1}Ra_{[i-1]}\\
+        &=\Bigl(\sum_{j=1}^n j^{k-1}e_j\Bigr)a_{[i-1]}
+        =J^{k-1}e_{[i-1]}a_{[i-1]}\\
+        &=Ra_{[i-k]}\cdots a_{[i-2]}a_{[i-1]}.
+\end{aligned}
+\]
+The proof for $e_iJ^k$ is similar.
+\end{proof}
+
+From Lemma~\ref{lem:32.5} we see that if $c_i=c(Re_i)$, then
+\[
+  J^ke_i\cong Re_{[i-k]}/J^{c_{[i-k]}-k}e_{[i-k]}
+\]
+whenever $J^ke_i\ne0$. The composition factors of $Re_i$, from the top, are
+\[
+  S_i,S_{[i-1]},S_{[i-2]},\dots,S_{[i-c_i+1]}.
+\]
+Similarly, if $d_i=c(e_iR)$, then
+\[
+  e_iJ^k=e_{[i+k]}R/e_{[i+k]}J^{d_{[i+k]}-k}
+\]
+when $e_iJ^k\ne0$, and the composition factors of $e_iR$, from the top,
+are
+\[
+  T_i,T_{[i+1]},T_{[i+2]},\dots,T_{[i+d_i-1]}.
+\]
+
+For example, if the admissible sequence is $c_1=4$, $c_2=5$, $c_3=5$,
+then the structures of $Re_1,Re_2,Re_3$ and $e_1R,e_2R,e_3R$ are shown by
+the following diagrams. The entries are the composition factors, from the
+top to the bottom.
+\[
+\begin{tikzcd}[row sep=1pt, column sep=1.4em]
+  1 \arrow[d] & 2 \arrow[d] & 3 \arrow[d] & \qquad &
+  1 \arrow[d] & 2 \arrow[d] & 3 \arrow[d] \\
+  3 \arrow[d] & 1 \arrow[d] & 2 \arrow[d] & &
+  2 \arrow[d] & 3 \arrow[d] & 1 \arrow[d] \\
+  2 \arrow[d] & 3 \arrow[d] & 1 \arrow[d] & &
+  3 \arrow[d] & 1 \arrow[d] & 2 \arrow[d] \\
+  1 & 2 \arrow[d] & 3 \arrow[d] & &
+  1 \arrow[d] & 2 \arrow[d] & 3 \\
+  & 1 & 2 & & 2 & 3 &
+\end{tikzcd}
+\]
+
+\subsection*{Injective modules}
+
+We can now identify the indecomposable injective modules over a serial ring
+$R$, and hence all injective modules. Every serial ring is QF-3; this
+follows from Theorem~\ref{thm:32.2} and Theorem~\ref{thm:31.7}. Thus the
+description also identifies the minimal faithful modules.
+
+Let $R$ be a serial ring with Kupisch series $Re_1,\dots,Re_n$ and
+admissible sequence $c_1,\dots,c_n$. Put $S_i=Re_i/Je_i$. Let ${}_R M$ be
+indecomposable. By Theorem~\ref{thm:32.3}, $M$ is uniserial, so it has a
+projective cover $Re_i\to M\to0$ for some unique $i$. If $c(M)=m$, then
+$m\le c_i$ and
+\[
+  M\cong Re_i/J^me_i.
+\]
+The composition factors of $M$, from the top, are
+\[
+  M/JM\cong S_i,\;S_{[i-1]},\dots,S_{[i-m+1]}\cong\operatorname{Soc}M.
+\]
+Reading this in the other direction, if $\operatorname{Soc}M\cong S_k$,
+then the composition factors of $M$, from the bottom, are
+\[
+  \operatorname{Soc}M\cong S_k,\;S_{[k+1]},\dots,S_{[k+m-1]}\cong M/JM.
+\]
+Hence
+\[
+  M\cong Re_{[k+m-1]}/J^me_{[k+m-1]}.
+\]
+In other words, an indecomposable module is determined up to isomorphism by
+its length and its socle. Since $Re_i\to Je_{[i+1]}\to0$ is a projective
+cover, $c_{[i+1]}>m$ if and only if
+\[
+  M\cong Re_i/J^me_i
+  \cong Je_{[i+1]}/J^{m+1}e_{[i+1]},
+\]
+and then there is a proper embedding of $M$ into
+$Re_{[i+1]}/J^{m+1}e_{[i+1]}$.
+
+Now let ${}_R E$ be an indecomposable injective module with
+$\operatorname{Soc}E\cong S_j$, so
+\[
+  E=E(Re_j/Je_j).
+\]
+Every left $R$-module $M$ with $\operatorname{Soc}M\cong S_j$ embeds in
+$E$. Therefore $E$ is the unique uniserial module of maximal length with
+socle $S_j$. These observations give the following theorem.
+
+\begin{theorem}
+\label{thm:32.6}
+Let $R$ be an indecomposable serial ring with Kupisch series
+$Re_1,\dots,Re_n$ and admissible sequence $c_1,\dots,c_n$. For
+$1\le i\le n$ and $1\le m\le c_i$, the indecomposable module
+$Re_i/J^me_i$ is injective if and only if
+\[
+  c_{[i+1]}\le m\le c_i.
+\]
+In particular, $Re_i$ is injective if and only if $c_{[i+1]}\le c_i$.
+\end{theorem}
+
+\begin{proof}
+Let $M=Re_i/J^me_i$. Its socle is $S_{[i-m+1]}$. The injective envelope of
+this simple module is the unique uniserial module of maximal length with
+that socle. The preceding description shows that a proper embedding of $M$
+into a longer uniserial module with the same socle exists exactly when
+$c_{[i+1]}>m$. Hence $M$ is injective exactly when $c_{[i+1]}\le m$. Since
+$m\le c_i$ is assumed, this gives the criterion. Taking $m=c_i$ gives the
+last statement.
+\end{proof}
+
+The last statement means that the modules $Re_i$ with
+$c_{[i+1]}\le c_i$ are the indecomposable projective injective modules.
+Since serial rings are QF-3, Theorem~\ref{thm:31.6} identifies their
+minimal faithful modules as follows.
+
+\begin{corollary}
+\label{cor:32.7}
+Let $R$ be an indecomposable serial ring with Kupisch series
+$Re_1,\dots,Re_n$ and admissible sequence $c_1,\dots,c_n$. Then
+\[
+  \bigoplus_{c_{[i+1]}\le c_i}Re_i
+\]
+is the minimal faithful left $R$-module.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:31.6}, a minimal faithful left module is a direct sum
+of injective envelopes of simple modules, one from each isomorphism class.
+For a serial ring, these injective envelopes are the modules
+$Re_i/J^me_i$ that are injective. Theorem~\ref{thm:32.6} gives the
+criterion $c_{[i+1]}\le c_i$ for the indecomposable projectives $Re_i$.
+Their tops are the distinct simple modules $S_i$, so the direct sum over
+all such $i$ is minimal faithful.
+\end{proof}
+
+\subsection*{The case $c_1=1$}
+
+The case $c_1=1$ of an indecomposable serial ring is special. In this case
+the quiver $Q(R)$ is a directed path
+\[
+\begin{tikzcd}[column sep=large]
+  e_1 \arrow[r] & e_2 \arrow[r] & \cdots \arrow[r] & e_n.
+\end{tikzcd}
+\]
+These rings turn out to be factor rings of rings of upper triangular
+matrices. Let $D$ be a division ring and let
+$R=\mathbb{UTM}_n(D)$ be the upper triangular matrix ring over $D$. This is
+an indecomposable serial ring with Kupisch series $Re_1,\dots,Re_n$. Here
+$e_i$ is the matrix whose only nonzero entry is $1$ in the $(i,i)$
+position. The admissible sequence is $c_1=1$, $c_2=2$, $\dots$, $c_n=n$.
+In this case $Re_1$ is simple, and
+\[
+  \operatorname{Soc}Re_2\cong\cdots\cong\operatorname{Soc}Re_n\cong Re_1.
+\]
+Hence
+\[
+  \operatorname{Soc}({}_R R)\cong
+  \bigoplus_{i=1}^n\operatorname{Soc}(Re_i)\cong(Re_1)^n
+\]
+is projective. We now prove the converse.
+
+\begin{theorem}
+\label{thm:32.8}
+Let $R$ be a basic indecomposable serial ring with Kupisch series
+$Re_1,\dots,Re_n$. If $Re_1$ is simple, then $R$ is isomorphic to a factor
+ring of the $n\times n$ upper triangular matrix ring
+$\mathbb{UTM}_n(D)$ over a division ring $D$. Moreover, if
+$\operatorname{Soc}({}_R R)$ is projective, then
+$R\cong\mathbb{UTM}_n(D)$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $c_1=1$. Then $c_k\le k$ for $k=1,2,\dots,n$. By
+Lemma~\ref{lem:32.5}, the only composition factors of $Re_j$ are the first
+$c_j$ terms of the list $S_j,S_{j-1},\dots,S_1$. Here $S_i=Re_i/Je_i$. It
+follows that for all $i$ and $j$, either $j-c_j<i\le j$ and
+\[
+  e_iRe_j\cong e_iS_j
+\]
+is simple over $e_iRe_i$, or $e_iRe_j=0$. Similarly, $e_iRe_j$ is simple
+or zero over $e_jRe_j$.
+
+Let $a_1,\dots,a_n$ be the elements of Lemma~\ref{lem:32.5}. Set
+\[
+  e_{ij}=
+  \begin{cases}
+    e_i, & i=j,\\
+    a_i\cdots a_{j-1}=e_ia_i\cdots a_{j-1}e_j, & 1\le i<j\le n.
+  \end{cases}
+\]
+Then the rings $e_iRe_i$ are division rings, and
+\[
+  e_iRe_j=e_iRe_ie_{ij}=e_{ij}e_jRe_j
+  \qquad (1\le i\le j\le n).
+\]
+Hence there are division ring isomorphisms
+\[
+  \sigma_i\colon e_{i-1}Re_{i-1}\longrightarrow e_iRe_i
+  \qquad (i=2,\dots,n)
+\]
+such that
+\[
+  d_{i-1}a_{i-1}=a_{i-1}\sigma_i(d_{i-1})
+  \qquad (d_{i-1}\in e_{i-1}Re_{i-1}),
+\]
+and
+\[
+  Re_j=\bigoplus_{i=1}^j e_iRe_j
+      =\bigoplus_{i=1}^j e_iRe_ie_{ij}.
+\]
+Put $\sigma_1=1_{e_1Re_1}$ and
+\[
+  \delta_i=\sigma_i\circ\cdots\circ\sigma_1\colon e_1Re_1\to e_iRe_i
+  \qquad (i=1,\dots,n).
+\]
+Let
+\[
+  D=\{\delta_1(x)+\cdots+\delta_n(x)\mid x\in e_1Re_1\}.
+\]
+Then $D$ is a division ring,
+\[
+  R=\sum_{i\le j}De_{ij},
+\]
+and, for $d=\sum_{i=1}^n\delta_i(x)$ and $i=2,\dots,n$,
+\[
+  da_{i-1}=\delta_{i-1}(x)a_{i-1}
+  =a_{i-1}\delta_i(x)=a_{i-1}d.
+\]
+Thus $de_{ij}=e_{ij}d$ for all $d\in D$ and all $1\le i\le j\le n$. It
+follows that the surjective map
+\[
+  \mathbb{UTM}_n(D)\longrightarrow R, \qquad
+  [d_{ij}]\longmapsto\sum_{i\le j}d_{ij}e_{ij},
+\]
+is a ring homomorphism. This proves the first statement.
+
+For the last statement, note that the map above is a $D$-vector space map.
+If $\operatorname{Soc}({}_R R)$ is projective, then the socle is a direct
+sum of copies of the simple module $Re_1$. This forces $e_{ij}\ne0$ for all
+$1\le i\le j\le n$. These elements are linearly independent over $D$,
+because they lie in distinct components $e_iRe_j$. Hence the map is
+injective and $R\cong\mathbb{UTM}_n(D)$.
+\end{proof}
+
+If $R$ is an indecomposable serial ring with Kupisch series
+$Re_1,\dots,Re_n$, then an argument similar to the one in the proof of
+Theorem~\ref{thm:32.8} shows that the division rings $e_iRe_i/e_iJe_i$ are
+all isomorphic. Thus, if $R$ is basic, then $R/J$ is a direct sum of $n$
+copies of the same division ring. One might hope that this division ring
+and the admissible sequence determine $R$. This fails: the rings $T_4$ and
+$T_2[x]/(x^2)$ have the same admissible sequence and are not isomorphic.
+We will show that the hope holds for certain finite-dimensional algebras.
+
+\subsection*{Split serial algebras}
+
+Let $K$ be a field and let $R$ be a finite-dimensional $K$-algebra. For
+example, the algebra $K[x]/(x^n)$ is a split local serial algebra over
+$K$, and so is the upper triangular matrix ring $\mathbb{UTM}_n(K)$. The
+group algebra of a finite $p$-group over a field of characteristic $p$ is
+another split local algebra. These examples motivate the next definition.
+
+Let $K$ be a field and let $R$ be a finite-dimensional $K$-algebra with
+$K\subseteq\operatorname{Cen}(R)$. Then $R$ is a \emph{split algebra} over
+$K$ when the endomorphism ring of every simple $R$-module consists only of
+maps $x\mapsto kx$ with $k\in K$. Equivalently, $R/J(R)$ is isomorphic
+as a $K$-algebra to a direct sum of matrix rings over $K$. If $R$ is basic,
+then $R$ is split if and only if
+\[
+  {}_K R=Ke_1\oplus\cdots\oplus Ke_n\oplus J(R)
+\]
+for a basic set of idempotents $e_1,\dots,e_n$. If every nonconstant polynomial over $K$ has a root in $K$, then $R$ is
+automatically split; see Exercise~\ref{exer:32.7}.
+
+Let $\mathfrak{S}$ be a finite $\text{semigroup}$ with zero, so $0x=0=x0$ for all
+$x\in\mathfrak{S}$. The \emph{$\text{semigroup}$ algebra} $K\mathfrak{S}$ is an
+algebra, possibly without identity. It has the $K$-basis
+$\mathfrak{S}\setminus\{0\}$, and its multiplication satisfies
+\[
+  \Bigl(\sum_xh_xx\Bigr)\Bigl(\sum_yk_yy\Bigr)
+  =\sum_z\Bigl(\sum_{xy=z}h_xk_y\Bigr)z,
+\]
+with $0x=0\in\mathfrak{S}$. Similarly to Exercise~(1.15), we can define this
+object as
+\[
+  K\mathfrak{S}=\{f\colon\mathfrak{S}\to K\mid f(0)=0\}.
+\]
+We use this notion in the next theorem.
+
+\begin{theorem}
+\label{thm:32.9}
+If $K$ is a field, then any two split basic indecomposable serial
+$K$-algebras with identical admissible sequences are isomorphic.
+\end{theorem}
+
+\begin{proof}
+Let $R$ be such a $K$-algebra with Kupisch series $Re_1,\dots,Re_n$ and
+admissible sequence $c_1,\dots,c_n$. Since $R$ is split and basic,
+\[
+  c({}_RR)=\dim({}_KR)=\sum_{i=1}^nc_i.
+\]
+By Lemma~\ref{lem:32.5}, choose
+$a_{i-1}\in e_{i-1}Je_i\setminus J^2$ for $i=2,\dots,n$, and choose
+$a_n\in e_nJe_1\setminus J^2$ if $Je_1\ne0$. Then the set
+\[
+  \{e_1,\dots,e_n\}\cup\{a_1,\dots,a_{n-1},a_n\}
+\]
+generates a $\text{subsemigroup}$ $(\mathfrak{S},\cdot)$ of $(R,\cdot)$. Its nonzero
+elements form a $K$-basis for $R$: the products of the $a_i$ in
+Lemma~\ref{lem:32.5} account for all composition factors, and their number
+is $\sum_i c_i$. Hence $R\cong K\mathfrak{S}$. By
+Lemma~\ref{lem:32.5}, the multiplication table of $\mathfrak{S}$ is
+determined by the admissible sequence $c_1,\dots,c_n$. Therefore two such
+algebras with the same admissible sequence are isomorphic.
+\end{proof}
+
+This theorem suggests a way to construct a serial ring with a given
+admissible sequence $c_1,\dots,c_n$. Let
+$e_1,\dots,e_n,a_1,\dots,a_n,0$ be distinct symbols, except that $a_n=0$
+when $c_1=1$. Denote a list of $k$ elements
+$(a_{[i-k]},\dots,a_{[i-2]},a_{[i-1]})$ by
+$a_{[i-k]}\cdots a_{[i-1]}$. Let
+\[
+  \mathcal{J}=\{a_{[i-k]}\cdots a_{[i-1]}\mid
+  1\le k<c_i,\ i=1,\dots,n\}\cup\{0\},
+\]
+and let
+\[
+  \mathfrak{A}=\{e_1,\dots,e_n\}\cup\mathcal{J}.
+\]
+Define multiplication on $R$ by $e_ie_j=e_i$ if $i=j$, and by
+\[
+  e_ja_{[i-k]}\cdots a_{[i-1]}e_l=a_{[i-k]}\cdots a_{[i-1]}
+\]
+if $j=[i-k]$ and $l=i$, and by
+\[
+  (a_{[j-t]}\cdots a_{[j-1]})(a_{[i-s]}\cdots a_{[i-1]})
+  =a_{[i-s-t]}\cdots a_{[i-1]}
+\]
+if $j=[i-s]$ and $s+t<c_i$. Define all other products to be $0$.
+
+If any of $x,y,z$ is $0$ or $e_j$, then clearly $(xy)z=x(yz)$. It is
+almost clear that associativity holds in every case except possibly when
+\[
+  x=a_{[k-u]}\cdots a_{[k-1]},\quad
+  y=a_{[j-t]}\cdots a_{[j-1]},\quad
+  z=a_{[i-s]}\cdots a_{[i-1]},
+\]
+where $k=[j-t]$, $j=[i-s]$, and $t+u\ge c_j$. In this case we have
+\[
+  (xy)z=0z=0,
+\]
+and, from $c_j=c_{[i-s]}\ge c_i-s$, we obtain $s+t+u\ge s+c_j\ge c_i$.
+Thus
+\[
+  x(yz)=a_{[i-u-t-s]}\cdots a_{[i-1]}=0
+\]
+as well. Hence $\mathfrak{A}$ is a $\text{semigroup}$.
+
+\begin{theorem}
+\label{thm:32.10}
+If $c_1,\dots,c_n$ is an admissible sequence and $K$ is a field, then
+there is a split serial $K$-algebra $R$ with Kupisch series
+$Re_1,\dots,Re_n$ and $c(Re_i)=c_i$ for $i=1,\dots,n$.
+\end{theorem}
+
+\begin{proof}
+Set $R=K\mathfrak{A}$ with the $\text{semigroup}$ $\mathfrak{A}$ constructed above.
+Then $R$ is a split basic $K$-algebra. By Lemma~\ref{lem:32.5}, the
+$\text{semigroup}$ products give the Kupisch series $Re_1,\dots,Re_n$ with
+$c(Re_i)=c_i$. The remaining verification is Exercise~\ref{exer:32.8}.
+\end{proof}
+
+\subsection*{The transpose and Nakayama's characterization}
+
+The transpose of Auslander and Bridger is a central tool in the
+representation theory of artinian rings and artin algebras. We present it
+here to obtain Nakayama's characterization of serial rings. We first
+recall some facts about projective presentations.
+
+Consider a concrete example. Let $R=\mathbb{Z}/4\mathbb{Z}$ and let
+$M=\mathbb{Z}/2\mathbb{Z}$. The sequence
+\[
+  P_1=R\xrightarrow{\;2\;}P_0=R\longrightarrow M\longrightarrow0
+\]
+is exact. Here $P_1=P_0=R$ are finitely generated projective, the kernel
+of multiplication by $2$ is zero, and the image $2R$ is the radical of $R$.
+In a local ring every proper submodule is superfluous, so this presentation
+is minimal in the sense below. Over a semiperfect ring, every finitely
+presented module has such a presentation. We use the following definition.
+
+\begin{definition}[Minimal projective presentation]
+\label{def:32.3}
+An exact sequence of left $R$-modules
+\[
+  P_1\xrightarrow{\;f\;}P_0\longrightarrow M\longrightarrow0
+\]
+is a \emph{minimal projective presentation} of $M$ when $P_1$ and $P_0$ are
+finitely generated projective and
+\[
+  \operatorname{Ker}f\ll P_1
+  \qquad\text{and}\qquad
+  \operatorname{Im}f\ll P_0.
+\]
+\end{definition}
+
+When $R$ is semiperfect and $J=J(R)$, minimality is equivalent to
+$\operatorname{Ker}f\le JP_1$ and $\operatorname{Im}f\le JP_0$. We begin by
+showing that minimal projective presentations are unique up to
+isomorphism.
+
+\begin{lemma}
+\label{lem:32.11}
+Suppose that $M$ and $N$ have minimal projective presentations
+\[
+  P_1\xrightarrow{\;f\;}P_0\longrightarrow M\longrightarrow0
+  \qquad\text{and}\qquad
+  Q_1\xrightarrow{\;g\;}Q_0\longrightarrow N\longrightarrow0.
+\]
+Then $M\cong N$ if and only if there are isomorphisms $\varphi_1$ and
+$\varphi_0$ making the diagram
+\[
+\begin{tikzcd}
+  P_1 \arrow[r, "f"] \arrow[d, "\varphi_1"'] & P_0 \arrow[d, "\varphi_0"] \\
+  Q_1 \arrow[r, "g"] & Q_0
+\end{tikzcd}
+\]
+commute.
+\end{lemma}
+
+\begin{proof}
+The condition is clearly sufficient. Conversely, let $\varphi\colon M\to N$
+be an isomorphism. Since $P_0$ is projective, we can lift $\varphi$ along
+the epimorphism $g_0\colon Q_0\to N$. This gives a map $\varphi_0\colon
+P_0\to Q_0$ such that $g_0\varphi_0=\varphi f_0$. Consider the diagram
+\[
+\begin{tikzcd}
+  P_1 \arrow[r, "f"] \arrow[d, "\varphi_1"'] &
+  P_0 \arrow[r, "f_0"] \arrow[d, "\varphi_0"] &
+  M \arrow[r] \arrow[d, "\varphi"] & 0 \\
+  Q_1 \arrow[r, "g"] &
+  Q_0 \arrow[r, "g_0"] &
+  N \arrow[r] & 0.
+\end{tikzcd}
+\]
+Then $g_0\varphi_0$ is surjective. Since $g_0$ is a superfluous
+epimorphism, $\varphi_0$ is surjective. The map $\varphi_0$ splits because
+$Q_0$ is projective. But
+\[
+  \operatorname{Ker}\varphi_0\le\operatorname{Ker}f_0\ll P_0.
+\]
+Hence $\varphi_0$ is an isomorphism.
+
+Now $\varphi_0(\operatorname{Ker}f_0)=\operatorname{Ker}g_0$. By
+exactness, we can lift the map $\varphi_0f\colon P_1\to Q_0$ into $Q_1$.
+This gives a map $\varphi_1\colon P_1\to Q_1$ with $\varphi_1f=g$. The
+same argument as for $\varphi_0$, using that $f$ is superfluous and the
+injectivity of $\varphi_0$, shows that $\varphi_1$ is an isomorphism.
+\end{proof}
+
+The $R$-$R$-dual $(\ )^\ast=\operatorname{Hom}_R(-,R)$ and its properties
+from Section~20 are the main ingredients of the transpose. We also need the
+following fact.
+
+\begin{lemma}
+\label{lem:32.12}
+If $P$ is a finitely generated projective left $R$-module and $I$ is a
+left ideal of $R$, then, regarding $\operatorname{Hom}_R(P,I)$ as a subset
+of $P^\ast=\operatorname{Hom}_R(P,R)$,
+\[
+  P^\ast I=\operatorname{Hom}_R(P,I).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $P^\ast$ is finitely generated projective by (20.17), it is flat.
+We therefore have isomorphisms
+\[
+\begin{aligned}
+  P^\ast I&\cong\operatorname{Hom}_R(P,R)\otimes_RI\\
+          &\cong\operatorname{Hom}_R(P,R\otimes_RI)\\
+          &\cong\operatorname{Hom}_R(P,I)
+\end{aligned}
+\]
+by (19.17), (20.10), and (19.6). The composite of these isomorphisms makes
+the diagram
+\[
+\begin{tikzcd}
+  P^\ast I \arrow[r] \arrow[d] & P^\ast \arrow[d, equal] \\
+  \operatorname{Hom}_R(P,I) \arrow[r] &
+  \operatorname{Hom}_R(P,R)
+\end{tikzcd}
+\]
+commute. This proves the lemma.
+\end{proof}
+
+Now let $M$ be an $R$-module with a minimal projective presentation
+\[
+  P_1\xrightarrow{\;f\;}P_0\longrightarrow M\longrightarrow0.
+\]
+The \emph{transpose} of $M$ is defined to be
+\[
+  \tau M=\operatorname{Coker}f^\ast,
+  \qquad\text{where }f^\ast=\operatorname{Hom}_R(f,R).
+\]
+For example, for $R=\mathbb{Z}/4\mathbb{Z}$ and $M=\mathbb{Z}/2\mathbb{Z}$,
+the map $f^\ast$ is again multiplication by $2$ on $R$, so
+$\tau M\cong\mathbb{Z}/2\mathbb{Z}$.
+
+\begin{theorem}
+\label{thm:32.13}
+Let $R$ be a semiperfect ring. Suppose that $M$ is a left (or right)
+$R$-module with no nonzero projective direct summands and with a minimal
+projective presentation
+\[
+  P_1\xrightarrow{\;f\;}P_0\longrightarrow M\longrightarrow0.
+\]
+Then the exact sequence
+\[
+  P_0^\ast\xrightarrow{\;f^\ast\;}P_1^\ast
+  \longrightarrow\tau M\longrightarrow0
+\]
+is a minimal projective presentation of the right (or left) $R$-module
+$\tau M$. Moreover, $\tau M$ has no nonzero projective direct summands.
+\end{theorem}
+
+\begin{proof}
+Let $J=J(R)$, and suppose that $R$, $M$, and the exact sequence
+\[
+  P_1\xrightarrow{\;f\;}P_0\xrightarrow{\;f_0\;}M\longrightarrow0
+\]
+satisfy the hypothesis. Consider the exact sequence
+\[
+  P_0^\ast\xrightarrow{\;f^\ast\;}P_1^\ast
+  \xrightarrow{\;\pi\;}\tau M\longrightarrow0,
+\]
+where $\tau M=P_1^\ast/\operatorname{Im}f^\ast$ and $\pi$ is the natural
+epimorphism. Then $P_0^\ast$ and $P_1^\ast$ are finitely generated
+projective by (20.17). If $y\in P_0^\ast$, then
+\[
+  [f^\ast(y)](P_1)=y(f(P_1))\subseteq y(JP_0)\subseteq J.
+\]
+By Lemma~\ref{lem:32.12},
+\[
+  \operatorname{Im}f^\ast\subseteq P_1^\ast J.
+\]
+If $\delta\in\operatorname{Ker}f^\ast$, then
+$\operatorname{Ker}f_0=\operatorname{Im}f\le\operatorname{Ker}\delta$, so
+there is a commutative diagram of $R$-maps
+\[
+\begin{tikzcd}
+  P_0 \arrow[r, "f_0"] \arrow[dr, "\delta"'] & M \arrow[d, "\varphi"] \\
+  & R
+\end{tikzcd}
+\]
+with $\delta=\varphi f_0$. Since $M$, and hence $\operatorname{Im}\varphi$,
+has no nonzero projective direct summands, Exercise~(32.11)(2) gives
+$\operatorname{Im}\varphi\ll R$. A superfluous submodule of ${}_R R$ lies in
+$J$, so
+\[
+  \operatorname{Im}\delta=\operatorname{Im}\varphi\le J.
+\]
+Applying Lemma~\ref{lem:32.12} again, we get
+$\operatorname{Ker}f^\ast\le P_1^\ast J$. Thus $f^\ast$ gives a minimal
+projective presentation of $\tau M$.
+
+For the last statement, suppose that
+$\tau M=P_1^\ast/\operatorname{Im}f^\ast$ has a nonzero projective direct
+summand. Then $P_1^\ast=Q\oplus Q'$ with $Q\ne0$ and
+$\operatorname{Im}f^\ast\le Q'$, by Exercise~(32.11)(1). It follows that
+\[
+  P_1^{\ast\ast}=P\oplus P',
+  \qquad
+  P=\{y\in P_1^{\ast\ast}\mid y(Q')=0\}\cong Q^\ast,
+\]
+by (16.3). But then $0\ne P\le\operatorname{Ker}f^{\ast\ast}$, because
+$\gamma\in P$ implies $f^{\ast\ast}(\gamma)=\gamma\circ f^\ast=0$. The
+modules $P_0$ and $P_1$ are reflexive by (20.17), so we have a commutative
+diagram
+\[
+\begin{tikzcd}
+  P_1^{\ast\ast} \arrow[r, "f^{\ast\ast}"] & P_0^{\ast\ast} \\
+  P_1 \arrow[u, "\cong"] \arrow[r, "f"] & P_0 \arrow[u, "\cong"']
+\end{tikzcd}
+\]
+This contradicts $\operatorname{Ker}f\ll P_1$.
+\end{proof}
+
+If $R$ is semiperfect with basic set of primitive idempotents
+$e_1,\dots,e_n$, then $Re_i\leftrightarrow e_iR\cong(Re_i)^\ast$ is a
+one-to-one correspondence between the isomorphism types of indecomposable
+projective left and right $R$-modules, by (27.10). The transpose gives a
+similar correspondence between the remaining isomorphism types of finitely
+presented indecomposable left and right $R$-modules. If we choose a fixed
+minimal projective presentation of each finitely presented $R$-module, then
+the transpose gives a pair of maps described in the next corollary.
+
+\begin{corollary}
+\label{cor:32.14}
+Let $R$ be a semiperfect ring. The transpose maps $\tau$ between the
+classes of finitely presented left and right $R$-modules without nonzero
+projective direct summands satisfy:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau0=0$;
+  \item $\tau M\cong\tau N$ if and only if $M\cong N$;
+  \item $\tau(M\oplus N)\cong\tau M\oplus\tau N$;
+  \item $\tau\tau M\cong M$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part (1) is clear. Part (2) follows from Lemma~\ref{lem:32.11}. Part (3)
+holds because the direct sum of two minimal projective presentations is
+again a minimal projective presentation. Part (4) is a consequence of
+Lemma~\ref{lem:32.11} and the fact that $P_1$ and $P_0$ are reflexive from
+(20.17)(1).
+\end{proof}
+
+A left $R$-module $M$ is called \emph{local} when $\operatorname{Rad}M$ is a
+superfluous maximal submodule of $M$. Equivalently, $M$ is finitely
+generated and has a unique maximal submodule. Thus every local module is
+indecomposable. If $R$ is semiperfect, then $M$ is local if and only if it
+is an image of an indecomposable projective module under an epimorphism, namely its
+projective cover. For example, over $R=\mathbb{Z}/4\mathbb{Z}$, the module
+$\mathbb{Z}/2\mathbb{Z}$ is local, with maximal submodule $0$.
+
+When Nakayama introduced serial rings, he proved that all their modules are
+direct sums of local, hence uniserial, modules; this is
+Theorem~\ref{thm:32.3}(b). Conversely, he also proved the following
+statement.
+
+\begin{theorem}
+\label{thm:32.15}
+An artinian ring $R$ is serial if each of its finitely generated
+indecomposable modules is local.
+\end{theorem}
+
+\begin{proof}
+Let $J=J(R)$ and let $e$ and $f_i$ be primitive idempotents in $R$ such
+that
+\[
+  \bigoplus_{i=1}^kJf_i\longrightarrow Re\longrightarrow Re/Je
+  \longrightarrow0
+\]
+is a minimal projective presentation of $Re/Je$. By
+Theorem~\ref{thm:32.13} and (4.7), we have a minimal projective
+presentation
+\[
+  eR\longrightarrow\bigoplus_{i=1}^kf_iR
+  \longrightarrow\tau(Re/Je)\longrightarrow0.
+\]
+By Corollary~\ref{cor:32.14}, $\tau(Re/Je)$ is indecomposable. By
+hypothesis, $k=1$. Hence
+\[
+  Je/J^2e\cong Rf_1/Jf_1
+\]
+is simple. It follows that $R$ is left serial. Note that we have only used
+the fact that right indecomposable modules are local so far. The same argument
+shows that $R$ is right serial.
+\end{proof}
+
+In conclusion, serial rings also have self-duality, as shown by Dischinger
+and M\"uller and by Waschbusch. Their proofs are technical, so we do not
+include them here. Warfield gave an account of non-artinian serial rings.
+
+\section*{Notes}
+\label{sec:8.notes}
+
+The duality theorem of Section~\ref{sec:30} is due to Azumaya and Morita.
+The characterization of QF rings by double annihilators is from Nakayama,
+and the Faith--Walker characterization of QF rings by projective and
+injective modules appears in Section~\ref{sec:31}. The theory of QF-3 rings
+in Section~\ref{sec:31} goes back to Thrall and to Colby and Rutter. The
+material on serial rings in Section~\ref{sec:32} follows Nakayama's
+original papers. The Kupisch series and admissible sequences are named
+after Kupisch. The transpose is due to Auslander and Bridger. The reader
+may consult Anderson and Fuller \cite[Chapter 8]{modules} for references
+and further results.
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{exer:32.1}
+Let $R$ be a serial ring with Kupisch series $Re_1,\dots,Re_n$. Put
+$c_i=c(Re_i)$ and $d_i=c(e_iR)$ for $i=1,\dots,n$. Prove that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $d_1,\dots,d_n$ is a permutation of $c_1,\dots,c_n$;
+  \item if $\operatorname{Soc}(e_iR)\cong e_iR/e_iJ$, then
+        $E(Re_i/Je_i)\cong Re_i/J^{d_i}e_i$.
+\end{enumerate}
+[Hint for (1): use induction on $L(R)$.]
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.2}
+Let $R$ be a left artinian ring with basic set of idempotents
+$e_1,\dots,e_n$. The \emph{Cartan matrix} of $R$ is $C(R)=[c_{ij}]$, where
+$c_{ij}$ is the number of composition factors in a composition series of
+$Re_j$ that are isomorphic to $Re_i/Je_i$. Prove that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $c_{ij}=c(e_iRe_j)$, the composition length of $e_iRe_j$ as an
+        $e_jRe_j$-module;
+  \item $c(Re_j)=\sum_{i=1}^nc_{ij}$;
+  \item if $R$ is serial, then $c(e_iR)=\sum_{j=1}^nc_{ij}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.3}
+Let $R$ be a basic serial ring with Kupisch series $Re_1,\dots,Re_n$ and
+$c_i=c(Re_i)$. Prove that a subset $I\subseteq R$ is an ideal if and only
+if there are integers $0\le b_i\le c_i$ with $b_i\le b_{i-1}+1$
+($i=2,\dots,n$) and $b_1\le b_n+1$ such that
+\[
+  I=\sum_{i=1}^nJ^{b_i}e_i.
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.4}
+Prove that if $R$ is a serial ring, the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $\operatorname{Soc}({}_R R)$ is projective;
+  \item $R$ is left hereditary;
+  \item $R$ is right hereditary.
+\end{enumerate}
+[Note: (b) is equivalent to (c) over any perfect or noetherian ring $R$;
+see Rotman \cite{Rotman2008}.]
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.5}
+Let $S$ be a semiperfect ring, and let $I$ be a two-sided ideal of $S$
+with $I\le J(S)$. Prove that if $S/I\simeq R$ (Morita equivalent), then
+there is a ring $S'\cong S$ with an ideal $I'\le J(S')$ such that
+$S'/I'\cong R$. [Hint: Exercise~(17.16) and the proof of (17.12) may
+help.]
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.6}
+The $(m_1,\dots,m_n)$ \emph{block upper triangular matrix ring} over a ring
+$D$ is the ring of matrices $[A_{ij}]$ where $A_{ij}$ is an $m_j\times m_j$
+matrix over $D$ and $A_{ij}=0$ if $i>j$. Prove:
+\begin{enumerate}[label=(\arabic*)]
+  \item $S$ is Morita equivalent to $\mathbb{UTM}_n(D)$ with $D$ a
+        division ring if and only if there exist $m_1,\dots,m_n$ such that
+        $S$ is isomorphic to the $(m_1,\dots,m_n)$ block upper triangular
+        matrix ring over $D$;
+  \item if $R$ is an indecomposable serial ring with $c_1=1$
+        (respectively, $c_1=i$ for $i=1,\dots,n$), then $R$ is a
+        homomorphic image of (respectively, isomorphic to) a block upper
+        triangular matrix ring over $D$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.7}
+Let $R$ be a finite-dimensional algebra over a field $K$. Prove:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $R$ is basic, then $R$ is split if and only if
+        \[
+          {}_K R=Ke_1\oplus\cdots\oplus Ke_n\oplus J(R);
+        \]
+  \item if every nonconstant polynomial over $K$ has a root in $K$, then $R$ is split.
+\end{enumerate}
+[Hint for (2): first show that $K$ is the only finite-dimensional division
+algebra over $K$.]
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.8}
+A finite $\text{semigroup}$ $\mathfrak{A}$ with zero is an \emph{algebra $\text{semigroup}$}
+when
+\[
+  \mathfrak{A}=\{e_1,\dots,e_n\}\cup\mathcal{J},
+  \qquad
+  \mathcal{J}\mathfrak{A}\subseteq\mathcal{J},\quad
+  \mathfrak{A}\mathcal{J}\subseteq\mathcal{J},\quad
+  \mathcal{J}^m=\{0\}
+\]
+for some $m$, with $e_ie_j=\delta_{ij}e_i$, and
+$\mathcal{J}=\bigcup_{i,j}e_i\mathcal{J}e_j$. Prove that:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $\mathfrak{A}$ is an algebra $\text{semigroup}$ with $R=K\mathfrak{A}$,
+        then $J(R)=K\mathcal{J}$ and $Re_i=K\mathfrak{A}e_i$ for
+        $i=1,\dots,n$;
+  \item complete the proof of Theorem~\ref{thm:32.10}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.9}
+A serial ring each of whose indecomposable projective modules has only one
+isomorphism type of composition factors is called a \emph{uniserial ring}.
+Prove that the following statements about an artinian ring $R$ are
+equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $R$ is uniserial;
+  \item $R$ is a direct sum of serial rings whose Kupisch series each have
+        only one term;
+  \item $R$ is isomorphic to a direct sum of matrix rings over local serial
+        rings;
+  \item every factor ring of $R$ is QF;
+  \item every left and every right ideal of $R$ is principal.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.10}
+Prove that the lattice of submodules of a left $R$-module $M$ is a possibly
+infinite chain if and only if for all $x,y\in M$, either $Rx\le Ry$ or
+$Ry\le Rx$.
+\end{exercise}
+
+\lean{ModulesBook.Chapter8.isChain_submodule_iff_spans_comparable}
+\leancaption{Lean proof of Exercise~\ref{exer:32.10} (comparable cyclic submodules)}
+\begin{leancode}
+-- Lean proof of Exercise 32.10 (comparable cyclic submodules).
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Isomorphisms
+
+namespace ModulesBook.Chapter8
+
+section Chain
+
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+
+/-- Exercise 32.10: the submodule lattice of `M` is a chain if and only if
+every pair of cyclic submodules is comparable. -/
+theorem isChain_submodule_iff_spans_comparable :
+    (∀ L₁ L₂ : Submodule R M, L₁ ≤ L₂ ∨ L₂ ≤ L₁) ↔
+      ∀ x y : M, Submodule.span R {x} ≤ Submodule.span R {y} ∨
+        Submodule.span R {y} ≤ Submodule.span R {x} := by
+  constructor
+  · intro h x y
+    exact h (Submodule.span R {x}) (Submodule.span R {y})
+  · intro h L₁ L₂
+    by_cases hL : L₁ ≤ L₂
+    · exact Or.inl hL
+    · right
+      have hnot : ¬ ∀ x ∈ L₁, x ∈ L₂ := hL
+      push Not at hnot
+      obtain ⟨x, hxL₁, hxL₂⟩ := hnot
+      intro y hyL₂
+      rcases h x y with hxy | hyx
+      · have hx : x ∈ Submodule.span R {y} := hxy (Submodule.subset_span rfl)
+        have hspan : Submodule.span R {y} ≤ L₂ :=
+          Submodule.span_le.mpr (by
+            intro z hz
+            rw [Set.mem_singleton_iff] at hz
+            exact hz ▸ hyL₂)
+        exact (hxL₂ (hspan hx)).elim
+      · have hy : y ∈ Submodule.span R {x} := hyx (Submodule.subset_span rfl)
+        have hspan : Submodule.span R {x} ≤ L₁ :=
+          Submodule.span_le.mpr (by
+            intro z hz
+            rw [Set.mem_singleton_iff] at hz
+            exact hz ▸ hxL₁)
+        exact hspan hy
+
+end Chain
+
+end ModulesBook.Chapter8
+\end{leancode}
+
+
+\begin{exercise}
+\label{exer:32.11}
+Let ${}_R P$ be a projective module. Prove:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $I\le {}_R M$ and $M/I\cong P\oplus N$, then
+        $M=P'\oplus N'$ with $P'\cong P$ and $I\le N'$;
+  \item if every quotient of $P$ has a projective cover, if
+        ${}_R M$ has no nonzero projective direct summands, and if
+        $\varphi\colon M\to P$, then $\operatorname{Im}\varphi\ll P$.
+\end{enumerate}
+[Hint: (17.17) and part (1).]
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.12}
+Use the transpose to show the following. If $R$ is a left artinian ring with
+only finitely many isomorphism types of indecomposable finitely generated
+left modules, then $R$ is right artinian. In this case $R$ has the same
+number of isomorphism types of left and right finitely generated
+indecomposable modules.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.13}
+Let $e_1,\dots,e_n$ and $f_1,\dots,f_m$ be primitive idempotents in a
+semiperfect ring $R$. Suppose that $M$ has a minimal projective
+presentation
+\[
+  Rf_1\oplus\cdots\oplus Rf_m
+  \xrightarrow{\;\alpha\;}
+  Re_1\oplus\cdots\oplus Re_n\longrightarrow M\longrightarrow0.
+\]
+Show that, writing direct sums of left (right) modules as row (column)
+vectors, we can regard $\alpha$ as right multiplication by a matrix
+$A=[a_{ij}]$ with $a_{ij}\in f_iRe_j$, and then
+\[
+  \tau M=
+  \begin{bmatrix}f_1R\\ \oplus\\ \vdots\\ \oplus\\ f_mR\end{bmatrix}
+  \Bigg/
+  A\cdot
+  \begin{bmatrix}e_1R\\ \oplus\\ \vdots\\ \oplus\\ e_nR\end{bmatrix}.
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.14}
+Let $R$ be a left artinian ring with $J=J(R)$, basic set of primitive
+idempotents $e_1,\dots,e_n$, and simple modules $S_i=Re_i/Je_i$
+($i=1,\dots,n$). Let $h_{ij}$ be the composition length of the $S_i$
+homogeneous component of $Je_j/J^2e_j$. The \emph{left quiver} of $R$ is
+the directed graph $Q({}_RR)$ with vertex set $\{e_1,\dots,e_n\}$ and
+$h_{ij}$ arrows
+\[
+  e_j\xrightarrow{\;\alpha_k\;}e_i
+  \qquad (k=1,\dots,h_{ij},\ 1\le i,j\le n).
+\]
+If $R$ is right artinian, then $Q(R_R)$ is defined similarly.
+\begin{enumerate}[label=(\arabic*)]
+  \item Show that $R$ is indecomposable if and only if $Q({}_RR)$ is
+        connected.
+  \item Prove that $R$ is left serial if and only if at most one arrow
+        exits each vertex.
+  \item Let $K$ be a field and let $R$ be the algebra of matrices
+        \[
+          \begin{bmatrix}
+            e & a & x & y & z \\
+            0 & f & b & c & d \\
+            0 & 0 & e & 0 & 0 \\
+            0 & 0 & 0 & g & 0 \\
+            0 & 0 & 0 & 0 & h
+          \end{bmatrix}
+        \]
+        with entries in $K$. Calculate $Q({}_RR)$ and $Q(R_R)$ to show
+        that $R$ is left but not right serial.
+  \item Sketch the quiver of a typical indecomposable left serial ring.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:32.15}
+Let $\mathcal{Q}$ be a quiver, that is, a finite directed graph. The
+\emph{path $\text{semigroup}$} $P(\mathcal{Q})$ is a free $\text{semigroup}$ with zero on the
+vertices $e_1,\dots,e_n$ and the arrows $e_i\xrightarrow{\alpha}e_j$ of
+$\mathcal{Q}$, subject to the relations
+\[
+  e_ie_j=\delta_{ij}e_i,
+  \qquad
+  e_i\alpha e_j=
+  \begin{cases}
+    \alpha, & \text{if } e_i\xrightarrow{\alpha}e_j,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+Thus, if we designate $e_1,\dots,e_n$ as paths of length $0$, we can
+identify $P(\mathcal{Q})\setminus\{0\}$ with the directed paths in
+$\mathcal{Q}$. For example, if $e_1\xrightarrow{\alpha}e_2
+\xrightarrow{\beta}e_3$ is $\mathcal{Q}$, then $\beta\alpha$ is the only
+path of length at least $2$ in $\mathcal{Q}$. If $K$ is a field, we write
+$K[\mathcal{Q}]=KP(\mathcal{Q})$ and call it the \emph{$K$-path algebra}
+of $\mathcal{Q}$. Let $N$ be the ideal of $K[\mathcal{Q}]$ generated by the
+paths of length at least $2$. Prove:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $I\le N$ is an ideal and $R=K[\mathcal{Q}]/I$ is
+        finite-dimensional, then $Q({}_RR)\cong\mathcal{Q}$, and $R$ is a
+        split basic algebra with basic idempotents
+        $\{e_1+I,\dots,e_n+I\}$;
+  \item if $R$ is a split basic algebra with quiver
+        $\mathcal{Q}=Q({}_RR)$, then there is an ideal $I\le N$ such that
+        $K[\mathcal{Q}]/I\cong R$;
+  \item if $\mathcal{Q}$ consists of one arrow and one vertex, then
+        $K[\mathcal{Q}]\cong K[X]$.
+\end{enumerate}
+[Hint for (2): the number of arrows in $\mathcal{Q}$ is
+$\dim_K(J/J^2)$ for $J=J(R)$; now see Exercise~(1.15)(4).]
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}
+  \item \ref{exer:32.1}. (1) The composition length of $R$ as a right
+        module equals the sum of the $d_i$. By symmetry this sum equals
+        the sum of the $c_i$. Lemma~\ref{lem:32.5} relates successive
+        layers, and induction on $L(R)$ shows that the multiset of lengths
+        is the same on both sides. (2) If the socle of $e_iR$ is the top
+        $e_iR/e_iJ$, then the injective envelope of that simple module has
+        the same length as $e_iR$. The module $Re_i/J^{d_i}e_i$ is the
+        minimal faithful piece corresponding to it, and
+        Theorem~\ref{thm:32.6} identifies it with $E(Re_i/Je_i)$.
+  \item \ref{exer:32.2}. (1) Apply the functor $e_iR\otimes_R-$ (or the
+        functor $\operatorname{Hom}_R(Re_i,-)$) to a composition series of
+        $Re_j$. The multiplicity of $S_i$ equals the composition length of
+        $e_iRe_j$ over $e_jRe_j$. (2) Sum over $i$. (3) For a serial ring,
+        use the symmetric formula for right projectives and
+        Theorem~\ref{thm:32.6} with the same layers.
+  \item \ref{exer:32.4}. (a) implies (b): the projective socle consists of
+        simple projective summands, so every submodule of a projective is
+        projective; use the standard characterization of hereditary rings.
+        (b) and (c) are equivalent by the cited result of Rotman. (c)
+        implies (a) by the same characterization and the structure of
+        projective modules over a serial ring.
+  \item \ref{exer:32.6}. (1) The block matrix ring is the endomorphism
+        ring of a generator that is a direct sum of $n$ indecomposable
+        projectives with multiplicities $m_i$. Hence it is Morita
+        equivalent to the basic ring $\mathbb{UTM}_n(D)$ exactly when the
+        multiplicities are those of the standard module. (2) Use the
+        classification of serial rings with $c_1=1$ from
+        Theorem~\ref{thm:32.8}; the general case $c_1=i$ is reduced by
+        taking the quotient by the first $i-1$ idempotents.
+  \item \ref{exer:32.7}. (1) If $R$ is split and basic, every simple
+        module is one-dimensional over $K$. Hence the top $R/J(R)$ is
+        $K^n$, and the graded decomposition $R=Ke_1\oplus\cdots\oplus
+        Ke_n\oplus J(R)$ follows. (2) Any finite-dimensional division
+        algebra over a field $K$ in which every nonconstant polynomial has a root equals $K$. Thus
+        every simple $R$-module has endomorphism ring $K$, so $R$ is
+        split.
+  \item \ref{exer:32.8}. (1) The $\text{semigroup}$ $\mathfrak{A}$ has basis
+        $e_i$ and the nilpotent part $\mathcal{J}$. Products of elements
+        of $\mathcal{J}$ eventually vanish, so $K\mathcal{J}$ is nilpotent
+        and lies in $J(R)$. The quotient $R/K\mathcal{J}$ is a direct sum
+        of copies of $K$, hence semisimple; therefore $K\mathcal{J}=J(R)$.
+        The left ideals $Re_i$ are spanned by the paths ending at $e_i$.
+        (2) The multiplication table from Theorem~\ref{thm:32.9} shows that
+        the generated algebra has the required Kupisch series; the
+        admissible inequalities guarantee associativity, as checked in the
+        construction.
+  \item \ref{exer:32.9}. A uniserial ring is a serial ring whose
+        admissible sequence has equal entries; the first idempotent
+        generates the whole ring. This gives (a)$\Leftrightarrow$(b), and
+        decomposing into blocks gives (b)$\Leftrightarrow$(c). For
+        (d), every factor ring of a serial ring is QF-2 by 32.2, and the
+        uniserial hypothesis forces the socles to be projective. Finally,
+        (e) is the principal ideal condition for serial rings; each left
+        or right ideal is a power of $J$ times an idempotent.
+  \item \ref{exer:32.10}. If the submodule lattice is a chain, any two
+        cyclic submodules $Rx$ and $Ry$ are comparable. Conversely, if
+        every pair of cyclic submodules is comparable, take $L_1\le M$ and
+        $x\in L_1$, and take $y\in M$ and $N\le M$. The comparability of
+        $Rx$ and $Ry$ for all pairs shows that any two submodules are
+        comparable. This gives a chain.
+  \item \ref{exer:32.12}. The transpose gives a bijection between the
+        isomorphism classes of finitely generated indecomposable left
+        modules without projective summands and the corresponding classes
+        on the right. Adding the finitely many projective classes gives
+        the same finite number on both sides. Since $R$ is left artinian,
+        the right hand side is finite, and the transpose also produces a
+        minimal presentation on the right; hence $R$ is right artinian.
+  \item \ref{exer:32.14}. (1) A decomposition of the ring corresponds to
+        a separation of the quiver into two disconnected parts, because
+        the radical layers encode all products between idempotents.
+        (2) At most one arrow exits each vertex exactly when each $Je_j$
+        is uniserial, by the definition of the left quiver. (3) The matrix
+        algebra has two arrows from the first two vertices on the right
+        and only one from the third, so $Q({}_RR)$ has at most one arrow
+        from each vertex, while $Q(R_R)$ has a vertex with two arrows.
+        (4) A typical left serial quiver is a disjoint union of oriented
+        cycles and paths.
+  \item \ref{exer:32.15}. (1) The idempotents $e_i$ lift to the basic
+        idempotents of $R$, and the arrows correspond to a basis of
+        $J/J^2$. The relations $I\le N$ eliminate paths of length at least
+        $2$. (2) A split basic algebra is determined by its quiver and its
+        ideal of relations; lifting representatives of arrows gives a
+        surjection $K[\mathcal{Q}]\to R$ with kernel in $N$. (3) For one
+        vertex and one arrow $\mathcal{Q}$, the path algebra is the
+        polynomial ring $K[X]$.
+\end{itemize}

@@ -1,0 +1,2586 @@
+\chapter{Functors Between Module Categories}
+\label{chap:5}
+
+Previous chapters studied a ring $R$ through the category $R\text{-}\mathbf{Mod}$
+of its left modules. They showed that this category holds much of the
+information about $R$. In this chapter we turn to the direct study of these
+categories. We look at maps between two module categories that respect
+addition and composition.
+
+Every module category has a special feature. For any two modules $M$ and $N$,
+the hom-set $\operatorname{Hom}_R(M,N)$ is an abelian group. We therefore study
+functors that respect this group structure. We follow Anderson and Fuller
+\cite[Chapter 5]{modules}. Sections~\ref{sec:5.1} and~\ref{sec:5.4} treat
+the two main classes of such functors: the Hom functors and the tensor
+functors. Sections~\ref{sec:5.2} and~\ref{sec:5.3} study the modules for
+which these functors are exact: projective, injective and flat modules.
+Section~\ref{sec:5.5} studies natural transformations between functors.
+
+\section{The Hom Functors and Exactness}
+\label{sec:5.1}
+
+Let $R$ be a ring and let $M$ be a left $R$-module. A basic example is the
+set of homomorphisms from $R$ to $M$. A homomorphism $f\colon R \to M$ is
+fixed by the value $f(1)$. The map $f \mapsto f(1)$ is an isomorphism from
+$\operatorname{Hom}_R(R,M)$ to $M$. Its inverse sends $m \in M$ to the map
+$r \mapsto rm$.
+
+A second example fixes an abelian group structure on the Hom sets. Let
+$U$, $M$ and $N$ be left $R$-modules, and let $f, g\colon M \to N$ be
+$R$-homomorphisms. The sum $f+g$ is a homomorphism. Hence
+$\operatorname{Hom}_R(M,N)$ is an abelian group under term-by-term addition.
+A functor between module categories in this book must respect this addition.
+
+\begin{definition}[Additive functor]
+\label{def:5.16.1}
+Let $\mathcal{C}$ be a full sub-category of $R\text{-}\mathbf{Mod}$ and let
+$\mathcal{D}$ be a full sub-category of $S\text{-}\mathbf{Mod}$. A functor
+$T\colon \mathcal{C} \to \mathcal{D}$ is \emph{additive} when
+\[
+  T(f+g) = T(f) + T(g)
+\]
+for all $M, N$ in $\mathcal{C}$ and all $f, g \in \operatorname{Hom}_R(M,N)$.
+The same condition defines an additive functor that reverses arrows. For a
+contravariant $T$ the map is
+$T\colon \operatorname{Hom}_R(M,N) \to
+\operatorname{Hom}_S(T(N),T(M))$.
+\end{definition}
+\lean{ModulesBook.Chapter5.additive_functor_map_add}
+\leancaption{Lean proof: an additive functor preserves sums of morphisms (Definition~\ref{def:5.16.1})}
+\begin{leancode}
+-- Lean proof: an additive functor preserves sums of morphisms.
+import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+
+open CategoryTheory
+
+namespace ModulesBook.Chapter5
+
+universe u v
+
+/-- An additive functor preserves sums of morphisms. -/
+theorem additive_functor_map_add {C : Type u} {D : Type v} [Category C]
+    [Category D] [Preadditive C] [Preadditive D] (F : C ⥤ D) [F.Additive]
+    {X Y : C} (f g : X ⟶ Y) :
+    F.map (f + g) = F.map f + F.map g :=
+  F.map_add
+
+end ModulesBook.Chapter5
+\end{leancode}
+
+The next example shows that the set of maps between two modules also carries
+a module structure over a second ring. Let $R$ and $S$ be rings, and let
+${}_R U_S$ be a bimodule. For a left $R$-module $M$, the group
+$\operatorname{Hom}_R(U,M)$ is a left $S$-module. The action is
+$(s f)(u) = f(u s)$ for $s \in S$, $f \in \operatorname{Hom}_R(U,M)$ and
+$u \in U$. In the same way, $\operatorname{Hom}_R(M,U)$ is a right
+$S$-module with $(f s)(m) = f(m) s$.
+
+\begin{definition}[Hom functors]
+\label{def:5.16.2}
+Let ${}_R U_S$ be a bimodule. Define
+\[
+  \operatorname{Hom}_R(U,-) \colon R\text{-}\mathbf{Mod}
+    \to S\text{-}\mathbf{Mod},
+\]
+on a module $M$ by $M \mapsto \operatorname{Hom}_R(U,M)$. On a homomorphism
+$f\colon M \to N$ it sends $f$ to the map
+$f_\ast\colon \gamma \mapsto f \circ \gamma$. Also define
+\[
+  \operatorname{Hom}_R(-,U) \colon R\text{-}\mathbf{Mod}
+    \to \mathbf{Mod}\text{-}S,
+\]
+on a module $M$ by $M \mapsto \operatorname{Hom}_R(M,U)$. On a homomorphism
+$f\colon M \to N$ it sends $f$ to the map
+$f^\ast\colon \gamma \mapsto \gamma \circ f$.
+\end{definition}
+
+\begin{theorem}[The Hom functors are additive]
+\label{thm:5.16.1}
+Let $R$ and $S$ be rings and let ${}_R U_S$ be a bimodule. Then
+$\operatorname{Hom}_R(U,-)\colon R\text{-}\mathbf{Mod} \to
+S\text{-}\mathbf{Mod}$ is an additive functor, and
+$\operatorname{Hom}_R(-,U)\colon R\text{-}\mathbf{Mod} \to
+\mathbf{Mod}\text{-}S$ is an additive functor that reverses arrows.
+\end{theorem}
+
+\begin{proof}
+Now consider the functor that reverses arrows. Let $g\colon M \to M'$ and
+$f\colon M' \to M''$ be $R$-homomorphisms. For every $\gamma \in \operatorname{Hom}_R(M'',U)$ we
+have
+\[
+  (fg)^\ast(\gamma) = \gamma \circ f \circ g
+  = g^\ast(f^\ast(\gamma)) = (g^\ast \circ f^\ast)(\gamma).
+\]
+Thus $\operatorname{Hom}_R(-,U)$ reverses composition. For $f, g\colon
+M \to N$ and $\gamma \in \operatorname{Hom}_R(N,U)$ we have
+\[
+  (f+g)^\ast(\gamma) = \gamma \circ (f+g)
+  = (\gamma \circ f) + (\gamma \circ g)
+  = f^\ast(\gamma) + g^\ast(\gamma).
+\]
+Thus $\operatorname{Hom}_R(-,U)$ preserves sums. The proof for the
+functor in the other direction is similar. Every map $f_\ast$ is an $S$-homomorphism by a
+direct check on the scalar action. Hence both functors are well defined and
+additive.
+\end{proof}
+
+\begin{proposition}[Additive functors preserve split exact sequences]
+\label{prop:5.16.2}
+Let $\mathcal{C}$ and $\mathcal{D}$ be full sub-categories of module
+categories, and let $F\colon \mathcal{C} \to \mathcal{D}$ be an additive
+functor. Let $G\colon \mathcal{C} \to \mathcal{D}$ be an additive
+contravariant functor. If
+\[
+  0 \to K \xrightarrow{\,f\,} M \xrightarrow{\,g\,} N \to 0
+\]
+is split exact in $\mathcal{C}$, then both sequences
+\[
+  0 \to F(K) \xrightarrow{F(f)} F(M) \xrightarrow{F(g)} F(N) \to 0
+\]
+and
+\[
+  0 \to G(N) \xrightarrow{G(g)} G(M) \xrightarrow{G(f)} G(K) \to 0
+\]
+are split exact in $\mathcal{D}$. In particular, if $g\colon M \to N$ is an
+isomorphism, then both $F(g)$ and $G(g)$ are isomorphisms.
+\end{proposition}
+
+\begin{proof}
+An additive functor sends the zero morphism to the zero morphism. A split
+exact sequence has the form $K \to K \oplus N \to N$ up to isomorphism. The
+claim now follows from Proposition~\ref{prop:5.16.3}, together with the
+identities $\sum_i \iota_i \pi_i = 1_M$ and $\pi_i \iota_j = \delta_{ij}$.
+If $g$ is an isomorphism, apply the result to the split exact sequence
+$0 \to 0 \to M \xrightarrow{g} N \to 0$.
+\end{proof}
+
+\begin{proposition}[Finite direct sums]
+\label{prop:5.16.3}
+Let $\mathcal{C}$, $\mathcal{D}$, $F$ and $G$ be as in
+Proposition~\ref{prop:5.16.2}. Let $M = M_1 \oplus \cdots \oplus M_n$ with
+injections $\iota_i$ and projections $\pi_i$. Then:
+\begin{enumerate}
+  \item $F(M)$ is a direct sum of $F(M_1), \ldots, F(M_n)$ with injections
+        $F(\iota_1), \ldots, F(\iota_n)$ and projections
+        $F(\pi_1), \ldots, F(\pi_n)$;
+  \item $G(M)$ is a direct sum of $G(M_1), \ldots, G(M_n)$ with injections
+        $G(\pi_1), \ldots, G(\pi_n)$ and projections
+        $G(\iota_1), \ldots, G(\iota_n)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We prove part (1). Since $F$ is additive and keeps composition, we have
+\[
+  \sum_{i=1}^n F(\iota_i) F(\pi_i)
+  = F\Bigl(\sum_{i=1}^n \iota_i \pi_i\Bigr)
+  = F(1_M) = 1_{F(M)}.
+\]
+Also $F(\pi_i) F(\iota_j) = F(\pi_i \iota_j) = F(\delta_{ij} 1_{M_j}) =
+\delta_{ij} 1_{F(M_j)}$. These identities are exactly the direct sum
+conditions. Part (2) follows from the same calculation, with the roles of
+$\iota_i$ and $\pi_i$ exchanged.
+\end{proof}
+
+\begin{proposition}[Hom converts products and sums]
+\label{prop:5.16.4}
+Let ${}_R U_S$ be a bimodule and let $(M_\alpha)_{\alpha \in A}$ be a family
+of left $R$-modules.
+\begin{enumerate}
+  \item If $(M, (q_\alpha))$ is a direct product of the $M_\alpha$, then
+        $(\operatorname{Hom}_R(U,M), (\operatorname{Hom}_R(U,q_\alpha)))$
+        is a direct product of the $S$-modules
+        $\operatorname{Hom}_R(U,M_\alpha)$.
+  \item If $(M, (\iota_\alpha))$ is a direct sum of the $M_\alpha$, then
+        $(\operatorname{Hom}_R(M,U), (\operatorname{Hom}_R(\iota_\alpha,U)))$
+        is a direct product of the right $S$-modules
+        $\operatorname{Hom}_R(M_\alpha,U)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (1) is an exercise. For part (2), let $(\pi_\alpha)$ be the projections
+of $\prod_\alpha \operatorname{Hom}_R(M_\alpha,U)$. By the universal
+property of the product there is an $S$-homomorphism
+\[
+  \eta \colon \operatorname{Hom}_R(M,U)
+    \to \prod_\alpha \operatorname{Hom}_R(M_\alpha,U)
+\]
+such that $\pi_\alpha \eta = \operatorname{Hom}_R(\iota_\alpha,U)$ for every
+$\alpha$. If $\eta(\gamma) = 0$, then $\gamma \iota_\alpha = 0$ for every
+$\alpha$. The images of the $\iota_\alpha$ span $M$, so $\gamma = 0$. Hence
+$\eta$ is injective. If $(\gamma_\alpha)$ is a family of maps $M_\alpha \to
+U$, the universal property of the direct sum gives a unique map $\gamma\colon
+M \to U$ with $\gamma \iota_\alpha = \gamma_\alpha$. Then $\eta(\gamma) =
+(\gamma_\alpha)$. Thus $\eta$ is also onto, and it is an
+isomorphism.
+\end{proof}
+
+\begin{corollary}[The Hom isomorphisms are natural]
+\label{cor:5.16.5}
+Let $(U_\alpha)_{\alpha \in A}$ be a family of left $R$-modules. For left
+$R$-modules $M$ and $N$ there are isomorphisms
+\[
+  \operatorname{Hom}_R\Bigl(\bigoplus_\alpha U_\alpha, M\Bigr)
+    \cong \prod_\alpha \operatorname{Hom}_R(U_\alpha, M)
+\]
+and
+\[
+  \operatorname{Hom}_R\Bigl(M, \prod_\alpha U_\alpha\Bigr)
+    \cong \prod_\alpha \operatorname{Hom}_R(M, U_\alpha)
+\]
+that are natural in $M$ and $N$. The next diagram shows the second
+isomorphism for a map $f\colon M \to N$:
+\[
+\begin{tikzcd}[column sep=large]
+  \operatorname{Hom}_R\bigl(N, \prod_\alpha U_\alpha\bigr)
+    \arrow[r, "\cong"] \arrow[d, "f^\ast"']
+  & \prod_\alpha \operatorname{Hom}_R(N, U_\alpha)
+    \arrow[d, "\prod_\alpha f^\ast"] \\
+  \operatorname{Hom}_R\bigl(M, \prod_\alpha U_\alpha\bigr)
+    \arrow[r, "\cong"']
+  & \prod_\alpha \operatorname{Hom}_R(M, U_\alpha).
+\end{tikzcd}
+\]
+\end{corollary}
+
+We note now when an additive functor preserves exactness. Let
+$0 \to K \xrightarrow{f} M \xrightarrow{g} N \to 0$ be a short exact
+sequence of left $R$-modules.
+
+\begin{definition}[Exact functors]
+\label{def:5.16.3}
+Let $F\colon \mathcal{C} \to \mathcal{D}$ be a functor between
+module categories. The functor $F$ is \emph{left exact} when the sequence
+$0 \to F(K) \to F(M) \to F(N)$ is exact for every short exact sequence
+$0 \to K \to M \to N \to 0$ in $\mathcal{C}$. It is \emph{right exact} when
+$F(K) \to F(M) \to F(N) \to 0$ is exact for every such sequence. A functor
+that is both left and right exact is \emph{exact}. For a contravariant
+functor $G$ the defining sequences are $0 \to G(N) \to G(M) \to G(K)$ for
+left exact and $G(N) \to G(M) \to G(K) \to 0$ for right exact.
+\end{definition}
+
+\begin{proposition}[The Hom functors are left exact]
+\label{prop:5.16.6}
+Let $0 \to K \xrightarrow{f} M \xrightarrow{g} N \to 0$ be an exact sequence
+of left $R$-modules, and let $U$ be a left $R$-module. Then the sequences
+\[
+  0 \to \operatorname{Hom}_R(U,K) \xrightarrow{f_\ast}
+    \operatorname{Hom}_R(U,M) \xrightarrow{g_\ast}
+    \operatorname{Hom}_R(U,N)
+\]
+and
+\[
+  0 \to \operatorname{Hom}_R(N,U) \xrightarrow{g^\ast}
+    \operatorname{Hom}_R(M,U) \xrightarrow{f^\ast}
+    \operatorname{Hom}_R(K,U)
+\]
+are exact.
+\end{proposition}
+\lean{ModulesBook.Chapter5.hom_left_exact}
+\leancaption{Lean proof of Proposition~\ref{prop:5.16.6} (left exactness of Hom)}
+\begin{leancode}
+-- Lean proof of Proposition 16.6 (left exactness of Hom).
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Bilinear
+import Mathlib.Algebra.Module.Submodule.Equiv
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.Algebra.Module.Submodule.LinearMap
+
+namespace ModulesBook.Chapter5
+
+universe u v
+
+/-- Proposition 16.6: if 0 -> K -> M -> N is exact, then the induced
+sequence 0 -> Hom(U, K) -> Hom(U, M) -> Hom(U, N) is exact. -/
+theorem hom_left_exact {R : Type u} [Ring R] {U K M N : Type v}
+    [AddCommGroup U] [Module R U] [AddCommGroup K] [Module R K]
+    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+    (f : K →ₗ[R] M) (g : M →ₗ[R] N) (hf : Function.Injective f)
+    (hfg : LinearMap.range f = LinearMap.ker g) :
+    Function.Injective (fun φ : U →ₗ[R] K => f.comp φ) ∧
+      ∀ ψ : U →ₗ[R] M, g.comp ψ = 0 ↔ ∃ φ : U →ₗ[R] K, f.comp φ = ψ := by
+  constructor
+  · intro φ₁ φ₂ h
+    ext u
+    exact hf (LinearMap.congr_fun h u)
+  · intro ψ
+    constructor
+    · intro hψ
+      classical
+      have hmem : ∀ u : U, ψ u ∈ LinearMap.range f := fun u => by
+        rw [hfg, LinearMap.mem_ker]
+        exact LinearMap.congr_fun hψ u
+      let g' : U →ₗ[R] LinearMap.range f :=
+        LinearMap.codRestrict (LinearMap.range f) ψ hmem
+      let e : K ≃ₗ[R] LinearMap.range f :=
+        LinearEquiv.ofBijective f.rangeRestrict (by
+          constructor
+          · intro x y h
+            exact hf (Subtype.ext_iff.mp h)
+          · intro y
+            obtain ⟨x, hx⟩ := y.2
+            exact ⟨x, Subtype.ext hx⟩)
+      refine ⟨e.symm.toLinearMap.comp g', ?_⟩
+      ext u
+      exact congrArg Subtype.val (e.apply_symm_apply (g' u))
+    · rintro ⟨φ, rfl⟩
+      ext u
+      have hmem : f (φ u) ∈ LinearMap.ker g := by
+        rw [← hfg]
+        exact LinearMap.mem_range_self f (φ u)
+      simpa using hmem
+
+end ModulesBook.Chapter5
+\end{leancode}
+
+\begin{proof}
+We prove the second sequence. Let $\gamma \in \operatorname{Hom}_R(N,U)$
+and suppose that $g^\ast(\gamma) = \gamma g = 0$. Since $g$ is onto,
+$\gamma = 0$. Thus $g^\ast$ is injective. Since $gf = 0$, we have $f^\ast
+g^\ast = (gf)^\ast = 0$. Hence $\operatorname{Im} g^\ast \subseteq \ker
+f^\ast$. Now let $\beta \in \ker f^\ast$. Then $\beta f = 0$, so
+$\ker \beta \supseteq \operatorname{Im} f = \ker g$. The factor theorem gives
+an $R$-homomorphism $\gamma\colon N \to U$ with $\beta = \gamma g =
+g^\ast(\gamma)$. Thus $\ker f^\ast \subseteq \operatorname{Im} g^\ast$. The
+first sequence is proved in the same way.
+\end{proof}
+
+\begin{example}
+The functor $\operatorname{Hom}_{\mathbb{Z}}(\mathbb{Z}/2\mathbb{Z},-)$ is
+not exact. The short exact sequence
+\[
+  0 \to \mathbb{Z} \xrightarrow{\times 2} \mathbb{Z}
+    \to \mathbb{Z}/2\mathbb{Z} \to 0
+\]
+maps to a sequence whose last map is not onto. Every homomorphism
+$\mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}$ is zero, since $\mathbb{Z}$ has no
+nonzero element of order $2$. The identity map of $\mathbb{Z}/2\mathbb{Z}$
+has no inverse image under $g^\ast$ or $g_\ast$.
+\end{example}
+
+\begin{definition}[Relative projective and injective modules]
+\label{def:5.16.4}
+Let $U$ and $M$ be left $R$-modules. The module $U$ is \emph{projective
+relative to $M$}, or \emph{$M$-projective}, when for every epimorphism
+$g\colon M \to N$ and every map $\gamma\colon U \to N$ there is a map
+$\beta\colon U \to M$ with $g\beta = \gamma$. The module $U$ is
+\emph{injective relative to $M$}, or \emph{$M$-injective}, when for every
+monomorphism $f\colon K \to M$ and every map $\gamma\colon K \to U$ there is
+a map $\beta\colon M \to U$ with $\beta f = \gamma$.
+\end{definition}
+
+\begin{proposition}[$M$-projective modules and exactness]
+\label{prop:5.16.7}
+Let $U$ and $M$ be left $R$-modules. The following statements are equivalent:
+\begin{enumerate}
+  \item[(a)] $U$ is $M$-projective;
+  \item[(b)] for every short exact sequence $0 \to K \to M \xrightarrow{g} N
+        \to 0$, the sequence $0 \to \operatorname{Hom}_R(U,K) \to
+        \operatorname{Hom}_R(U,M) \xrightarrow{g_\ast}
+        \operatorname{Hom}_R(U,N) \to 0$ is exact;
+  \item[(c)] for every submodule $K \le M$, every map $h\colon U \to M/K$
+        factors through the natural map $\pi_K\colon M \to M/K$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\Leftrightarrow$ (b). By Proposition~\ref{prop:5.16.6} we only need the
+the fact that $g_\ast$ is onto. This means that every map $\gamma\colon U \to N$
+lifts to a map $\beta\colon U \to M$ with $g\beta = \gamma$. That is exactly
+(a).
+
+(a) $\Rightarrow$ (c). Apply (a) to the epimorphism $\pi_K\colon M \to M/K$.
+
+(c) $\Rightarrow$ (a). Let $g\colon M \to N$ be an epimorphism and put
+$K = \ker g$. The factor theorem gives an isomorphism $h\colon N \to M/K$
+with $h g = \pi_K$. By (c) the map $h\gamma$ factors as $\pi_K \beta$ for
+some $\beta\colon U \to M$. Then $h g \beta = \pi_K \beta = h\gamma$. Since
+$h$ is an isomorphism, $g\beta = \gamma$.
+\end{proof}
+
+\begin{proposition}[$M$-injective modules and exactness]
+\label{prop:5.16.8}
+Let $U$ and $M$ be left $R$-modules. The following statements are equivalent:
+\begin{enumerate}
+  \item[(a)] $U$ is $M$-injective;
+  \item[(b)] for every short exact sequence $0 \to K \xrightarrow{f} M \to N
+        \to 0$, the sequence $0 \to \operatorname{Hom}_R(N,U) \to
+        \operatorname{Hom}_R(M,U) \xrightarrow{f^\ast}
+        \operatorname{Hom}_R(K,U) \to 0$ is exact;
+  \item[(c)] for every submodule $K \le M$, every map $h\colon K \to U$
+        extends to a map $\beta\colon M \to U$ with $\beta f = h$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proof is dual to the proof of Proposition~\ref{prop:5.16.7}, with the
+arrows reversed. By Proposition~\ref{prop:5.16.6} we only need to know
+when $f^\ast$ is onto. This holds exactly when every map $h\colon K \to U$
+extends to a map $\beta\colon M \to U$ with $\beta f = h$. That is (c).
+The factor theorem for the quotient $M/K$ gives the equivalence between
+(c) and the extension condition.
+\end{proof}
+
+\begin{definition}[Projective and injective modules]
+\label{def:5.16.5}
+A left $R$-module $P$ is \emph{projective} when it is projective relative to
+every left $R$-module. A left $R$-module $Q$ is \emph{injective} when it is
+injective relative to every left $R$-module.
+\end{definition}
+
+\begin{corollary}
+\label{cor:5.16.9}
+A left $R$-module $P$ is projective if and only if the functor
+$\operatorname{Hom}_R(P,-)$ is exact on $R\text{-}\mathbf{Mod}$. A left
+$R$-module $Q$ is injective if and only if the contravariant functor
+$\operatorname{Hom}_R(-,Q)$ is exact on $R\text{-}\mathbf{Mod}$.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:5.16.7} and Proposition~\ref{prop:5.16.8} to
+every middle term $M$. Exactness of the Hom functor is the condition (b) in
+each case.
+\end{proof}
+
+Let $\mathcal{P}(M)$ be the class of all $M$-projective modules and let
+$\mathcal{I}(M)$ be the class of all $M$-injective modules. Both classes
+contain $0$, every projective module and every injective module. We also
+define the projective domain of $U$ as $\mathcal{P}^{-1}(U) = \{M \mid U
+\text{ is } M\text{-projective}\}$. The injective domain
+$\mathcal{I}^{-1}(U)$ is defined in the same way.
+
+\begin{proposition}[Sum and product closures]
+\label{prop:5.16.10}
+Let $M$ be a left $R$-module and let $(V_\alpha)_{\alpha \in A}$ be a family
+of left $R$-modules.
+\begin{enumerate}
+  \item $\bigoplus_\alpha V_\alpha$ is $M$-projective if and only if each
+        $V_\alpha$ is $M$-projective.
+  \item $\prod_\alpha V_\alpha$ is $M$-injective if and only if each
+        $V_\alpha$ is $M$-injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Use Corollary~\ref{cor:5.16.5}. By that corollary,
+$\operatorname{Hom}_R(\bigoplus_\alpha V_\alpha, -) \cong
+\prod_\alpha \operatorname{Hom}_R(V_\alpha, -)$. A product of maps is
+onto exactly when each component is onto. This proves (1). Part (2) is the
+dual statement, using $\operatorname{Hom}_R(-, \prod_\alpha V_\alpha)
+\cong \prod_\alpha \operatorname{Hom}_R(-, V_\alpha)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.16.11}
+Let $(V_\alpha)_{\alpha \in A}$ be a family of left $R$-modules.
+\begin{enumerate}
+  \item $\bigoplus_\alpha V_\alpha$ is projective if and only if each
+        $V_\alpha$ is projective.
+  \item $\prod_\alpha V_\alpha$ is injective if and only if each
+        $V_\alpha$ is injective.
+\end{enumerate}
+\end{corollary}
+
+\begin{proposition}[Closure of projective and injective domains]
+\label{prop:5.16.12}
+Let $U$ be a left $R$-module.
+\begin{enumerate}
+  \item If $0 \to M' \to M \to M'' \to 0$ is exact and $U$ is
+        $M$-projective, then $U$ is projective relative to both $M'$ and
+        $M''$.
+  \item If $U$ is projective relative to each of $M_1, \ldots, M_n$, then
+        $U$ is $(\bigoplus_{i=1}^n M_i)$-projective.
+  \item If $U$ is finitely generated and $M_\alpha$-projective for every
+        $\alpha \in A$, then $U$ is $(\bigoplus_\alpha M_\alpha)$-projective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $0 \to M' \xrightarrow{f} M \xrightarrow{g} M'' \to 0$ be exact.
+If $h\colon M'' \to N$ is epic, then $hg$ is epic. Since $U$ is
+$M$-projective, $(hg)^\ast = g^\ast h^\ast$ is epic. Thus $g^\ast$ is epic,
+and $U$ is $M''$-projective. To treat $M'$, assume that $M' \le M$ and let
+$K' \le M'$. The quotient maps form a commutative diagram with rows
+$0 \to M' \to M \to M/M' \to 0$ and
+$0 \to M'/K' \to M/K' \to M/M' \to 0$. Apply $\operatorname{Hom}_R(U,-)$
+and the snake lemma. The cokernel of
+$\operatorname{Hom}_R(U,M') \to \operatorname{Hom}_R(U,M'/K')$ equals the
+cokernel of $\operatorname{Hom}_R(U,M) \to \operatorname{Hom}_R(U,M/K')$.
+The second map is onto because $U$ is $M$-projective. Hence the first map is
+onto, and $U$ is $M'$-projective.
+(2) follows from the direct sum rules. (3) A map
+from a finitely generated module has finitely generated image. That image
+lies in a finite direct sum of the $M_\alpha$. Part (2) now gives the lift.
+\end{proof}
+
+\begin{proposition}[Closure of injective domains]
+\label{prop:5.16.13}
+Let $U$ be a left $R$-module.
+\begin{enumerate}
+  \item If $0 \to M' \to M \to M'' \to 0$ is exact and $U$ is
+        $M$-injective, then $U$ is injective relative to both $M'$ and
+        $M''$.
+  \item If $U$ is $M_\alpha$-injective for every $\alpha \in A$, then $U$
+        is $(\bigoplus_\alpha M_\alpha)$-injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) is the same argument with the arrows reversed, using
+Proposition~\ref{prop:5.16.8}. (2) Let $M = \bigoplus_\alpha M_\alpha$, let
+$K \le M$ and let $h\colon K \to U$. Consider all extensions $f\colon L \to U$
+of $h$ with $K \le L \le M$. This family is inductive under inclusion, so a
+maximal extension exists. If its domain $N$ omits a summand $M_\alpha$, the
+restriction to $M_\alpha \cap N$ extends to $M_\alpha$. The two maps glue on
+$N + M_\alpha$ and contradict the maximal choice. Hence $N = M$.
+\end{proof}
+
+\begin{corollary}[Generators test the injective property]
+\label{cor:5.16.14}
+Let $U$ be a left $R$-module and let $G$ be a generator in
+$R\text{-}\mathbf{Mod}$.
+\begin{enumerate}
+  \item If $U$ is $G$-injective, then $U$ is injective.
+  \item If $U$ is finitely generated and $G$-projective, then $U$ is
+        projective.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Every left $R$-module is a quotient of a direct sum of copies of
+$G$. The claims now follow from Proposition~\ref{prop:5.16.12} and
+Proposition~\ref{prop:5.16.13}.
+\end{proof}
+\section{Projective Modules and Generators}
+\label{sec:5.2}
+
+A left $R$-module $P$ is projective when it is projective relative to every
+module. The lifting property is the key tool. Suppose we have a diagram
+\[
+\begin{tikzcd}
+  & P \arrow[d, "\gamma"] & \\
+  M \arrow[r, "g"'] & N \arrow[r] & 0
+\end{tikzcd}
+\]
+with exact bottom row. Since $P$ is projective, there is a map $\beta\colon P \to M$ with
+$g\beta = \gamma$. Over $R = \mathbb{Z}$, the module $P = \mathbb{Z}$ is
+projective. Given $\gamma\colon \mathbb{Z} \to N$, choose $m \in M$ with
+$g(m) = \gamma(1)$. Then $\beta(r) = rm$ lifts $\gamma$. In contrast,
+$P = \mathbb{Z}/2\mathbb{Z}$ is not projective. The identity map of
+$\mathbb{Z}/2\mathbb{Z}$ does not lift along the epimorphism
+$\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z}$.
+
+\begin{proposition}[Characterizations of projective modules]
+\label{prop:5.17.1}
+The following statements about a left $R$-module $P$ are equivalent:
+\begin{enumerate}
+  \item[(a)] $P$ is projective;
+  \item[(b)] for every epimorphism $f\colon M \to N$, the map
+        $\operatorname{Hom}_R(P,f)\colon \operatorname{Hom}_R(P,M) \to
+        \operatorname{Hom}_R(P,N)$ is epic;
+  \item[(c)] for every bimodule structure ${}_R P_S$, the functor
+        $\operatorname{Hom}_R(P_S,-)\colon R\text{-}\mathbf{Mod} \to
+        S\text{-}\mathbf{Mod}$ is exact;
+  \item[(d)] for every exact sequence $M' \to M \to M''$, the sequence
+        $\operatorname{Hom}_R(P,M') \to \operatorname{Hom}_R(P,M) \to
+        \operatorname{Hom}_R(P,M'')$ is exact.
+\end{enumerate}
+\end{proposition}
+\lean{ModulesBook.Chapter5.projective_iff_lifting}
+\leancaption{Lean proof of Proposition~\ref{prop:5.17.1} (projective modules lift along surjections)}
+\begin{leancode}
+-- Lean proof of Proposition 17.1 (projective modules lift along surjections).
+import Mathlib.Algebra.Module.Projective
+
+namespace ModulesBook.Chapter5
+
+universe u
+
+/-- Proposition 17.1: a module P is projective if and only if every map
+from P lifts along every surjective linear map. -/
+theorem projective_iff_lifting {R : Type u} [Ring R] {P : Type u}
+    [AddCommGroup P] [Module R P] :
+    Module.Projective R P ↔
+      ∀ {M N : Type u} [AddCommGroup M] [Module R M] [AddCommGroup N]
+        [Module R N] (f : M →ₗ[R] N) (g : P →ₗ[R] N),
+          Function.Surjective f → ∃ h : P →ₗ[R] M, f.comp h = g := by
+  constructor
+  · intro hP M N _ _ _ _ f g hf
+    exact Module.projective_lifting_property f g hf
+  · intro h
+    exact Module.Projective.of_lifting_property (fun f g hf => h f g hf)
+
+end ModulesBook.Chapter5
+\end{leancode}
+
+\begin{proof}
+The equivalence of (a) and (b) follows from
+Proposition~\ref{prop:5.16.7}. The equivalence of (a) and (c) also follows
+from Proposition~\ref{prop:5.16.7}, applied to every middle term. For (c)
+$\Leftrightarrow$ (d), an exact functor takes exact sequences to exact
+sequences. This is Exercise~\ref{ex:5.4}.
+\end{proof}
+
+The regular module ${}_R R$ is projective. Given a map $\gamma\colon R \to N$
+and an epimorphism $g\colon M \to N$, choose $m \in M$ with $g(m) =
+\gamma(1)$. The map $\beta(r) = rm$ is $R$-linear and satisfies $g\beta =
+\gamma$. A module isomorphic to $R^{(\Lambda)}$ for a set $\Lambda$ is
+\emph{free}. By Corollary~\ref{cor:5.16.11}, every direct sum of
+projectives is projective. Thus every free module is projective.
+
+\begin{proposition}[Projectives are direct summands of free modules]
+\label{prop:5.17.2}
+The following statements about a left $R$-module $P$ are equivalent:
+\begin{enumerate}
+  \item[(a)] $P$ is projective;
+  \item[(b)] every epimorphism $M \to P \to 0$ splits;
+  \item[(c)] $P$ is isomorphic to a direct summand of a free left
+        $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\Rightarrow$ (b). Let $f\colon M \to P$ be epic. Since $P$ is
+projective, there is $g\colon P \to M$ with $fg = 1_P$. Thus $f$ splits.
+
+(b) $\Rightarrow$ (c). Every module is a quotient of a free module.
+Apply (b) to such an epimorphism $f\colon F \to P$. A splitting gives a
+monomorphism $g\colon P \to F$ with $fg = 1_P$, so $F = \operatorname{Im}
+g \oplus \ker f \cong P \oplus \ker f$.
+
+(c) $\Rightarrow$ (a). Every free module is projective. Apply
+Corollary~\ref{cor:5.16.11} to a direct summand.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.17.3}
+A left $R$-module $P$ is finitely generated and projective if and only if
+there is a module $P'$ and an integer $n > 0$ with
+$P \oplus P' \cong R^{(n)}$.
+\end{corollary}
+
+\begin{proof}
+If $P$ is finitely generated, there is an epimorphism $R^{(n)} \to P \to 0$
+for some $n$. By Proposition~\ref{prop:5.17.2}, this epimorphism splits
+exactly when $P$ is projective.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.17.4}
+A ring $R$ is semisimple if and only if every left $R$-module is projective.
+\end{corollary}
+
+\begin{proof}
+By the semisimple structure theory, $R$ is semisimple exactly when every
+epimorphism in $R\text{-}\mathbf{Mod}$ splits. By
+Proposition~\ref{prop:5.17.2}, this holds exactly when every left module is
+projective.
+\end{proof}
+
+\subsection*{Generators}
+
+A left $R$-module $G$ is a \emph{generator} when it generates every left
+$R$-module. This means that for every left $R$-module $M$ there is a set $A$
+and an epimorphism $G^{(A)} \to M \to 0$. Generator and projective modules
+are dual in a sense. Projectives are those $P$ for which
+$\operatorname{Hom}_R(P,-)$ sends every epimorphism to an epimorphism.
+Generators are those $G$ for which $\operatorname{Hom}_R(G,-)$ reflects
+epimorphisms. The next proposition makes this precise.
+
+\begin{proposition}[Characterizations of generators]
+\label{prop:5.17.5}
+For a left $R$-module $G$ the following statements are equivalent:
+\begin{enumerate}
+  \item[(a)] $G$ is a generator;
+  \item[(b)] for every homomorphism $f$ in $R\text{-}\mathbf{Mod}$, if
+        $\operatorname{Hom}_R(G,f) = 0$, then $f = 0$;
+  \item[(c)] for every $f\colon M \to N$, if
+        $f_\ast\colon \operatorname{Hom}_R(G,M) \to
+        \operatorname{Hom}_R(G,N)$ is epic, then $f$ is epic;
+  \item[(d)] a sequence $M' \xrightarrow{f} M \xrightarrow{g} M''$ is exact
+        in $R\text{-}\mathbf{Mod}$ if the sequence
+        \[
+          \operatorname{Hom}_R(G,M') \xrightarrow{f_\ast}
+          \operatorname{Hom}_R(G,M) \xrightarrow{g_\ast}
+          \operatorname{Hom}_R(G,M'')
+        \]
+        is exact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\Leftrightarrow$ (b). A map $f$ is zero exactly when every image
+of a homomorphism into its domain lies in $\ker f$. Since $G$ generates
+every module, this tests $f$ on all maps from $G$.
+
+(a) $\Rightarrow$ (d). Let $G$ generate and suppose the Hom sequence is
+exact. Then $g_\ast f_\ast = (gf)_\ast = 0$, so $gf = 0$ by (b). Thus
+$\operatorname{Im} f \subseteq \ker g$. Let $x \in \ker g$. Since $G$
+generates $\ker g$, we can write $x = \sum_i \beta_i(y_i)$ with
+$\beta_i\colon G \to \ker g$ and $y_i \in G$. For each $i$, $g\beta_i = 0$.
+Thus $\beta_i$ is in the kernel of $f_\ast^\text{?}$ after the identification
+of the exact sequence. The exactness of the Hom sequence gives
+$\alpha_i\colon G \to M'$ with $f\alpha_i = \beta_i$. Hence
+$x = \sum_i f\alpha_i(y_i) \in \operatorname{Im} f$.
+
+(d) $\Rightarrow$ (c). If $f_\ast$ is epic, consider the sequence $M'
+\xrightarrow{f} M \to 0$. Its Hom sequence is exact at
+$\operatorname{Hom}_R(G,M)$, so (d) forces $f$ to be epic.
+
+(c) $\Rightarrow$ (a). By the trace criterion it is enough to show that the
+trace of $G$ in every module $M$ equals $M$. Let $\tau(M)$ be the trace,
+and let $i\colon \tau(M) \to M$ be the inclusion and $\pi\colon M \to
+M/\tau(M)$ the quotient. Every map from $G$ to $M/\tau(M)$ is zero, because
+its image lies in the quotient by the trace. Thus $\pi_\ast = 0$, so
+$\pi_\ast$ is epic only if $M/\tau(M) = 0$. By (c), $\pi$ is epic, so
+$\tau(M) = M$. Hence $G$ generates $M$.
+\end{proof}
+
+Since ${}_R R$ is a generator, a module generates ${}_R R$ exactly when it
+generates every module. The regular module is also finitely generated and
+projective. Therefore a module $G$ is a generator exactly when there is a
+split epimorphism $G^{(n)} \to R \to 0$. In other words:
+
+\begin{proposition}
+\label{prop:5.17.6}
+A left $R$-module $G$ is a generator if and only if for some module $R'$ and
+some integer $n > 0$ there is an isomorphism $G^{(n)} \cong R \oplus R'$.
+\end{proposition}
+
+\begin{proof}
+If $G$ is a generator, then $G^{(n)} \to R$ is an epimorphism. Since $R$ is
+projective, the epimorphism splits, so the source is $R \oplus R'$ for some
+$R'$. Conversely, if $G^{(n)} \cong R \oplus R'$, then $G$ generates $R$,
+and ${}_R R$ generates every module.
+\end{proof}
+
+Recall that a bimodule ${}_R Q_S$ is \emph{balanced} when the natural map
+$S \to \operatorname{End}_R(Q)$ is an isomorphism. It is \emph{faithfully
+balanced} when also the map $R \to \operatorname{End}_S(Q)$ is an
+isomorphism.
+
+\begin{lemma}
+\label{lemma:5.17.7}
+Let ${}_R Q_S$ be a faithfully balanced bimodule. Then ${}_R Q$ is a
+generator if and only if $Q_S$ is finitely generated and projective.
+\end{lemma}
+
+\begin{proof}
+Suppose first that ${}_R Q$ is a generator. Then
+$\operatorname{Hom}_R(Q,Q_S) \cong S_S$, because the right $S$-module
+structure on the Hom set is given by right multiplication. By
+Proposition~\ref{prop:5.17.6}, $Q^{(n)} \cong R \oplus R'$ for some $R'$.
+Apply $\operatorname{Hom}_R(-,Q_S)$. This gives
+\[
+  S^{(n)} \cong \operatorname{Hom}_R(Q^{(n)},Q_S)
+  \cong Q \oplus Q'
+\]
+for some right $S$-module $Q'$. By Corollary~\ref{cor:5.17.3}, $Q_S$ is
+finitely generated and projective.
+
+Conversely, if $Q_S$ is finitely generated and projective, then
+$Q^{(n)} \cong S \oplus Q'$. Since $R \cong \operatorname{End}_S(Q)$ as a
+ring, we get
+\[
+  Q^{(n)} \cong \operatorname{Hom}_S(S,Q)^{(n)}
+  \cong \operatorname{Hom}_S(S^{(n)},Q)
+  \cong R \oplus R'.
+\]
+Thus $Q$ generates $R$, hence every module, by Proposition~\ref{prop:5.17.6}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.17.8}
+A left $R$-module $G$ is a generator if and only if
+\begin{enumerate}
+  \item[(i)] ${}_R G$ is faithful and balanced, and
+  \item[(ii)] $G_{\operatorname{End}_R(G)}$ is finitely generated and
+        projective.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $G$ is a generator, write $G^{(n)} \cong R \oplus R'$ by
+Proposition~\ref{prop:5.17.6}. Proposition~14.2 and Exercise~4.14 of
+\cite[Chapters 4 and 1]{modules} give ring isomorphisms
+\[
+  \operatorname{BiEnd}({}_R G)
+  \cong \operatorname{BiEnd}({}_R G^{(n)})
+  \cong \operatorname{BiEnd}({}_R(R \oplus R')),
+\]
+and the composite map to $\operatorname{BiEnd}({}_R R)$ is injective.
+Composing with the natural map $\lambda_G\colon R \to
+\operatorname{BiEnd}({}_R G)$ gives the natural map $\lambda_R\colon R
+\to \operatorname{BiEnd}({}_R R)$, which is an isomorphism by
+Proposition~4.11. Hence the composite to $\operatorname{BiEnd}({}_R R)$
+is onto, and so it is an isomorphism. It follows that $\lambda_G$ is an
+isomorphism. Thus ${}_R G$ is faithful and balanced.
+Lemma~\ref{lemma:5.17.7} now gives (ii).
+The converse is Lemma~\ref{lemma:5.17.7}.
+\end{proof}
+
+\begin{proposition}[Projective generators]
+\label{prop:5.17.9}
+Let $P$ be a projective left $R$-module. Then the following statements are
+equivalent:
+\begin{enumerate}
+  \item[(a)] $P$ is a generator;
+  \item[(b)] $\operatorname{Hom}_R(P,T) \neq 0$ for every simple left
+        $R$-module $T$;
+  \item[(c)] $P$ generates every simple left $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The implications (a) $\Rightarrow$ (c) and (c) $\Rightarrow$ (b) are clear.
+For (b) $\Rightarrow$ (a), assume that $P$ satisfies (b). It is enough to
+show that $P$ generates $R$, or that its trace in $R$ is all of $R$. If the
+trace is a proper left ideal, it lies in some maximal left ideal
+$\mathfrak{m}$ of $R$. Then $R/\mathfrak{m}$ is simple, and there is a
+nonzero map $\gamma\colon P \to R/\mathfrak{m}$. Since $P$ is projective,
+$\gamma$ lifts to a map $P \to R$. Its image lies in the trace, hence in
+$\mathfrak{m}$, which makes $\gamma = 0$. This is a contradiction.
+\end{proof}
+
+\subsection*{Radicals of projective modules}
+
+Projective modules behave much like the regular module. The next result
+shows this for radicals.
+
+\begin{proposition}
+\label{prop:5.17.10}
+Let $R$ be a ring with radical $J = J(R)$. If $P$ is a projective left
+$R$-module, then $\operatorname{Rad} P = J P$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:5.17.2}, $P$ is a direct summand of a free module:
+$P \oplus P' = R^{(\Lambda)}$. The radical of a direct sum of modules is the
+direct sum of their radicals. The radical of $R^{(\Lambda)}$ is
+$J^{(\Lambda)} = J R^{(\Lambda)} = JP \oplus JP'$. Since $JP \subseteq
+\operatorname{Rad} P$ and $JP' \subseteq \operatorname{Rad} P'$, we must
+have $\operatorname{Rad} P = JP$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.17.11}
+Let $P$ be a projective left $R$-module with endomorphism ring
+$S = \operatorname{End}_R(P)$. For $a \in S$ we have
+$a \in J(S)$ if and only if $\operatorname{Im} a$ is a small submodule of
+$P$.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $\operatorname{Im} a$ is small in $P$. It is enough to
+show that the left ideal $Sa$ is small in $S$. Let $I \le S$ with $Sa + I =
+S$. Then $1_P = sa + b$ for some $s \in S$ and $b \in I$. Hence
+$P = P \cdot 1_P \subseteq \operatorname{Im} a + Pb$. Since
+$\operatorname{Im} a$ is small in $P$, we get $Pb = P$. Then $b$ is an
+epimorphism of $P$. Since $P$ is projective, $b$ splits, so $cb = 1_P$ for
+some $c \in S$. But $b \in I$, so $1_P \in I$ and $I = S$. Thus $Sa$ is
+small in $S$, and $a \in J(S)$.
+
+Conversely, let $a \in J(S)$ and let $K \le P$ with $\operatorname{Im} a + K
+= P$. Let $\pi\colon P \to P/K$ be the quotient map. The map
+$\pi a\colon P \to P/K$ is epic. Since $P$ is projective, there is $s \in S$
+with $\pi a s = \pi$. Then $(1_P - as)$ maps into $K$, so
+$(1_P - as)\pi = 0$. Since $a \in J(S)$, the element $1_P - as$ is
+invertible in $S$. Thus $\pi = 0$, so $K = P$. Hence $\operatorname{Im} a$
+is small in $P$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.17.12}
+Let $J = J(R)$. If $P$ is a projective left $R$-module with $JP$ small in
+$P$ (for example, when $P$ is finitely generated), then
+\[
+  J(\operatorname{End}_R(P)) = \operatorname{Hom}_R(P,JP)
+\]
+and
+\[
+  \operatorname{End}_R(P)/J(\operatorname{End}_R(P))
+    \cong \operatorname{End}_R(P/JP).
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:5.17.10}, $\operatorname{Rad} P = JP$. If $JP$ is
+small in $P$, then a submodule of $P$ is small exactly when it lies in
+$JP$. By Proposition~\ref{prop:5.17.11}, an endomorphism $a$ lies in the
+radical of $\operatorname{End}_R(P)$ exactly when $\operatorname{Im} a
+\subseteq JP$. This is the condition $a \in \operatorname{Hom}_R(P,JP)$.
+The quotient map gives the ring isomorphism
+$\operatorname{End}_R(P)/\operatorname{Hom}_R(P,JP) \cong
+\operatorname{End}_R(P/JP)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.17.13}
+Let $R$ be a ring with radical $J$, let $n \ge 1$, and let $e \in R$ be a
+nonzero idempotent. Then
+\[
+  J(M_n(R)) = M_n(J) \qquad\text{and}\qquad J(eRe) = eJe.
+\]
+\end{corollary}
+
+\begin{proof}
+There is a natural isomorphism $M_n(R) \cong \operatorname{End}_R(R^{(n)})$.
+Under it, the matrices with entries in $J$ are exactly the endomorphisms
+whose image lies in $J R^{(n)}$. Apply Corollary~\ref{cor:5.17.12}. Also
+$eRe \cong \operatorname{End}_R(Re)$, and the same corollary gives the
+second equality.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.17.14}
+Every nonzero projective left $R$-module contains a maximal submodule.
+\end{proposition}
+
+\begin{proof}
+Let $P$ be projective, and write $F = P \oplus P'$ with $F$ free. If $P$
+has no maximal submodule, then $P = \operatorname{Rad} P = JP$. Let
+$(x_\alpha)$ be a free basis of $F$ and let $e\colon F \to F$ be the
+projection onto $P$. For $x \in P$ the relation $x e = x$ together with
+$P = JP$ gives a finite matrix equation $[r_i](I - [a_{ij}]) = 0$. The
+matrix $[a_{ij}]$ has entries in $J(M_n(R))$, so it is quasi-regular. Thus
+$I - [a_{ij}]$ is invertible, and $[r_i] = 0$. Hence $x = 0$ and $P = 0$.
+\end{proof}
+
+\subsection*{Projective covers}
+
+Every free module is projective, and every module is generated by
+${}_R R$. Therefore:
+
+\begin{proposition}
+\label{prop:5.17.15}
+Every left $R$-module is a quotient of a projective module.
+\end{proposition}
+
+For some modules the epimorphism can be chosen minimal. That is,
+$f\colon P \to M$ is epic and $f|_L$ is not epic for any proper submodule
+$L < P$. By the definition of small submodules, this says $\ker f$ is small
+in $P$.
+
+\begin{definition}[Projective cover]
+\label{def:5.17.1}
+A pair $(P,p)$ is a \emph{projective cover} of a left $R$-module $M$ when
+$P$ is projective and $p\colon P \to M$ is an epimorphism with
+$\ker p \ll P$. We also call $P$ itself a projective cover of $M$.
+\end{definition}
+
+\begin{example}
+\label{ex:5.17.16}
+Let $e \in R$ be an idempotent. Then $Je = \operatorname{Rad}(Re)$ is small
+in $Re$, so the natural map $Re \to Re/Je$ is a projective cover. In
+contrast, the natural map $\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z}$ is not a
+projective cover, since $2\mathbb{Z}$ is not small in $\mathbb{Z}$. The
+module $\mathbb{Z}/2\mathbb{Z}$ has no projective cover.
+\end{example}
+
+\begin{lemma}[Fundamental lemma for projective covers]
+\label{lemma:5.17.17}
+Suppose $M$ has a projective cover $p\colon P \to M$. If $Q$ is projective
+and $q\colon Q \to M$ is epic, then $Q = P' \oplus P''$ such that
+\begin{enumerate}
+  \item[(1)] $P' \cong P$;
+  \item[(2)] $P'' \subseteq \ker q$;
+  \item[(3)] $q|_{P'}\colon P' \to M$ is a projective cover.
+\end{enumerate}
+Moreover, if $f\colon M_1 \to M_2$ is an isomorphism and $p_i\colon P_i \to
+M_i$ are projective covers, then there is an isomorphism $\tilde f\colon
+P_1 \to P_2$ with $p_2 \tilde f = f p_1$.
+\end{lemma}
+
+\begin{proof}
+Since $Q$ is projective, the map $q\colon Q \to M$ lifts along $p$: there
+is $h\colon Q \to P$ with $ph = q$. Because $p$ is small and $q$ is epic,
+$h$ is epic. Since $P$ is projective, $h$ splits: there is $g\colon P \to
+Q$ with $hg = 1_P$. Hence $Q = \operatorname{Im} g \oplus \ker h$. Put
+$P' = \operatorname{Im} g$ and $P'' = \ker h$. Then $P' \cong P$, and
+$P'' \subseteq \ker q$. Also $q(P') = M$, and $\ker(q|_{P'}) = g(\ker p)$
+is small in $P'$. So $q|_{P'}$ is a projective cover. The last claim
+follows by applying the first part to $q = f p_1$ and using that an
+onto endomorphism whose kernel is small is an isomorphism.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.17.18}
+Let $e$ and $f$ be idempotents in a ring $R$. Then the following are
+equivalent:
+\begin{enumerate}
+  \item[(a)] $Re \cong Rf$;
+  \item[(b)] $Re/Je \cong Rf/Jf$;
+  \item[(c)] $eR/eJ \cong fR/fJ$;
+  \item[(d)] $eR \cong fR$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\Rightarrow$ (b) is clear. Conversely, $Re \to Re/Je$ and $Rf \to
+Rf/Jf$ are projective covers. An isomorphism between their targets lifts
+by Lemma~\ref{lemma:5.17.17} to an isomorphism $Re \cong Rf$. The
+equivalence of (c) and (d) is symmetric. For (a) $\Leftrightarrow$ (d),
+apply $\operatorname{Hom}_R(-,R)$ to $Re \cong Rf$ to get $eR \cong fR$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.17.19}
+Let $R$ be a ring with radical $J = J(R)$. For a projective left
+$R$-module $P$ the following are equivalent:
+\begin{enumerate}
+  \item[(a)] $P$ is the projective cover of a simple left $R$-module;
+  \item[(b)] $JP$ is a small maximal submodule of $P$;
+  \item[(c)] $\operatorname{End}_R(P)$ is a local ring.
+\end{enumerate}
+If these conditions hold, then $P \cong Re$ for some idempotent $e \in R$.
+\end{proposition}
+
+\begin{proof}
+(a) $\Rightarrow$ (b). $P$ is a projective cover of a simple module exactly
+when $P$ has a small maximal submodule. The radical $JP$ lies in every
+maximal submodule, and every small submodule lies in $JP$ when $JP$ is
+small. Thus $JP$ is the required submodule.
+
+(b) $\Rightarrow$ (c). By Corollary~\ref{cor:5.17.12} and Schur's lemma,
+\[
+  \operatorname{End}_R(P)/J(\operatorname{End}_R(P))
+  \cong \operatorname{End}_R(P/JP)
+\]
+is a division ring. Hence $\operatorname{End}_R(P)$ is local.
+
+(c) $\Rightarrow$ (a). Suppose $\operatorname{End}_R(P)$ is local. Then
+$P \neq 0$, so $P$ has a maximal submodule $K$. If $K + L = P$ for some
+$L \le P$, the projective cover gives a map $P \to L/(L \cap K)$ whose
+image is not in $K$. Its composite with the projection is an endomorphism
+$s$ of $P$ with image not small. Thus $s \notin J(\operatorname{End}_R(P))$
+by Proposition~\ref{prop:5.17.11}, so $s$ is invertible and $L = P$. Hence
+$K$ is small in $P$. Finally, a projective cover of a simple module is a
+direct summand of $R$, so it has the form $Re$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.17.20}
+The following statements about an idempotent $e$ in a ring $R$ are
+equivalent:
+\begin{enumerate}
+  \item[(a)] $Re/Je$ is simple;
+  \item[(b)] $Je$ is the unique maximal submodule of $Re$;
+  \item[(c)] $eRe$ is a local ring;
+  \item[(d)] $eJ$ is the unique maximal submodule of $eR$;
+  \item[(e)] $eR/eJ$ is simple.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The equivalence of (a), (b) and (c) is Proposition~\ref{prop:5.17.19}
+applied to $P = Re$, with $\operatorname{End}_R(Re) \cong eRe$. The
+equivalence of (d) and (e) with the rest follows by passing to the opposite
+ring.
+\end{proof}
+\section{Injective Modules and Cogenerators}
+\label{sec:5.3}
+
+A left $R$-module $E$ is injective when it is injective relative to every
+left $R$-module. In the diagram
+\[
+\begin{tikzcd}
+  0 \arrow[r] & K \arrow[r, "f"] \arrow[d, "\gamma"'] & M \arrow[dl, "\beta"] \\
+  & E &
+\end{tikzcd}
+\]
+the map $f$ is the inclusion of a submodule. Injectivity says that every map
+$\gamma\colon K \to E$ extends to a map $\beta\colon M \to E$. The
+injective modules are the categorical duals of the projective modules.
+Over $R = \mathbb{Z}$, the injective modules are exactly the divisible
+abelian groups. The module $\mathbb{Z}$ is not injective. The map
+$2\mathbb{Z} \to \mathbb{Z}$ with $2 \mapsto 1$ cannot extend to
+$\mathbb{Z}$, because $2c = 1$ has no integer solution.
+
+\begin{proposition}[Characterizations of injective modules]
+\label{prop:5.18.1}
+The following statements about a left $R$-module $E$ are equivalent:
+\begin{enumerate}
+  \item[(a)] $E$ is injective;
+  \item[(b)] for every monomorphism $f\colon K \to M$, the map
+        $\operatorname{Hom}_R(f,E)\colon \operatorname{Hom}_R(M,E) \to
+        \operatorname{Hom}_R(K,E)$ is epic;
+  \item[(c)] for every bimodule structure ${}_R E_S$, the functor
+        $\operatorname{Hom}_R(-,E_S)\colon R\text{-}\mathbf{Mod} \to
+        \mathbf{Mod}\text{-}S$ is exact;
+  \item[(d)] for every exact sequence $M' \to M \to M''$ in
+        $R\text{-}\mathbf{Mod}$, the sequence $\operatorname{Hom}_R(M'',E)
+        \to \operatorname{Hom}_R(M,E) \to \operatorname{Hom}_R(M',E)$ is
+        exact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The equivalence of (a) and (b) is Proposition~\ref{prop:5.16.8}. For (c)
+use Proposition~\ref{prop:5.16.8} with every middle term, and for (d) use
+the fact that an exact functor takes exact sequences to exact sequences.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.18.2}
+Direct products and direct summands of injective modules are injective.
+\end{proposition}
+
+\begin{proof}
+Direct products follow from Corollary~\ref{cor:5.16.11}. If $E = E' \oplus
+E''$ with $E$ injective, then a map $K \to E'$ extends to $M \to E$ and
+projects to $M \to E'$. So $E'$ is injective.
+\end{proof}
+
+\begin{lemma}[Injective test lemma]
+\label{lemma:5.18.3}
+The following statements about a left $R$-module $E$ are equivalent:
+\begin{enumerate}
+  \item[(a)] $E$ is injective;
+  \item[(b)] $E$ is injective relative to ${}_R R$;
+  \item[(c)] for every left ideal $I \le R$ and every map $h\colon I \to E$,
+        there is $x \in E$ with $h(a) = ax$ for all $a \in I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\Leftrightarrow$ (b). This is Corollary~\ref{cor:5.16.14}, since
+${}_R R$ is a generator.
+
+(b) $\Rightarrow$ (c). Let $I \le R$ and let $h\colon I \to E$. Since $E$
+is $R$-injective, there is an extension $\tilde h\colon R \to E$. Put
+$x = \tilde h(1)$. Then $h(a) = \tilde h(a) = a x$ for all $a \in I$.
+
+(c) $\Rightarrow$ (b). Given $I \le R$, $h\colon I \to E$ and $x \in E$
+with $h(a) = ax$, the map $r \mapsto rx$ extends $h$. So $E$ is
+$R$-injective.
+\end{proof}
+
+Recall that an abelian group $Q$ is \emph{divisible} when $nQ = Q$ for
+every nonzero integer $n$.
+
+\begin{lemma}
+\label{lemma:5.18.4}
+An abelian group $Q$ is divisible if and only if $Q$ is injective as a
+$\mathbb{Z}$-module.
+\end{lemma}
+
+\begin{proof}
+Suppose $Q$ is divisible. Every nonzero ideal of $\mathbb{Z}$ has the form
+$\mathbb{Z} n$. If $h\colon \mathbb{Z} n \to Q$, then $h(n) = b$ for some
+$b \in Q$. Divisibility gives $a \in Q$ with $n a = b$. Then $j n \mapsto
+j a$ extends $h$. The injective test lemma applies. Conversely, if
+${}_{\mathbb{Z}} Q$ is injective and $a \in Q$, then the map
+$\mathbb{Z} n \to Q$, $j n \mapsto j a$, extends to multiplication by some
+$b \in Q$. Then $a = n b$.
+\end{proof}
+
+\begin{lemma}
+\label{lemma:5.18.5}
+If $Q$ is a divisible abelian group, then the left $R$-module
+$\operatorname{Hom}_{\mathbb{Z}}({}_R R,Q)$ is injective.
+\end{lemma}
+
+\begin{proof}
+Let $I \le R$ and let $h\colon I \to \operatorname{Hom}_{\mathbb{Z}}(R,Q)$
+be $R$-linear. Then $\gamma(a) = [h(a)](1)$ defines an abelian group map
+$I \to Q$. Since $Q$ is injective as a $\mathbb{Z}$-module, there is
+$\tilde\gamma\colon R \to Q$ extending $\gamma$. For $a \in I$ and $r \in
+R$ we have
+\[
+  (a \tilde\gamma)(r) = \tilde\gamma(ra) = \gamma(ra)
+  = [h(ra)](1) = [h(a)](r).
+\]
+Thus $h(a)$ is multiplication by $\tilde\gamma$. The injective test lemma
+gives the claim.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.18.6}
+Every left $R$-module is embedded in an injective left $R$-module.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a left $R$-module. There is an epimorphism $\mathbb{Z}^{(A)}
+\to M$ for some set $A$. Embed $\mathbb{Z}^{(A)}/\ker f$ in a divisible
+group $Q$, using the fact that divisible groups are injective and every
+group is embedded in a product of copies of $\mathbb{Q}/\mathbb{Z}$. Then
+$M \le Q$ as an abelian group. Now
+\[
+  M \cong \operatorname{Hom}_R(R,M) \subseteq
+  \operatorname{Hom}_{\mathbb{Z}}(R,M) \subseteq
+  \operatorname{Hom}_{\mathbb{Z}}(R,Q).
+\]
+Lemma~\ref{lemma:5.18.5} shows that the last module is injective.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.18.7}
+A left $R$-module $E$ is injective if and only if every monomorphism with
+codomain $E$ splits.
+\end{proposition}
+
+\begin{proof}
+If $E$ is injective, apply the extension property to the identity map of $E$
+and a submodule inclusion of $E$. Conversely, if every
+monomorphism into $E$ splits, embed $E$ in an injective module $Q$ by
+Proposition~\ref{prop:5.18.6}. The inclusion splits, so $E$ is a direct
+summand of $Q$. Proposition~\ref{prop:5.18.2} shows that $E$ is injective.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.18.8}
+A ring $R$ is semisimple if and only if every left $R$-module is injective.
+\end{corollary}
+
+\begin{proof}
+By the semisimple structure theory, $R$ is semisimple exactly when every
+short exact sequence splits. By Proposition~\ref{prop:5.18.7}, this is
+equivalent to every module being injective.
+\end{proof}
+
+\subsection*{Injective envelopes}
+
+Every module $M$ is embedded in an injective module. This leads to a notion dual
+to projective covers: a minimal essential embedding of $M$ in an injective
+module.
+
+\begin{definition}[Injective envelope]
+\label{def:5.18.1}
+A pair $(E,i)$ is an \emph{injective envelope} of a left $R$-module $M$
+when $E$ is injective and $i\colon M \to E$ is an essential monomorphism.
+We also call $E$ an injective envelope of $M$.
+\end{definition}
+
+\begin{lemma}[Fundamental lemma for injective envelopes]
+\label{lemma:5.18.9}
+Let $i\colon M \to E$ be an injective envelope. If $Q$ is injective and
+$q\colon M \to Q$ is a monomorphism, then $Q = E' \oplus E''$ such that
+\begin{enumerate}
+  \item[(1)] $E' \cong E$;
+  \item[(2)] $\operatorname{Im} q \subseteq E'$;
+  \item[(3)] $q\colon M \to E'$ is an injective envelope.
+\end{enumerate}
+Moreover, injective envelopes are unique to within isomorphism over $M$.
+\end{lemma}
+
+\begin{proof}
+The proof is dual to that of Lemma~\ref{lemma:5.17.17}. Observe that
+$q(M) \cap E = M$ is essential in $E$, and adjust the decomposition of $Q$ by
+the injective property of $E$. The uniqueness follows by applying the first part
+twice.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.18.10}
+Every left $R$-module has an injective envelope. It is unique to within
+isomorphism.
+\end{theorem}
+
+\begin{proof}
+Let $M$ be a left $R$-module. By Proposition~\ref{prop:5.18.6} there is an
+injective module $Q$ with $M \le Q$. The set of submodules $N \le Q$ with
+$M \trianglelefteq N$ (that is, $M$ essential in $N$) is inductive under
+inclusion, so it has a maximal member $E$. Choose a maximal submodule $E'$
+of $Q$ with $E \cap E' = 0$. The quotient $(E \oplus E')/E'$ is essential
+in $Q/E'$. The injective property of $Q$ and the essential map give $Q = E \oplus E'$.
+Then $E$ is injective by Proposition~\ref{prop:5.18.2}. Uniqueness is
+Lemma~\ref{lemma:5.18.9}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.18.11}
+The following statements about a monomorphism $i\colon M \to E$ are
+equivalent:
+\begin{enumerate}
+  \item[(a)] $i\colon M \to E$ is an injective envelope;
+  \item[(b)] $E$ is injective and every monomorphism $j\colon M \to Q$ with
+        $Q$ injective factors through $i$ by a monomorphism $g\colon E \to
+        Q$;
+  \item[(c)] $i$ is essential and every essential monomorphism $f\colon M
+        \to N$ factors through $i$ by a monomorphism $g\colon N \to E$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The injective property gives the maps $g$ in each direction, and the essential
+property makes them monomorphisms. For the converse, apply Theorem~\ref{thm:5.18.10} and
+Lemma~\ref{lemma:5.18.9}.
+\end{proof}
+
+We write $E(M)$ for an injective envelope of $M$ and identify $M$ with its
+image in $E(M)$.
+
+\begin{proposition}
+\label{prop:5.18.12}
+In the category of left $R$-modules:
+\begin{enumerate}
+  \item[(1)] $M$ is injective if and only if $M = E(M)$;
+  \item[(2)] if $M \trianglelefteq N$, then $E(M) = E(N)$;
+  \item[(3)] if $M \le Q$ with $Q$ injective, then $Q = E(M) \oplus E'$;
+  \item[(4)] if $\bigoplus_\alpha E(M_\alpha)$ is injective (for example,
+        when the index set is finite), then
+        $E(\bigoplus_\alpha M_\alpha) = \bigoplus_\alpha E(M_\alpha)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) follows from the definition. For (2), $M$ is essential in $N$, and
+$N$ is essential in $E(N)$, so $M$ is essential in $E(N)$. Thus $E(N)$ is
+an injective envelope of $M$. Part (3) is Lemma~\ref{lemma:5.18.9}. Part
+(4) follows because the canonical map $\bigoplus_\alpha M_\alpha \to
+\bigoplus_\alpha E(M_\alpha)$ is essential, and the target is injective.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.18.13}
+For a ring $R$ the following are equivalent:
+\begin{enumerate}
+  \item[(a)] every direct sum of injective left $R$-modules is injective;
+  \item[(b)] $E(\bigoplus_\alpha M_\alpha) = \bigoplus_\alpha E(M_\alpha)$
+        for every family of left $R$-modules;
+  \item[(c)] $R$ is left noetherian.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\Leftrightarrow$ (b) follows from Proposition~\ref{prop:5.18.12}.
+For (a) $\Rightarrow$ (c), take an ascending chain $I_1 \le I_2 \le \cdots$
+of left ideals and $I = \bigcup_n I_n$. Define $f\colon I \to
+\bigoplus_n E(R/I_n)$ by the natural quotients. By the injective test
+lemma, $f$ is multiplication by some $x$ in the sum. Therefore $x$ lies in
+a finite sum of the summands, which forces the chain to stabilize. For
+(c) $\Rightarrow$ (a), the injective test lemma reduces to a finitely
+generated ideal, whose image lies in a finite direct sum of injectives.
+\end{proof}
+
+\subsection*{Cogenerators}
+
+A module $C$ is a \emph{cogenerator} when every left $R$-module is
+embedded in a product of copies of $C$.
+
+\begin{proposition}
+\label{prop:5.18.14}
+For a left $R$-module $C$ the following statements are equivalent:
+\begin{enumerate}
+  \item[(a)] $C$ is a cogenerator;
+  \item[(b)] for every homomorphism $f$ in $R\text{-}\mathbf{Mod}$, if
+        $\operatorname{Hom}_R(f,C) = 0$, then $f = 0$;
+  \item[(c)] for every $f\colon M \to N$, if $f^\ast\colon
+        \operatorname{Hom}_R(N,C) \to \operatorname{Hom}_R(M,C)$ is epic,
+        then $f$ is monic;
+  \item[(d)] a sequence $M' \xrightarrow{f} M \xrightarrow{g} M''$ is exact
+        if $\operatorname{Hom}_R(M'',C) \xrightarrow{g^\ast}
+        \operatorname{Hom}_R(M,C) \xrightarrow{f^\ast}
+        \operatorname{Hom}_R(M',C)$ is exact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proof is dual to that of Proposition~\ref{prop:5.17.5}. For
+(a) $\Leftrightarrow$ (b), the reject of $C$ in $M$ is the set of elements
+killed by all maps $M \to C$. A module is cogenerated by $C$ exactly when
+its reject is zero.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.18.15}
+Let $E$ be an injective left $R$-module. The following are equivalent:
+\begin{enumerate}
+  \item[(a)] $E$ is a cogenerator;
+  \item[(b)] $\operatorname{Hom}_R(T,E) \neq 0$ for every simple left
+        $R$-module $T$;
+  \item[(c)] $E$ cogenerates every simple left $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proof is dual to Proposition~\ref{prop:5.17.9}. Given a nonzero element
+$x \in M$, choose a maximal submodule of $Rx$ and use (b) to get a nonzero
+map $Rx \to E$. Extend it to $M$ by the injective property.
+\end{proof}
+
+Let $\mathcal{S}$ contain one simple module from each isomorphism class of
+left $R$-modules.
+
+\begin{corollary}
+\label{cor:5.18.16}
+The module $C_0 = \bigoplus_{T \in \mathcal{S}} E(T)$ is a cogenerator.
+Moreover, a left $R$-module $C$ is a cogenerator if and only if:
+\begin{enumerate}
+  \item[(a)] $E(T)$ is isomorphic to a direct summand of $C$ for every
+        simple $T$, and
+  \item[(b)] $C_0$ is isomorphic to a submodule of $C$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The product $\prod_{T \in \mathcal{S}} E(T)$ is both injective and a
+cogenerator. It is cogenerated by its direct sum $C_0$, so the second
+claim follows from the embedding criterion. For the rest, the essential
+envelopes of the simple submodules of $C$ are independent and form a copy
+of $C_0$ inside $C$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.18.17}
+A left $R$-module $M$ is finitely cogenerated if and only if for every
+family $(U_\alpha)$ and every monomorphism $0 \to M \to \prod_\alpha
+U_\alpha$, there is a finite subset $F$ with a monomorphism $0 \to M \to
+\prod_{\alpha \in F} U_\alpha$.
+\end{corollary}
+
+\begin{proof}
+For the hard direction, $M$ is cogenerated by the injective envelopes of
+simple modules. The hypothesis gives a finite set $T_1, \ldots, T_n$ of
+simple modules with $M$ embedded in $E(T_1) \oplus \cdots \oplus E(T_n)$.
+The latter module has a finite essential socle, so it is finitely
+cogenerated.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.18.18}
+A module $M$ is finitely cogenerated if and only if
+$E(M) \cong E(T_1) \oplus \cdots \oplus E(T_n)$ for some finite set of
+simple modules $T_1, \ldots, T_n$.
+\end{proposition}
+
+\begin{proof}
+If $\operatorname{Soc} M = T_1 \oplus \cdots \oplus T_n$ is essential in
+$M$, then $E(M)$ is the direct sum of the $E(T_i)$ because the index set is
+finite and the sum is injective. Conversely, a finite sum of injective
+envelopes of simple modules has a finite essential socle, so every
+submodule is finitely cogenerated.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.18.19}
+With $\mathcal{S}$ as above, the module
+\[
+  Q = \prod_{T \in \mathcal{S}} E(T)
+\]
+is an injective cogenerator. Moreover, $Q = E(C_0)$, and $Q$ is embedded in
+every injective cogenerator.
+\end{corollary}
+
+\begin{proof}
+The module $Q$ is injective and contains a copy of every simple module, so it is an
+injective cogenerator by Proposition~\ref{prop:5.18.15}. Since $C_0$ is
+essential in $Q$, we have $Q = E(C_0)$. The last claim follows from
+Corollary~\ref{cor:5.18.16}.
+\end{proof}
+
+\subsection*{Endomorphism rings of injective modules}
+
+The next results are dual to Propositions~\ref{prop:5.17.11} and
+\ref{cor:5.17.12}.
+
+\begin{proposition}
+\label{prop:5.18.20}
+Let $E$ be an injective left $R$-module with endomorphism ring
+$S = \operatorname{End}_R(E)$. For $a \in S$ we have
+$a \in J(S)$ if and only if $\ker a$ is essential in $E$.
+\end{proposition}
+
+\begin{proof}
+Let $a \in S$. Replacing $a$ by $1 - s a$ turns the condition on the kernel
+into a condition on the image. Suppose $\ker a \trianglelefteq E$. It
+is enough to show that the right ideal $aS$ is small in $S$. If $aS + I = S$
+for a right ideal $I$, then $1_E = a s + b$ for some $b \in I$. On the
+essential submodule $\ker a$ we have $bs = s$, so $s$ is mono. Since $E$
+is injective, $s$ splits and is an isomorphism. Thus $I = S$. The converse
+is the dual argument.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.18.21}
+Let $E$ be an injective left $R$-module with $\operatorname{Soc} E$
+essential in $E$. Let $S = \operatorname{End}_R(E)$. Then
+\[
+  J(S) = \operatorname{Hom}_R(E, \operatorname{Soc} E)
+  \qquad\text{and}\qquad
+  S/J(S) \cong \operatorname{End}_R(\operatorname{Soc} E).
+\]
+\end{corollary}
+
+\begin{proof}
+This is dual to Corollary~\ref{cor:5.17.12}. A submodule of $E$ is small
+in the dual sense exactly when it is contained in the socle. The map
+$a \mapsto a|_{\operatorname{Soc} E}$ gives the quotient isomorphism.
+\end{proof}
+\section{The Tensor Functors and Flat Modules}
+\label{sec:5.4}
+
+There is a second large class of additive functors between module
+categories: the tensor functors. They come from multilinear algebra. A
+balanced map is the module version of a bilinear map. The tensor product
+turns every balanced map into a linear map.
+
+\begin{definition}[Balanced map]
+\label{def:5.19.1}
+Let $M_R$ be a right $R$-module and ${}_R N$ a left $R$-module. Let $A$ be
+an abelian group. A function $\beta\colon M \times N \to A$ is
+\emph{$R$-balanced} when for all $m, m_i \in M$, $n, n_i \in N$ and $r \in R$:
+\begin{enumerate}
+  \item[(1)] $\beta(m_1 + m_2, n) = \beta(m_1, n) + \beta(m_2, n)$;
+  \item[(2)] $\beta(m, n_1 + n_2) = \beta(m, n_1) + \beta(m, n_2)$;
+  \item[(3)] $\beta(mr, n) = \beta(m, rn)$.
+\end{enumerate}
+\end{definition}
+
+A familiar example is scalar multiplication $R \times R \to R$, $(a,b)
+\mapsto ab$, which is $R$-balanced. Another example is the inner product
+on a vector space over a field. In general, $M \otimes_R N$ is not an
+$R$-module. Its construction only uses an abelian group.
+
+\begin{definition}[Tensor product]
+\label{def:5.19.2}
+Let $M_R$ and ${}_R N$ be modules. A pair $(T,\tau)$ consisting of an
+abelian group $T$ and an $R$-balanced map $\tau\colon M \times N \to T$ is
+a \emph{tensor product} of $M_R$ and ${}_R N$ when for every abelian group
+$A$ and every $R$-balanced map $\beta\colon M \times N \to A$ there is a
+unique group homomorphism $f\colon T \to A$ with $f\tau = \beta$.
+\end{definition}
+
+\begin{proposition}[Uniqueness of tensor products]
+\label{prop:5.19.1}
+If $(T,\tau)$ and $(T',\tau')$ are two tensor products of $(M_R,{}_R N)$,
+then there is an isomorphism $f\colon T \to T'$ with $f\tau = \tau'$.
+\end{proposition}
+
+\begin{proof}
+The universal property applied to $\tau'$ gives $f\colon T \to T'$ with
+$f\tau = \tau'$. Applied to $\tau$ it gives $g\colon T' \to T$ with
+$g\tau' = \tau$. Then $(gf)\tau = \tau$ and $(fg)\tau' = \tau'$. By
+uniqueness in the definition, $gf = 1_T$ and $fg = 1_{T'}$.
+\end{proof}
+
+\begin{proposition}[Existence of tensor products]
+\label{prop:5.19.2}
+For every pair $(M_R,{}_R N)$ a tensor product exists.
+\end{proposition}
+
+\begin{proof}
+Let $F = \mathbb{Z}^{(M \times N)}$ be the free abelian group with basis
+the symbols $(m,n)$. Let $K$ be the subgroup generated by all elements
+\[
+  (m_1+m_2,n) - (m_1,n) - (m_2,n), \quad
+  (m,n_1+n_2) - (m,n_1) - (m,n_2), \quad
+  (mr,n) - (m,rn).
+\]
+Put $T = F/K$ and $\tau(m,n) = (m,n) + K$. Given an $R$-balanced map
+$\beta\colon M \times N \to A$, there is a group map $h\colon F \to A$ with
+$h(m,n) = \beta(m,n)$. Since $\beta$ is balanced, $K \subseteq \ker h$, so
+$h$ factors through a map $f\colon T \to A$ with $f\tau = \beta$. Since
+$\tau(M \times N)$ spans $T$, the map $f$ is unique.
+\end{proof}
+
+We write $M \otimes_R N$ for $T$ and $m \otimes n$ for $\tau(m,n)$. The
+description of a tensor product can now be stated as follows.
+
+\begin{proposition}
+\label{prop:5.19.3}
+For every $R$-balanced map $\beta\colon M \times N \to A$ there is a unique
+group homomorphism $f\colon M \otimes_R N \to A$ such that
+$f(m \otimes n) = \beta(m,n)$ for all $m \in M$ and $n \in N$.
+\end{proposition}
+
+\begin{proposition}
+\label{prop:5.19.4}
+Each element of $M \otimes_R N$ is a finite sum of the form
+$\sum_i (m_i \otimes n_i)$. Moreover, for all $m, m_i \in M$, $n, n_i \in N$
+and $r \in R$:
+\[
+\begin{aligned}
+  (m_1+m_2) \otimes n &= (m_1 \otimes n) + (m_2 \otimes n), \\
+  m \otimes (n_1+n_2) &= (m \otimes n_1) + (m \otimes n_2), \\
+  mr \otimes n &= m \otimes rn.
+\end{aligned}
+\]
+\end{proposition}
+
+The set of pure tensors $\{m \otimes n\}$ spans $M \otimes_R N$, but in
+general it is not all of $M \otimes_R N$. Also, the representation of an
+element as a finite sum of pure tensors need not be unique.
+
+\begin{proposition}[Bimodule structures on tensor products]
+\label{prop:5.19.5}
+If ${}_S M_R$ and ${}_R N_T$ are bimodules, then $M \otimes_R N$ is an
+$S$--$T$-bimodule with
+\[
+  s(m \otimes n) = (sm) \otimes n, \qquad
+  (m \otimes n)t = m \otimes (nt).
+\]
+\end{proposition}
+
+\begin{proof}
+For each $s \in S$, the map $(m,n) \mapsto (sm) \otimes n$ is
+$R$-balanced, so it induces an endomorphism of the abelian group
+$M \otimes_R N$. The action defines a ring map $S \to
+\operatorname{End}_{\mathbb{Z}}(M \otimes_R N)$. The right $T$-action is
+similar, and the two actions commute on pure tensors.
+\end{proof}
+
+\begin{proposition}[Tensor product with the regular module]
+\label{prop:5.19.6}
+For every right $R$-module $M_R$ there is an $R$-isomorphism
+$\eta\colon M \otimes_R R \to M$ with $\eta(m \otimes r) = mr$ and
+$\eta^{-1}(m) = m \otimes 1$. For every left $R$-module ${}_R N$ there is
+an $R$-isomorphism $\mu\colon R \otimes_R N \to N$ with
+$\mu(r \otimes n) = rn$ and $\mu^{-1}(n) = 1 \otimes n$. If the modules
+carry a second side, these maps are bimodule isomorphisms.
+\end{proposition}
+
+\begin{proof}
+The map $(m,r) \mapsto mr$ is balanced, so it induces $\eta$. The map
+$m \mapsto m \otimes 1$ is a right $R$-homomorphism by
+Proposition~\ref{prop:5.19.4}. Clearly $\eta \eta' = 1_M$. Since every
+element of $M \otimes_R R$ is a finite sum of $m \otimes 1$, we also have
+$\eta' \eta = 1$. The proof for $\mu$ is the same.
+\end{proof}
+
+Next we tensor two homomorphisms.
+
+\begin{lemma}
+\label{lemma:5.19.7}
+Let
+\[
+  f, f_1, f_2 \in \operatorname{Hom}_R(M,M')
+  \quad\text{and}\quad
+  g, g_1, g_2 \in \operatorname{Hom}_R(N,N')
+\]
+for modules $M_R, M'_R, {}_R N, {}_R N'$. Then:
+\[
+\begin{aligned}
+  (f_1+f_2) \otimes g &= (f_1 \otimes g) + (f_2 \otimes g), \\
+  f \otimes (g_1+g_2) &= (f \otimes g_1) + (f \otimes g_2), \\
+  f \otimes 0 &= 0 \otimes g = 0, \\
+  1_M \otimes 1_N &= 1_{M \otimes_R N}.
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+All identities hold on pure tensors $m \otimes n$, which span the tensor
+product.
+\end{proof}
+
+\begin{lemma}
+\label{lemma:5.19.8}
+Given $R$-homomorphisms $f\colon M \to M'$, $f'\colon M' \to M''$ and
+$g\colon N \to N'$, $g'\colon N' \to N''$, we have
+\[
+  (f' \otimes g')(f \otimes g) = (f'f) \otimes (g'g).
+\]
+\end{lemma}
+
+\begin{proof}
+Check on pure tensors $m \otimes n$.
+\end{proof}
+
+\begin{lemma}
+\label{lemma:5.19.9}
+Suppose $(M_R, (i_\alpha))$ is a direct sum of $(M_\alpha)$ and
+$({}_R N, (j_\beta))$ is a direct sum of $(N_\beta)$. Then
+$(M \otimes_R N, (i_\alpha \otimes j_\beta))$ is a direct sum of
+$M_\alpha \otimes_R N_\beta$.
+\end{lemma}
+
+\begin{proof}
+Let $p_\alpha\colon M \to M_\alpha$ and $q_\beta\colon N \to N_\beta$ be
+the projections. The maps $i_\alpha \otimes j_\beta$ and $p_\alpha \otimes
+q_\beta$ satisfy the direct sum identities. Each element $m \otimes n$ has
+only finitely many nonzero components $p_\alpha(m)$ and $q_\beta(n)$.
+Apply the direct sum criterion.
+\end{proof}
+
+\begin{theorem}[Tensor functors]
+\label{thm:5.19.10}
+Let $R$ and $S$ be rings and let ${}_R V_S$ be a bimodule. Then
+\[
+  ({}_S V \otimes_R -)\colon R\text{-}\mathbf{Mod} \to S\text{-}\mathbf{Mod},
+  \qquad M \mapsto V \otimes_R M,
+\]
+and
+\[
+  (- \otimes_S V_R)\colon \mathbf{Mod}\text{-}S \to
+  \mathbf{Mod}\text{-}R, \qquad N \mapsto N \otimes_S V,
+\]
+are additive functors that preserve arbitrary direct sums.
+\end{theorem}
+
+\begin{proof}
+By Lemmas~\ref{lemma:5.19.7} and \ref{lemma:5.19.8}, tensor product with a
+map gives an additive functor. Preservation of direct sums follows from
+Lemma~\ref{lemma:5.19.9}. The left $S$-module structure on $V \otimes_R M$
+is given by Proposition~\ref{prop:5.19.5}, and tensor maps are
+$S$-linear on pure tensors.
+\end{proof}
+
+We state the relation between tensor and Hom.
+
+\begin{lemma}[Tensor and Hom]
+\label{lemma:5.19.11}
+Given modules ${}_S U_R$, ${}_S N$ and an $R$-homomorphism $f\colon M' \to
+M$, there are natural isomorphisms $\Phi$ and $\Phi'$ that make the
+diagram
+\[
+\begin{tikzcd}[column sep=large]
+  \operatorname{Hom}_R(M, \operatorname{Hom}_S(U,N))
+    \arrow[r, "\Phi"] \arrow[d, "f^\ast"']
+  & \operatorname{Hom}_S(U \otimes_R M, N)
+    \arrow[d, "f^\ast"] \\
+  \operatorname{Hom}_R(M', \operatorname{Hom}_S(U,N))
+    \arrow[r, "\Phi'"']
+  & \operatorname{Hom}_S(U \otimes_R M', N)
+\end{tikzcd}
+\]
+Here the left vertical map is precomposition with $f$, and the right
+vertical map is tensoring with $f$ on the right. The isomorphisms commute
+with these maps. The isomorphism $\Phi$ sends $\gamma$ to the map
+$\bar\gamma(u \otimes m) = [\gamma(m)](u)$.
+\end{lemma}
+
+\begin{proof}
+For $\gamma \in \operatorname{Hom}_R(M, \operatorname{Hom}_S(U,N))$ the
+map $(u,m) \mapsto [\gamma(m)](u)$ is $R$-balanced and $S$-linear in $u$.
+So it induces an $S$-map $\bar\gamma\colon U \otimes_R M \to N$. The
+inverse sends $b\colon U \otimes_R M \to N$ to the map
+$m \mapsto [u \mapsto b(u \otimes m)]$. Define $\Phi'$ in the same way.
+For $\gamma$ and $u \otimes m'$ we have
+\[
+  \Phi'(\gamma f)(u \otimes m') = [\gamma(f(m'))](u)
+  = \Phi(\gamma)(u \otimes f(m')),
+\]
+so the square commutes. Naturality in each variable is similar.
+\end{proof}
+
+Let $C$ be an injective cogenerator in $\mathbf{Mod}\text{-}\mathbb{Z}$,
+and put $U^\ast = \operatorname{Hom}_{\mathbb{Z}}(U,C)$ for a right
+$R$-module $U$. The next lemma transfers exactness from tensors to Hom sets.
+
+\begin{lemma}[Exactness test for tensors]
+\label{lemma:5.19.12}
+Let $f\colon M' \to M$ and $g\colon M \to M''$ be $R$-homomorphisms and
+let $U$ be a right $R$-module. Then
+\[
+  U \otimes_R M' \xrightarrow{1 \otimes f} U \otimes_R M
+  \xrightarrow{1 \otimes g} U \otimes_R M''
+\]
+is exact if and only if
+\[
+  \operatorname{Hom}_R(M'', U^\ast) \xrightarrow{g^\ast}
+  \operatorname{Hom}_R(M, U^\ast) \xrightarrow{f^\ast}
+  \operatorname{Hom}_R(M', U^\ast)
+\]
+is exact.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lemma:5.19.11} to $U_R$ and $C$. The Hom sequence is
+exact exactly when its image under the isomorphism is exact. Since $C$ is
+an injective cogenerator, the Hom sequence over $C$ separates maps, so the
+tensor sequence is exact exactly in the same cases.
+\end{proof}
+
+\begin{proposition}[The tensor functors are right exact]
+\label{prop:5.19.13}
+If $0 \to M' \xrightarrow{f} M \xrightarrow{g} M'' \to 0$ is exact in
+$R\text{-}\mathbf{Mod}$, then
+\[
+  U \otimes_R M' \xrightarrow{1 \otimes f} U \otimes_R M
+  \xrightarrow{1 \otimes g} U \otimes_R M'' \to 0
+\]
+is exact in $S\text{-}\mathbf{Mod}$ for every bimodule ${}_S U_R$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:5.16.6}, the sequence
+\[
+  0 \to \operatorname{Hom}_R(M'', U^\ast)
+  \to \operatorname{Hom}_R(M, U^\ast)
+  \to \operatorname{Hom}_R(M', U^\ast)
+\]
+is exact. Lemma~\ref{lemma:5.19.12} gives exactness of the tensor sequence.
+The last map is epic because $g$ is epic: every pure tensor $u \otimes m''$
+lifts to $u \otimes m$ with $g(m) = m''$, and pure tensors span the tensor
+product.
+\end{proof}
+
+\begin{definition}[Flat modules]
+\label{def:5.19.3}
+A right $R$-module $U_R$ is \emph{flat relative to} a left $R$-module
+${}_R M$, or \emph{$M$-flat}, when $U \otimes_R -$ preserves exactness of
+all short exact sequences with middle term $M$. A right module is
+\emph{flat} when it is flat relative to every left $R$-module.
+\end{definition}
+
+\begin{lemma}
+\label{lemma:5.19.14}
+Let $M$ be a left $R$-module. A right $R$-module $V$ is $M$-flat if and
+only if $V^\ast$ is $M$-injective. In particular, $V$ is flat if and only
+if $V^\ast$ is injective.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lemma:5.19.12} to all monomorphisms $0 \to K \to M$.
+Exactness of the tensor sequence on the left is the same as
+$V^\ast$ relative to $M$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.19.15}
+Let $(V_\alpha)$ be a family of right $R$-modules. Then
+$\bigoplus_\alpha V_\alpha$ is flat if and only if each $V_\alpha$ is flat.
+\end{proposition}
+
+\begin{proof}
+For a direct sum, $(\bigoplus_\alpha V_\alpha)^\ast \cong \prod_\alpha
+V_\alpha^\ast$. By Proposition~\ref{prop:5.16.10}, this product is
+injective exactly when each $V_\alpha^\ast$ is injective. Now apply
+Lemma~\ref{lemma:5.19.14}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.19.16}
+Every projective module is flat.
+\end{proposition}
+\lean{ModulesBook.Chapter5.flat_of_projective}
+\leancaption{Lean proof of Proposition~\ref{prop:5.19.16} (projective modules are flat)}
+\begin{leancode}
+-- Lean proof of Proposition 19.16 (projective modules are flat).
+import Mathlib.RingTheory.Flat.Basic
+
+namespace ModulesBook.Chapter5
+
+universe u
+
+/-- Proposition 19.16: over a commutative ring every projective module is
+flat. -/
+theorem flat_of_projective (R : Type u) [CommRing R] (M : Type u)
+    [AddCommGroup M] [Module R M] [Module.Projective R M] :
+    Module.Flat R M :=
+  inferInstance
+
+end ModulesBook.Chapter5
+\end{leancode}
+
+\begin{proof}
+By Proposition~\ref{prop:5.17.2}, every projective module is a direct
+summand of a free module. It is enough to show that $R_R$ is flat. If
+$f\colon M' \to M$ is injective, then $1_R \otimes f$ is injective by the
+isomorphisms of Proposition~\ref{prop:5.19.6}. Hence $R_R$ is flat, and the
+claim follows from Proposition~\ref{prop:5.19.15}.
+\end{proof}
+
+\begin{lemma}[Flat test lemma]
+\label{lemma:5.19.17}
+The following statements about a right $R$-module $V$ are equivalent:
+\begin{enumerate}
+  \item[(a)] $V$ is flat;
+  \item[(b)] $V$ is flat relative to ${}_R R$;
+  \item[(c)] for every (finitely generated) left ideal $I \le R$, the
+        natural map $\mu_I\colon V \otimes_R I \to VI$, $\mu_I(v \otimes a)
+        = va$, is injective.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\Leftrightarrow$ (b) follows from Lemma~\ref{lemma:5.19.14} and the
+injective test lemma. For (b) $\Leftrightarrow$ (c), the square
+\[
+\begin{tikzcd}
+  V \otimes_R I \arrow[r, "\mu_I"] \arrow[d, "1 \otimes i"'] & VI \arrow[d, hook] \\
+  V \otimes_R R \arrow[r, "\cong"'] & V
+\end{tikzcd}
+\]
+commutes. Thus $1 \otimes i$ is injective exactly when $\mu_I$ is
+injective. The finite generation version is equivalent: a relation
+$\sum_j v_j \otimes a_j$ uses only the finitely generated ideal
+$\sum_j Ra_j$.
+\end{proof}
+
+\begin{lemma}
+\label{lemma:5.19.18}
+Let $V$ be a flat right $R$-module and let $0 \to K \to V \to V' \to 0$ be
+exact. Then $V'$ is flat if and only if for every (finitely generated)
+left ideal $I \le R$ we have $KI = K \cap VI$.
+\end{lemma}
+
+\begin{proof}
+Compare the two exact rows of the diagram obtained by applying the tensor product to the
+sequence with $R \to R/I$ and the inclusion $I \le R$. The snake lemma
+identifies the failure of $V'$ to be flat with the failure of the
+equality $KI = K \cap VI$. Now apply Lemma~\ref{lemma:5.19.17}.
+\end{proof}
+
+\begin{lemma}
+\label{lemma:5.19.19}
+A module $V_R$ is flat if and only if for every relation $\sum_{j=1}^n
+v_j a_j = 0$ in $V$ there exist $u_1, \ldots, u_m \in V$ and elements
+$c_{ij} \in R$ such that
+\[
+  \sum_{j=1}^n c_{ij} a_j = 0 \quad (i = 1, \ldots, m)
+  \qquad\text{and}\qquad
+  v_j = \sum_{i=1}^m u_i c_{ij} \quad (j = 1, \ldots, n).
+\]
+\end{lemma}
+
+\begin{proof}
+For the forward direction, take the free module $F$ on $x_1, \ldots, x_n$
+and the map $f\colon F \to R$ with $f(x_j) = a_j$. In $V \otimes_R I$,
+where $I = \sum_j R a_j$, the relation gives $\sum_j v_j \otimes a_j = 0$.
+Since $V$ is flat, this element lifts to $V \otimes_R \ker f$. Write the
+lift as $\sum_i u_i \otimes k_i$ with $k_i = \sum_j c_{ij} x_j$. Comparing
+coefficients of the basis elements $x_j$ gives the two displayed equations.
+The converse follows by writing a relation in $V \otimes_R I$ in this form
+and using Lemma~\ref{lemma:5.19.17}.
+\end{proof}
+
+A finitely generated module ${}_R M$ is \emph{finitely presented} when in
+every exact sequence $0 \to K \to F \to M \to 0$ with $F$ finitely
+generated and free, the kernel $K$ is finitely generated. A ring $R$ is
+\emph{left coherent} when every finitely generated left ideal of $R$ is
+finitely presented.
+
+\begin{theorem}[Chase]
+\label{thm:5.19.20}
+For a ring $R$ the following statements are equivalent:
+\begin{enumerate}
+  \item[(a)] every direct product of flat right $R$-modules is flat;
+  \item[(b)] $R^A$ is flat for every set $A$;
+  \item[(c)] $R$ is left coherent.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $\Rightarrow$ (b). The regular module $R_R$ is flat by
+Proposition~\ref{prop:5.19.16}. Then (b) follows by taking constant
+families.
+
+(b) $\Rightarrow$ (c). Let $I \le R$ be finitely generated and choose a
+free module $F$ with basis $x_1, \ldots, x_n$ and an epimorphism
+$f\colon F \to I$. Put $K = \ker f$, and for each $k \in K$ encode the
+coefficients of $k$ in a family $v_j \in R^K$. The relation
+$\sum_j v_j f(x_j) = 0$ holds in $R^K$. Since $R^K$ is flat,
+Lemma~\ref{lemma:5.19.19} gives elements $u_i$ and $c_{ij}$ with
+$\sum_j c_{ij} f(x_j) = 0$. Then the vectors $k_i = \sum_j c_{ij} x_j$
+lie in $K$ and span $K$. Thus $K$ is finitely generated.
+
+(c) $\Rightarrow$ (a). First one shows that $(R^{(B)})^A$ is flat for all
+sets $A$ and $B$, using coherence and Lemma~\ref{lemma:5.19.19}. Then take
+flat right modules $V_\alpha$ and exact sequences $0 \to K_\alpha \to
+F_\alpha \to V_\alpha \to 0$ with $F_\alpha$ free. The product of the
+$F_\alpha$ is flat, and the equality
+$(\prod_\alpha K_\alpha)I = (\prod_\alpha K_\alpha) \cap
+(\prod_\alpha F_\alpha)I$ holds for finitely generated left ideals $I$ by
+coherence. Lemma~\ref{lemma:5.19.18} now shows that $\prod_\alpha
+V_\alpha$ is flat.
+\end{proof}
+\section{Natural Transformations}
+\label{sec:5.5}
+
+This section introduces natural transformations. They make precise the
+intuitive idea of a ``natural'' family of homomorphisms. Many isomorphisms
+of earlier sections are natural transformations of functors.
+
+\begin{definition}[Natural transformation]
+\label{def:5.20.1}
+Let $\mathcal{C}$ and $\mathcal{D}$ be categories and let $F, G\colon
+\mathcal{C} \to \mathcal{D}$ be functors. A \emph{natural
+transformation} $\eta\colon F \to G$ is a family of maps $\eta_M\colon
+F(M) \to G(M)$, one for each object $M$ of $\mathcal{C}$, such that for
+every $f\colon M \to N$ in $\mathcal{C}$ the square
+\[
+\begin{tikzcd}[column sep=large]
+  F(M) \arrow[r, "F(f)"] \arrow[d, "\eta_M"'] & F(N) \arrow[d, "\eta_N"] \\
+  G(M) \arrow[r, "G(f)"'] & G(N)
+\end{tikzcd}
+\]
+commutes. For contravariant $F$ and $G$, reverse the horizontal arrows. A
+natural transformation is a \emph{natural isomorphism} when each $\eta_M$
+is an isomorphism. Two functors are \emph{isomorphic}, written $F \cong G$,
+when there is a natural isomorphism between them.
+\end{definition}
+
+\begin{proposition}
+\label{prop:5.20.1}
+Let $R$ be a ring. There are natural isomorphisms:
+\begin{enumerate}
+  \item[(1)] $\rho\colon 1_{R\text{-}\mathbf{Mod}} \to
+        \operatorname{Hom}_R({}_R R_R,-)$, where $\rho_M(m)(r) = rm$;
+  \item[(2)] $\eta\colon (R \otimes_R -) \to 1_{R\text{-}\mathbf{Mod}}$,
+        where $\eta_M(r \otimes m) = rm$ and $\eta_M^{-1}(m) = 1 \otimes m$.
+\end{enumerate}
+\end{proposition}
+\lean{ModulesBook.Chapter5.tensor_unit_left_tmul}
+\leancaption{Lean proof of Proposition~\ref{prop:5.20.1} (unit tensor isomorphism)}
+\begin{leancode}
+-- Lean proof of Proposition 20.1 (unit tensor isomorphism).
+import Mathlib.LinearAlgebra.TensorProduct.Associator
+
+open scoped TensorProduct
+
+namespace ModulesBook.Chapter5
+
+universe u
+
+/-- Proposition 20.1: the map r tensor m sends to r times m is an
+isomorphism from R tensor M to M. -/
+theorem tensor_unit_left_tmul (R : Type u) [CommRing R] (M : Type u)
+    [AddCommGroup M] [Module R M] (r : R) (m : M) :
+    TensorProduct.lid R M (r ⊗ₜ[R] m) = r • m :=
+  TensorProduct.lid_tmul m r
+
+end ModulesBook.Chapter5
+\end{leancode}
+
+\begin{proof}
+The maps $\rho_M$ and $\eta_M$ are $R$-isomorphisms by
+Proposition~\ref{prop:5.19.6}. To see that $\eta$ is natural, let $f\colon M \to
+N$. For all $r \in R$ and $m \in M$ we have
+\[
+  \eta_N (1_R \otimes f)(r \otimes m) = \eta_N(r \otimes f(m))
+  = r f(m) = f(rm) = f \eta_M(r \otimes m).
+\]
+So $\eta_N (1_R \otimes f) = f \eta_M$. The proof for $\rho$ is similar.
+\end{proof}
+\lean{ModulesBook.Chapter5.tensor_unit_left_natural}
+\leancaption{Lean proof of Proposition~\ref{prop:5.20.1} (the unit tensor isomorphism is natural)}
+\begin{leancode}
+-- Lean proof of Proposition 20.1 (the unit tensor isomorphism is natural).
+import Mathlib.LinearAlgebra.TensorProduct.Associator
+
+open scoped TensorProduct
+
+namespace ModulesBook.Chapter5
+
+universe u
+
+/-- Proposition 20.1: the unit isomorphism R tensor M -> M is natural in
+the module M. -/
+theorem tensor_unit_left_natural {R : Type u} [CommRing R] {M N : Type u}
+    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+    (f : M →ₗ[R] N) (x : R ⊗[R] M) :
+    TensorProduct.lid R N (TensorProduct.map LinearMap.id f x) =
+      f (TensorProduct.lid R M x) := by
+  induction x using TensorProduct.inductionOn with
+  | tmul r m => simp
+  | add x y hx hy => simp [hx, hy]
+
+end ModulesBook.Chapter5
+\end{leancode}
+
+\begin{proposition}
+\label{prop:5.20.2}
+Let $(V_\alpha)$ be a family of left $R$-modules. As functors from
+$R\text{-}\mathbf{Mod}$ to abelian groups:
+\[
+\begin{aligned}
+  \operatorname{Hom}_R\bigl(\bigoplus_\alpha V_\alpha, -\bigr)
+    &\cong \prod_\alpha \operatorname{Hom}_R(V_\alpha,-), \\
+  \operatorname{Hom}_R\bigl(-, \prod_\alpha V_\alpha\bigr)
+    &\cong \prod_\alpha \operatorname{Hom}_R(-,V_\alpha), \\
+  \bigl(-\otimes_R \bigoplus_\alpha V_\alpha\bigr)
+    &\cong \bigoplus_\alpha (- \otimes_R V_\alpha).
+\end{aligned}
+\]
+\end{proposition}
+
+\begin{proof}
+The first two follow from Corollary~\ref{cor:5.16.5}. The third
+follows from Lemma~\ref{lemma:5.19.9}.
+\end{proof}
+
+\begin{lemma}
+\label{lemma:5.20.3}
+Let $\mathcal{C}$ and $\mathcal{D}$ be full sub-categories of module
+categories. Let $F\colon \mathcal{C} \to \mathcal{D}$ be additive and
+covariant, and let $H\colon \mathcal{C} \to \mathcal{D}$ be additive and
+contravariant. For every nonzero $M \in \mathcal{C}$, $F$ and $H$ restrict
+to ring homomorphisms
+\[
+  F\colon \operatorname{End}_R(M) \to \operatorname{End}(F(M)),
+  \qquad
+  H\colon \operatorname{End}_R(M) \to \operatorname{End}(H(M)).
+\]
+\end{lemma}
+
+\begin{proof}
+For $f, g \in \operatorname{End}_R(M)$, the maps $F(f)$ and $H(f)$ are
+endomorphisms. Composition gives $F(fg) = F(f)F(g)$. Similarly,
+$H(fg) = H(g)H(f)$. Since $F$ and $H$ preserve sums and identities, both
+maps are ring homomorphisms.
+\end{proof}
+
+\begin{lemma}
+\label{lemma:5.20.4}
+Let $\eta\colon F \to F'$ be a natural transformation between additive
+functors. Let ${}_R U_T$ and ${}_R V_T$ be bimodules in the
+domain and let $f\colon U \to V$ be a bimodule map. Then with the canonical
+bimodule structures, $F(f)$ and $F'(f)$ are module maps, and $\eta_U$ and
+$\eta_V$ are bimodule maps.
+\end{lemma}
+
+\begin{proof}
+For scalar multiplication by $t \in T$, applying $\eta$ to the map
+$u \mapsto ut$ gives $\eta_U(ut) = \eta_U(u)t$. The same argument handles
+the other side and the morphism $f$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.20.5}
+Let $\varepsilon\colon {}_R U_S \to {}_R V_S$ be a bimodule homomorphism.
+Then the following are natural transformations:
+\begin{enumerate}
+  \item[(1)] $\eta\colon \operatorname{Hom}_R(V_S,-) \to
+        \operatorname{Hom}_R(U_S,-)$, $\eta_M = \operatorname{Hom}_R(\varepsilon,M)$;
+  \item[(2)] $\nu\colon \operatorname{Hom}_R(-,U_S) \to
+        \operatorname{Hom}_R(-,V_S)$, $\nu_M = \operatorname{Hom}_R(M,\varepsilon)$;
+  \item[(3)] $\varphi\colon (- \otimes_R U_S) \to (- \otimes_R V_S)$,
+        $\varphi_N = N \otimes_R \varepsilon$.
+\end{enumerate}
+If $\varepsilon$ is an isomorphism, so is each of these.
+\end{proposition}
+
+\begin{proof}
+Each map is natural. Check the defining square on maps. For example,
+in (1), for $f\colon M \to M'$ and $\gamma\colon V \to M$ we have
+$\eta_M(\gamma \circ f) = \varepsilon \gamma f = \eta_M(\gamma) \circ f$.
+The rest is direct from the universal property of tensor products.
+\end{proof}
+
+\begin{proposition}[Hom and tensor]
+\label{prop:5.20.6}
+For every triple of modules $({}_R M, {}_S W_R, {}_S N)$ there is an
+isomorphism
+\[
+  \Phi\colon \operatorname{Hom}_R(M, \operatorname{Hom}_S(W,N))
+    \xrightarrow{\ \cong\ }
+  \operatorname{Hom}_S(W \otimes_R M, N),
+  \qquad
+  \Phi(\gamma)(w \otimes m) = [\gamma(m)](w),
+\]
+natural in $M$, $N$ and $W$.
+\end{proposition}
+
+\begin{proof}
+The inverse sends $\beta\colon W \otimes_R M \to N$ to the map
+$m \mapsto [w \mapsto \beta(w \otimes m)]$. Naturality in each variable
+follows from the defining formula on pure tensors.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.20.7}
+For every triple of modules $({}_R M, N_S, {}_R U_S)$ there is an
+isomorphism
+\[
+  \operatorname{Hom}_R(M, \operatorname{Hom}_S(N,U))
+    \cong \operatorname{Hom}_S(N, \operatorname{Hom}_R(M,U)),
+\]
+natural in $M$, $N$ and $U$, given by
+$[\eta(\gamma)](n)(m) = [\gamma(m)](n)$.
+\end{proposition}
+
+\begin{proof}
+The inverse is given by $[\eta^{-1}(\alpha)](m)(n) = [\alpha(n)](m)$.
+Checking that both maps are well defined and linear is immediate from the
+definition.
+\end{proof}
+
+\begin{proposition}[Associativity of tensor products]
+\label{prop:5.20.8}
+For every triple of modules $(M_R, {}_R W_S, {}_S N)$ there is an
+isomorphism
+\[
+  M \otimes_R (W \otimes_S N) \cong (M \otimes_R W) \otimes_S N,
+  \qquad
+  m \otimes (w \otimes n) \mapsto (m \otimes w) \otimes n,
+\]
+natural in $M$, $W$ and $N$.
+\end{proposition}
+
+\begin{proof}
+For fixed $m \in M$, the map $(w,n) \mapsto (m \otimes w) \otimes n$ is
+$S$-balanced, so it induces a map $W \otimes_S N \to (M \otimes_R W)
+\otimes_S N$. The resulting map $M \times (W \otimes_S N) \to (M \otimes_R
+W) \otimes_S N$ is $R$-balanced, so it induces the displayed map. The
+inverse is built in the same way. The check is made on pure tensors.
+\end{proof}
+
+\begin{lemma}
+\label{lemma:5.20.9}
+Let $F, G\colon \mathcal{C} \to \mathcal{D}$ be additive functors and let
+$\eta\colon F \to G$ be a natural transformation. If
+$0 \to M' \to M \to M'' \to 0$ is split exact in $\mathcal{C}$, then
+$\eta_M$ is monic (epic) if and only if both $\eta_{M'}$ and $\eta_{M''}$
+are monic (epic). In particular, the class of modules on which $\eta_M$ is
+an isomorphism is closed under finite direct sums and direct summands.
+\end{lemma}
+
+\begin{proof}
+Apply the additive functors to the split exact sequence and compare the two
+commutative diagrams with split exact rows. A morphism on a direct sum is a
+monomorphism (an epimorphism) exactly when both components are.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.20.10}
+Given modules ${}_S P$, ${}_S U_T$ and ${}_T N$ there is a homomorphism,
+natural in $P$, $U$ and $N$,
+\[
+  \operatorname{Hom}_S(P,U) \otimes_T N
+    \to \operatorname{Hom}_S(P, U \otimes_T N),
+  \qquad
+  \gamma \otimes n \mapsto \bigl(p \mapsto \gamma(p) \otimes n\bigr).
+\]
+If ${}_S P$ is finitely generated and projective, then this map is an
+isomorphism.
+\end{proposition}
+
+\begin{proof}
+For $P = S$ the map is an isomorphism by
+Propositions~\ref{prop:5.20.1} and \ref{prop:5.20.5}. Additivity and Lemma~\ref{lemma:5.20.9} extend this to every finitely generated projective
+module, using Corollary~\ref{cor:5.17.3}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.20.11}
+Given modules $P_R$, ${}_T U_R$ and ${}_T N$ there is a homomorphism,
+natural in $P$, $U$ and $N$,
+\[
+  P \otimes_R \operatorname{Hom}_T(U,N)
+    \to \operatorname{Hom}_T(\operatorname{Hom}_R(P,U), N),
+  \qquad
+  p \otimes \gamma \mapsto \bigl(\alpha \mapsto \gamma(\alpha(p))\bigr).
+\]
+If $P_R$ is finitely generated and projective, then this map is an
+isomorphism.
+\end{proposition}
+
+\begin{proof}
+This is the dual of Proposition~\ref{prop:5.20.10}. The argument reduces to
+$P = R$ and then uses Lemma~\ref{lemma:5.20.9}.
+\end{proof}
+
+\subsection*{The $U$-dual functors}
+
+Let ${}_R U_S$ be a bimodule. The pair of additive functors that reverse arrows
+\[
+  \operatorname{Hom}_R(-, U_S)\colon R\text{-}\mathbf{Mod} \to
+    \mathbf{Mod}\text{-}S,
+\]
+\[
+  \operatorname{Hom}_S(-, {}_R U)\colon \mathbf{Mod}\text{-}S \to
+    R\text{-}\mathbf{Mod}
+\]
+is called the $U$-dual. We write $(\ )^\ast$ for either functor. For a
+module $M$ the module $M^\ast$ is the $U$-dual of $M$, and for a map $f$ the
+map $f^\ast$ is its $U$-dual. The double dual is $M^{\ast\ast}$.
+
+For each $M$ and each $m \in M$ define the evaluation map $\alpha_M\colon
+M \to M^{\ast\ast}$ by
+\[
+  [\alpha_M(m)](\gamma) = \gamma(m)
+  \qquad (m \in M,\ \gamma \in M^\ast).
+\]
+The evaluation maps are natural: for every $f\colon M_1 \to M_2$ we have
+$\alpha_{M_2} f = (f^\ast)^\ast \alpha_{M_1}$. Thus $\alpha\colon 1 \to
+((-)^{\ast\ast})$ is a natural transformation.
+
+\begin{definition}[Reflexive and torsionless modules]
+\label{def:5.20.3}
+A module $M$ is \emph{$U$-reflexive} when $\alpha_M$ is an isomorphism. It
+is \emph{$U$-torsionless} when $\alpha_M$ is injective.
+\end{definition}
+
+\begin{proposition}
+\label{prop:5.20.12}
+Let ${}_R U_S$ be a bimodule and let $M$ be a left $R$-module or a right
+$S$-module. Then $M$ is $U$-torsionless if and only if $U$ cogenerates
+$M$. Equivalently, $\ker \alpha_M = \operatorname{Rej}_M(U)$.
+\end{proposition}
+
+\begin{proof}
+By definition, $m \in \ker \alpha_M$ exactly when $\gamma(m) = 0$ for every
+$\gamma\colon M \to U$. This is the reject of $U$ in $M$. The evaluation map is injective exactly when this reject is zero.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.20.13}
+Let $M \cong M_1 \oplus \cdots \oplus M_n$. Then $M$ is $U$-reflexive
+(respectively, $U$-torsionless) if and only if each $M_i$ is
+$U$-reflexive (respectively, $U$-torsionless).
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lemma:5.20.9} to the natural transformations $\alpha$ and
+the split exact sequences of the direct sum decomposition. The dual functor
+reverses arrows, so the same lemma applies to its opposite.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.20.14}
+Let ${}_R U_S$ be a bimodule and let $M$ be a module over $R$ or $S$. Then:
+\begin{enumerate}
+  \item[(1)] $\alpha_{M^\ast} \alpha_M^\ast = 1_{M^\ast}$;
+  \item[(2)] $M^\ast$ is $U$-torsionless;
+  \item[(3)] if $M$ is $U$-reflexive, then $M^\ast$ is $U$-reflexive.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $\gamma \in M^\ast$ and $m \in M$ we compute
+\[
+  [\alpha_{M^\ast}(\alpha_M^\ast(\gamma))](m)
+  = [\alpha_M^\ast(\gamma) \circ \alpha_M](m)
+  = [\alpha_M(m)](\gamma) = \gamma(m).
+\]
+This proves (1). Thus $\alpha_{M^\ast}$ is a split monomorphism, which
+gives (2). For (3), if $\alpha_M$ is an isomorphism, then $\alpha_{M^\ast}$
+is an isomorphism by (1), and then $\alpha_{(M^\ast)^\ast}$ is an
+isomorphism as well, so $\alpha_{M^\ast}$ is an isomorphism.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.20.15}
+Let ${}_R U_S$ be a bimodule and let $\lambda\colon R \to
+\operatorname{End}(U_S)$ be left multiplication. Then $\alpha_{R_R}$ is
+injective or surjective if and only if $\lambda$ is.
+\end{proposition}
+
+\begin{proof}
+The isomorphism $\rho_U\colon U \to \operatorname{Hom}_R(R,U)$ is an
+$S$-isomorphism by Proposition~\ref{prop:5.20.1}. Hence
+\[
+  \rho_U^\ast \alpha_{R_R} = \lambda.
+\]
+Since $\rho_U^\ast$ is an isomorphism, one map is injective (or onto) exactly when the other is.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.20.16}
+Let ${}_R U_S$ be a bimodule. Then ${}_R R$ and $S_S$ are $U$-reflexive if
+and only if ${}_R U_S$ is faithfully balanced.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:5.20.15}, $\alpha_{R_R}$ is bijective exactly when
+$\lambda\colon R \to \operatorname{End}(U_S)$ is an isomorphism. Applying
+the same result on the other side gives the right multiplication map
+$S \to \operatorname{End}({}_R U)$. Both maps are isomorphisms exactly when
+$U$ is faithfully balanced.
+\end{proof}
+
+\begin{proposition}
+\label{prop:5.20.17}
+Let $P$ be a finitely generated projective left $R$-module. Let
+$P^\ast = \operatorname{Hom}_R(P,R)$ be its $R$-dual. Then:
+\begin{enumerate}
+  \item[(1)] $P$ is $R$-reflexive;
+  \item[(2)] $P^\ast$ is finitely generated and projective as a right
+        $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:5.17.3} there is $P'$ and $n$ with $P \oplus P'
+\cong R^{(n)}$. The left multiplication map of $R$ is an isomorphism
+$R \to \operatorname{End}_R(R)$. Proposition~\ref{prop:5.20.15} and
+Proposition~\ref{prop:5.20.13} give (1). For (2), take the dual of the
+decomposition; $P^\ast \oplus (P')^\ast \cong (R^{(n)})^\ast \cong
+R^{(n)}$, so $P^\ast$ is finitely generated and projective.
+\end{proof}
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{ex:5.1}
+Let $F\colon \mathcal{C} \to \mathcal{D}$ be an additive functor between
+full sub-categories of module categories. Show that $F$ preserves finite
+direct sums and split exact sequences. Show also that $F(0) = 0$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.2}
+Let $\varphi\colon R \to S$ be a ring homomorphism. The functor
+$T_\varphi\colon S\text{-}\mathbf{Mod} \to R\text{-}\mathbf{Mod}$ is
+given by restriction of scalars. Show that $T_\varphi$ is exact. Let
+$e \in R$ be a nonzero idempotent. Show that the functor
+$T_e\colon R\text{-}\mathbf{Mod} \to eRe\text{-}\mathbf{Mod}$,
+$M \mapsto eM$, is exact.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.3}
+Let $\mathcal{C}$ be a full sub-category of $R\text{-}\mathbf{Mod}$ that is
+closed under submodules and quotient modules. Let $F\colon \mathcal{C}
+\to S\text{-}\mathbf{Mod}$ be an additive functor. Show that
+$F$ is exact if and only if for every exact sequence $M' \xrightarrow{f} M
+\xrightarrow{g} M''$ in $\mathcal{C}$, the sequence $F(M') \xrightarrow{F(f)}
+F(M) \xrightarrow{F(g)} F(M'')$ is exact. State and prove the left exact and
+right exact versions.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.4}
+Let $F\colon \mathcal{C} \to \mathcal{D}$ be an additive functor
+between categories of modules. Show that $F$ is exact if and only if it
+sends every exact sequence in $\mathcal{C}$ to an exact sequence in
+$\mathcal{D}$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.5}
+Prove that a short exact sequence $0 \to K \to M \to N \to 0$ of left
+$R$-modules splits if $K$ is $M$-injective or $N$ is $M$-projective.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.6}
+Prove that the following statements about a ring $R$ are equivalent:
+\begin{enumerate}
+  \item[(a)] $R$ is semisimple;
+  \item[(b)] every left $R$-module is projective;
+  \item[(c)] every left $R$-module is injective;
+  \item[(d)] every simple left $R$-module is projective.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.7}
+Let $P$ be a left $R$-module. A pair of families $(x_\alpha)_{\alpha \in A}$
+in $P$ and $(f_\alpha)_{\alpha \in A}$ in $\operatorname{Hom}_R(P,R)$ is a
+\emph{dual basis} for $P$ when for every $x \in P$:
+\begin{enumerate}
+  \item[(i)] $f_\alpha(x) = 0$ for almost all $\alpha$;
+  \item[(ii)] $x = \sum_\alpha f_\alpha(x) x_\alpha$.
+\end{enumerate}
+Prove the dual basis lemma: $P$ is projective if and only if $P$ has a
+dual basis. Show also that $P$ is finitely generated projective if and only
+if there are $x_1, \ldots, x_n \in P$ and $f_1, \ldots, f_n \in
+\operatorname{Hom}_R(P,R)$ with $x = \sum_{i=1}^n f_i(x) x_i$ for all $x$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.8}
+Prove that if $R$ is a local ring, then every finitely generated projective
+left $R$-module is free. Deduce that every projective module over a
+principal ideal domain is free.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.9}
+Let $P_1 \to M_1$ and $P_2 \to M_2$ be projective covers. Show that
+$P_1 \oplus P_2 \to M_1 \oplus M_2$ is a projective cover. Show that if $M$
+and $M \oplus N$ have projective covers, then so does $N$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.10}
+Prove that an abelian group is divisible if and only if it is injective as
+a $\mathbb{Z}$-module.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.11}
+Let $R$ be a commutative integral domain with field of quotients $Q$. Show
+that $Q$ is an injective envelope of ${}_R R$. Show that a left
+$R$-module $E$ that is injective is divisible. If $R$ is a principal ideal
+domain, show that a left $R$-module is injective if and only if it is
+divisible.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.12}
+Show that the additive group $\mathbb{Q}$ is a flat $\mathbb{Z}$-module.
+Show that $\mathbb{Z}/n\mathbb{Z}$ is flat over $\mathbb{Z}$ only when
+$n = 1$. Show that every projective module is flat.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.13}
+Let $R$ be a ring. Show that $R$ is left coherent if and only if a direct
+product of $|R|$ copies of ${}_R R$ is flat as a right $R$-module.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.14}
+Show that a natural transformation between additive functors is natural
+with respect to sums of maps: if $\eta\colon F \to G$, then
+$\eta_{M_1 \oplus M_2} = \eta_{M_1} \oplus \eta_{M_2}$ under the direct sum
+identifications. Deduce that if $\eta_R$ is an isomorphism, then $\eta_P$
+is an isomorphism for every finitely generated projective $P$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.15}
+Let ${}_R U_S$ be a bimodule. Show that the class of $U$-reflexive modules
+is closed under finite direct sums and direct summands. Show that if $M$ is
+$U$-reflexive, then so is $M^\ast$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:5.16}
+Let $P$ be a finitely generated projective left $R$-module. Show that $P$
+is $R$-reflexive and that its $R$-dual $P^\ast = \operatorname{Hom}_R(P,R)$
+is finitely generated and projective as a right $R$-module.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}
+  \item \ref{ex:5.1}. For a finite direct sum $M = M_1 \oplus \cdots \oplus
+        M_n$ with injections $\iota_i$ and projections $\pi_i$, the
+        identity $\sum_i \iota_i \pi_i = 1_M$ and the relations $\pi_i
+        \iota_j = \delta_{ij} 1_{M_j}$ hold. An additive functor carries
+        them to the same relations on $F(M)$. These relations are the
+        direct sum conditions. A split exact sequence $0 \to K \to M \to N
+        \to 0$ is isomorphic to $0 \to K \to K \oplus N \to N \to 0$, so
+        the first result applies. For $F(0) = 0$, note that $0$ is the zero
+        object, or apply additivity to the zero map $0 = 0 + 0$.
+  \item \ref{ex:5.4}. If $F$ is exact, write an exact sequence $A
+        \xrightarrow{f} B \xrightarrow{g} C$ as a diagram of two short exact
+        sequences. The image $A \to B \to B/\operatorname{Im} f$ has image
+        equal to the kernel of $B/\operatorname{Im} f \to B/\operatorname{Im}
+        f + \ker g$. Exactness of $F$ on the two short sequences shows that
+        $\operatorname{Im} F(f) = \ker F(g)$. Conversely, if $F$ takes
+        exact sequences to exact sequences, apply this to $0 \to K \to M
+        \to N \to 0$ split into its pieces. The left exact and right exact
+        statements follow by deleting one end.
+  \item \ref{ex:5.5}. If $K$ is $M$-injective, the inclusion $i\colon K
+        \to M$ and the identity map $1_K\colon K \to K$ give an extension
+        $r\colon M \to K$ with $ri = 1_K$. Then $M = K \oplus \ker r$. If
+        $N$ is $M$-projective, the epimorphism $g\colon M \to N$ and the
+        identity map $1_N\colon N \to N$ give a map $s\colon N \to M$ with
+        $gs = 1_N$. Then $M = \operatorname{Im} s \oplus \ker g$. So the
+        sequence splits in both cases.
+  \item \ref{ex:5.7}. Suppose $P$ is projective. Write $P \oplus P' \cong
+        R^{(A)}$ and let $\iota\colon P \to R^{(A)}$ be the inclusion. For
+        each $\alpha \in A$, let $f_\alpha$ be the coordinate map $\iota$
+        followed by the projection $R^{(A)} \to R$, and let $x_\alpha =
+        \pi(e_\alpha)$ where $\pi\colon R^{(A)} \to P$ is the projection
+        and $e_\alpha$ is the basis vector. Then $x = \pi \iota(x) = \pi
+        (\sum_\alpha e_\alpha f_\alpha(x)) = \sum_\alpha x_\alpha
+        f_\alpha(x)$. Only finitely many terms are nonzero. Conversely, a
+        dual basis defines an epimorphism $\bigoplus_\alpha R x_\alpha \to
+        P$ by $r_\alpha \mapsto r_\alpha x_\alpha$, and the formula for
+        $x$ gives a splitting. So $P$ is a direct summand of a free
+        module.
+  \item \ref{ex:5.10}. Let $Q$ be a divisible abelian group. Every ideal of
+        $\mathbb{Z}$ is principal, so it has the form $n\mathbb{Z}$. A map
+        $h\colon n\mathbb{Z} \to Q$ is fixed by $h(n) = b$. Choose $a \in
+        Q$ with $na = b$. Then $jn \mapsto ja$ extends $h$. By the
+        injective test lemma, $Q$ is injective. Conversely, if $Q$ is
+        injective, the map $n\mathbb{Z} \to Q$, $jn \mapsto ja$, extends
+        to multiplication by some $b \in Q$. Then $a = nb$, so $nQ = Q$.
+  \item \ref{ex:5.16}. Write $P \oplus P' \cong R^{(n)}$ by
+        Corollary~\ref{cor:5.17.3}. For the regular module, the map
+        $\alpha_{R_R}\colon R \to R^\ast$ is an isomorphism. The dual
+        functor is additive and sends direct sums to products. For a finite
+        direct sum these products are the same as direct sums. By
+        Proposition~\ref{prop:5.20.13}, $P$ is a direct summand of
+        $R^{(n)}$ and is $R$-reflexive. Taking duals gives $P^\ast \oplus
+        (P')^\ast \cong (R^{(n)})^\ast \cong R^{(n)}$, so $P^\ast$ is
+        finitely generated and projective.
+\end{itemize}

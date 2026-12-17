@@ -1,0 +1,1416 @@
+\chapter{Equivalence and Duality for Module Categories}
+\label{chap:6}
+
+Earlier chapters studied a ring $R$ through the category of its modules. They
+described the ring as the endomorphism ring of an abelian group. The
+Wedderburn theorem for simple artinian rings has a categorical reading. It
+says that such a ring $R$ has the same module category as a division ring
+$D$. In detail, $R\text{-}\mathbf{Mod}$ is equivalent to
+$D\text{-}\mathbf{Mod}$.
+
+A second example comes from linear algebra. Let $D$ be a division ring. The
+categories of finite-dimensional left vector spaces and finite-dimensional
+right vector spaces over $D$ are dual to one another. This chapter develops
+the general theory of these two ideas: equivalence and duality of module
+categories. The main results are due to Morita \cite[Chapter 6]{modules}. We
+follow Anderson and Fuller \cite[Chapter 6]{modules}.
+
+\section{Equivalent Rings}
+\label{sec:6.1}
+
+Let $\mathcal{C}$ and $\mathcal{D}$ be categories. A functor
+$F\colon \mathcal{C} \to \mathcal{D}$ is a \emph{category equivalence} when
+there is a functor $G\colon \mathcal{D} \to \mathcal{C}$ and natural
+isomorphisms
+\[
+  GF \cong 1_{\mathcal{C}} \qquad\text{and}\qquad FG \cong 1_{\mathcal{D}}.
+\]
+We call $G$ an inverse equivalence of $F$. Two categories are
+\emph{equivalent}, written $\mathcal{C} \simeq \mathcal{D}$, when such a
+functor exists. In this chapter every functor between module categories is
+additive. Thus an equivalence of module categories must be additive.
+
+Two rings $R$ and $S$ are \emph{(Morita) equivalent}, written $R \simeq S$,
+when $R\text{-}\mathbf{Mod} \simeq S\text{-}\mathbf{Mod}$. A standard
+example is a ring $R$ and its matrix ring $M_n(R)$. The equivalence sends a
+left $R$-module $M$ to $M^{(n)}$, viewed as a module over $M_n(R)$.
+
+\subsection*{Notation for a pair of equivalent rings}
+
+Let $R$ and $S$ be equivalent rings. Choose inverse additive equivalences
+\[
+  F\colon R\text{-}\mathbf{Mod} \to S\text{-}\mathbf{Mod}, \qquad
+  G\colon S\text{-}\mathbf{Mod} \to R\text{-}\mathbf{Mod},
+\]
+and natural isomorphisms $\eta\colon GF \to 1_{R\text{-}\mathbf{Mod}}$ and
+$\xi\colon FG \to 1_{S\text{-}\mathbf{Mod}}$. For each left $R$-module $M$
+there is an isomorphism $\eta_M\colon GF(M) \to M$. For every $f\colon
+M \to M'$ the diagram
+\[
+\begin{tikzcd}[column sep=large]
+  M \arrow[r, "f"] \arrow[d, "\eta_M"'] & M' \arrow[d, "\eta_{M'}"] \\
+  GF(M) \arrow[r, "GF(f)"'] & GF(M')
+\end{tikzcd}
+\]
+commutes. For each left $R$-module $M$ and each left $S$-module $N$ define
+group homomorphisms
+\[
+  \Phi_{MN}\colon \operatorname{Hom}_S(N,F(M))
+    \to \operatorname{Hom}_R(G(N),M),
+  \qquad
+  \gamma \mapsto \eta_M \circ G(\gamma),
+\]
+and
+\[
+  \Theta_{MN}\colon \operatorname{Hom}_S(F(M),N)
+    \to \operatorname{Hom}_R(M,G(N)),
+  \qquad
+  \delta \mapsto G(\delta) \circ \eta_M^{-1}.
+\]
+We often omit these labels.
+
+\begin{proposition}
+\label{prop:6.21.2}
+Let $F\colon R\text{-}\mathbf{Mod} \to S\text{-}\mathbf{Mod}$ be a category
+equivalence. For all left $R$-modules $M$ and $M'$, the map
+\[
+  F\colon \operatorname{Hom}_R(M,M') \to
+  \operatorname{Hom}_S(F(M),F(M'))
+\]
+is an abelian group isomorphism. It is a ring isomorphism
+$\operatorname{End}_R(M) \to \operatorname{End}_S(F(M))$ when $M \neq 0$.
+Also $F(f)$ is an epimorphism (monomorphism) if and only if $f$ is.
+\end{proposition}
+\lean{ModulesBook.Chapter6.equivalence_fully_faithful}
+\leancaption{Lean definition: an equivalence is fully faithful (Proposition~\ref{prop:6.21.2})}
+\begin{leancode}
+-- Lean definition: an equivalence is fully faithful (Proposition 21.2).
+import Mathlib.CategoryTheory.Equivalence
+
+open CategoryTheory
+
+namespace ModulesBook.Chapter6
+
+universe u v
+
+noncomputable section
+
+/-- Proposition 21.2: every category equivalence is fully faithful on hom
+sets. -/
+def equivalence_fully_faithful {C : Type u} {D : Type v}
+    [Category C] [Category D] (e : C ≌ D) : e.functor.FullyFaithful :=
+  e.fullyFaithfulFunctor
+
+end
+
+end ModulesBook.Chapter6
+\end{leancode}
+
+\begin{proof}
+Additivity of $F$ makes the restriction a group homomorphism. The map
+\[
+  H\colon \operatorname{Hom}_S(F(M),F(M')) \to
+  \operatorname{Hom}_R(M,M'),
+  \qquad
+  g \mapsto \eta_M \circ G(g) \circ \eta_{M'}^{-1},
+\]
+is a group homomorphism. It is injective: if $H(g) = 0$, then $G(g) = 0$,
+and since $FG(g)$ is determined by $g$, we get $g = 0$. Also $H(F(f)) = f$.
+Thus $H$ is an isomorphism with inverse $F$. The claim about epimorphisms
+follows because $F$ and $G$ preserve the relevant diagrams. The ring claim
+follows from Lemma~\ref{lemma:5.20.3}.
+\end{proof}
+\lean{ModulesBook.Chapter6.fullyFaithful_homAddEquiv}
+\leancaption{Lean proof of Proposition~\ref{prop:6.21.2} (the map on hom groups is an additive bijection)}
+\begin{leancode}
+-- Lean proof of Proposition 21.2 (the map on hom groups is an additive bijection).
+import Mathlib.CategoryTheory.Preadditive.Transfer
+
+open CategoryTheory
+
+namespace ModulesBook.Chapter6
+
+universe u v
+
+noncomputable section
+
+/-- Proposition 21.2: an additive fully faithful functor induces an additive
+bijection on each hom group. -/
+def fullyFaithful_homAddEquiv {C : Type u} {D : Type v}
+    [Category C] [Category D] [Preadditive C] [Preadditive D] (F : C ⥤ D)
+    [F.Additive] (hF : F.FullyFaithful) (X Y : C) :
+    (X ⟶ Y) ≃+ (F.obj X ⟶ F.obj Y) :=
+  AddEquiv.ofBijective (F.mapAddHom : (X ⟶ Y) →+ _) (hF.map_bijective X Y)
+
+end
+
+end ModulesBook.Chapter6
+\end{leancode}
+
+\begin{lemma}[Fundamental lemma for equivalences]
+\label{lemma:6.21.3}
+Let $R$ and $S$ be equivalent rings. Then the homomorphisms
+\[
+  \Phi\colon \operatorname{Hom}_S(N,F(M)) \to
+    \operatorname{Hom}_R(G(N),M),
+  \qquad
+  \Theta\colon \operatorname{Hom}_S(F(M),N) \to
+    \operatorname{Hom}_R(M,G(N)),
+\]
+are isomorphisms natural in each variable. In particular, take
+\[
+  \gamma \in \operatorname{Hom}_S(N_1,F(M_1)), \qquad
+  \delta \in \operatorname{Hom}_S(F(M_2),N_2),
+\]
+and morphisms $h\colon M_1 \to M_2$ and $k\colon N_2 \to N_1$. Then
+\[
+\begin{aligned}
+  \Phi(F(h)\gamma k) &= h\,\Phi(\gamma)\,G(k), \\
+  \Theta(k\delta F(h)) &= G(k)\,\Theta(\delta)\,h.
+\end{aligned}
+\]
+Also $\Phi(\gamma)$ is a monomorphism (epimorphism) if and only if $\gamma$
+is, and the same holds for $\Theta$.
+\end{lemma}
+
+\begin{proof}
+The map $G\colon \operatorname{Hom}_S(N,F(M)) \to
+\operatorname{Hom}_R(G(N),GF(M))$ is an isomorphism by
+Proposition~\ref{prop:6.21.2}. Composing with the isomorphism
+$\operatorname{Hom}_R(G(N),\eta_M)$ gives $\Phi$. For the identity, write
+$\gamma\colon N_1 \to F(M_1)$ and $F(h)\gamma k\colon N_1 \to F(M_2)$.
+Then
+\[
+  \Phi(F(h)\gamma k) = \eta_{M_2} G(F(h)) G(\gamma) G(k)
+  = \eta_{M_2} G(F(h)) \eta_{M_1}^{-1} \eta_{M_1} G(\gamma) G(k)
+  = h\,\Phi(\gamma)\,G(k).
+\]
+The other identities follow in the same way. Naturality is the case $h =
+1$ or $k = 1$. For the last claim use Proposition~\ref{prop:6.21.2} and
+the fact that $\eta_M$ is an isomorphism.
+\end{proof}
+
+\begin{proposition}
+\label{prop:6.21.4}
+Let $F\colon R\text{-}\mathbf{Mod} \to S\text{-}\mathbf{Mod}$ be a category
+equivalence. A sequence
+\[
+  0 \to M' \xrightarrow{f} M \xrightarrow{g} M'' \to 0
+\]
+is (split) exact in $R\text{-}\mathbf{Mod}$ if and only if
+\[
+  0 \to F(M') \xrightarrow{F(f)} F(M) \xrightarrow{F(g)} F(M'') \to 0
+\]
+is (split) exact in $S\text{-}\mathbf{Mod}$.
+\end{proposition}
+\lean{ModulesBook.Chapter6.equivalence_shortExact_iff}
+\leancaption{Lean proof of Proposition~\ref{prop:6.21.4} (equivalences preserve short exact sequences)}
+\begin{leancode}
+-- Lean proof of Proposition 21.4 (equivalences preserve short exact sequences).
+import Mathlib.CategoryTheory.Abelian.ShortExact
+
+open CategoryTheory
+
+namespace ModulesBook.Chapter6
+
+universe u v
+
+/-- Proposition 21.4: a category equivalence preserves and reflects short
+exact sequences. -/
+theorem equivalence_shortExact_iff {C : Type u} {D : Type v} [Category C]
+    [Category D] [Abelian C] [Abelian D] (e : C ≌ D) (S : ShortComplex C) :
+    (S.map e.functor).ShortExact ↔ S.ShortExact :=
+  ShortExact.shortExact_map_iff e.functor
+
+end ModulesBook.Chapter6
+\end{leancode}
+
+\begin{proof}
+Naturality of $\eta$ gives a commutative diagram with rows $0 \to M' \to M
+\to M'' \to 0$ and $0 \to GF(M') \to GF(M) \to GF(M'') \to 0$. Each row
+is exact if and only if the other is. So it is enough to show that $F$
+preserves short exact sequences. The split case follows because $F$ is additive.
+For the exact case, $F(f)$ is a monomorphism, $F(g)$ is an epimorphism and $F(g)F(f) =
+F(gf) = 0$ by Proposition~\ref{prop:6.21.2}. Let $K = \ker F(g)$ and let
+$i_K\colon K \to F(M)$ be the inclusion. By Lemma~\ref{lemma:6.21.3},
+$\Theta$ is an isomorphism. Since $F(g)$ composed with $\Theta(\alpha)$
+equals $\alpha$ up to the isomorphism $\eta^{-1}$, the map
+$\Phi(i_K)$ belongs to $\ker g = \operatorname{Im} f$. The
+factor theorem gives $\alpha\colon G(K) \to M'$ with $f\alpha = \Phi(i_K)$.
+By Lemma~\ref{lemma:6.21.3}, $i_K = F(f)\Phi^{-1}(\alpha)$. Thus $\ker F(g)
+\subseteq \operatorname{Im} F(f)$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:6.21.5}
+Let $F\colon R\text{-}\mathbf{Mod} \to S\text{-}\mathbf{Mod}$ be a category
+equivalence.
+\begin{enumerate}
+  \item[(1)] A pair $(M, (p_\alpha))$ is a direct product of $(M_\alpha)$ if
+        and only if $(F(M), (F(p_\alpha)))$ is a direct product of
+        $(F(M_\alpha))$.
+  \item[(2)] A pair $(M, (\iota_\alpha))$ is a direct sum of $(M_\alpha)$
+        if and only if $(F(M), (F(\iota_\alpha)))$ is a direct sum of
+        $(F(M_\alpha))$.
+\end{enumerate}
+\end{proposition}
+\lean{ModulesBook.Chapter6.equivalence_preserves_limits}
+\leancaption{Lean proof of Proposition~\ref{prop:6.21.5}(1) (equivalences preserve limits and products)}
+\begin{leancode}
+-- Lean proof of Proposition 21.5(1) (equivalences preserve limits and products).
+import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+
+open CategoryTheory
+
+namespace ModulesBook.Chapter6
+
+universe u v w
+
+/-- Proposition 21.5(1): a category equivalence preserves all limits, and
+in particular direct products. -/
+theorem equivalence_preserves_limits {C : Type u} {D : Type v} [Category.{w} C]
+    [Category.{w} D] (e : C ≌ D) : Limits.PreservesLimitsOfSize.{w, w} e.functor :=
+  inferInstance
+
+end ModulesBook.Chapter6
+\end{leancode}
+
+\begin{proof}
+Suppose $(M, (p_\alpha))$ is a product of the $M_\alpha$. Let $g_\alpha\colon
+N \to F(M_\alpha)$ be maps in $S\text{-}\mathbf{Mod}$. Then
+$\Phi^{-1}(g_\alpha)\colon G(N) \to M_\alpha$ gives a unique map $h\colon
+G(N) \to M$ with $p_\alpha h = \Phi^{-1}(g_\alpha)$. Then $\Phi^{-1}(h)$ has
+the required property. The converse uses the uniqueness of maps out of $M$
+together with Proposition~\ref{prop:6.21.2}. Part (2) is the dual argument.
+\end{proof}
+\lean{ModulesBook.Chapter6.equivalence_preserves_colimits}
+\leancaption{Lean proof of Proposition~\ref{prop:6.21.5}(2) (equivalences preserve colimits and sums)}
+\begin{leancode}
+-- Lean proof of Proposition 21.5(2) (equivalences preserve colimits and sums).
+import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+
+open CategoryTheory
+
+namespace ModulesBook.Chapter6
+
+universe u v w
+
+/-- Proposition 21.5(2): a category equivalence preserves all colimits, and
+in particular direct sums. -/
+theorem equivalence_preserves_colimits {C : Type u} {D : Type v}
+    [Category.{w} C] [Category.{w} D] (e : C ≌ D) :
+    Limits.PreservesColimitsOfSize.{w, w} e.functor :=
+  inferInstance
+
+end ModulesBook.Chapter6
+\end{leancode}
+
+\begin{proposition}
+\label{prop:6.21.6}
+Let $R$ and $S$ be equivalent rings via $F\colon R\text{-}\mathbf{Mod} \to
+S\text{-}\mathbf{Mod}$. Let $M, M', U$ be left $R$-modules. Then:
+\begin{enumerate}
+  \item[(1)] $U$ is $M$-projective ($M$-injective) if and only if $F(U)$ is
+        $F(M)$-projective ($F(M)$-injective);
+  \item[(2)] $U$ is projective (injective) if and only if $F(U)$ is
+        projective (injective);
+  \item[(3)] $U$ generates (cogenerates) $M$ if and only if $F(U)$
+        generates (cogenerates) $F(M)$;
+  \item[(4)] $U$ is a generator (cogenerator) (faithful) if and only if
+        $F(U)$ is a generator (cogenerator) (faithful);
+  \item[(5)] a monomorphism (epimorphism) $f\colon M \to M'$ is essential
+        (small) if and only if $F(f)$ is essential (small);
+  \item[(6)] $f\colon M \to M'$ is an injective envelope (projective cover)
+        if and only if $F(f)\colon F(M) \to F(M')$ is one.
+\end{enumerate}
+\end{proposition}
+\lean{ModulesBook.Chapter6.equivalence_preserves_projective}
+\leancaption{Lean proof of Proposition~\ref{prop:6.21.6}(2) (equivalences preserve projective objects)}
+\begin{leancode}
+-- Lean proof of Proposition 21.6(2) (equivalences preserve projective objects).
+import Mathlib.CategoryTheory.Preadditive.Basic
+import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
+
+open CategoryTheory
+
+namespace ModulesBook.Chapter6
+
+universe u v
+
+/-- Proposition 21.6(2): a category equivalence preserves and reflects
+projective objects. -/
+theorem equivalence_preserves_projective {C : Type u} {D : Type v} [Category C]
+    [Category D] [Preadditive C] [Preadditive D] (e : C ≌ D) (X : C) :
+    Projective (e.functor.obj X) ↔ Projective X := by
+  constructor
+  · intro h
+    have h' : Projective (e.inverse.obj (e.functor.obj X)) :=
+      Functor.projective_obj_of_projective e.inverse h
+    have iso : e.inverse.obj (e.functor.obj X) ≅ X :=
+      (e.unitIso.app X).symm
+    exact (Projective.iso_iff iso).mp h'
+  · intro h
+    exact Functor.projective_obj_of_projective e.functor h
+
+end ModulesBook.Chapter6
+\end{leancode}
+
+\begin{proof}
+For (1), suppose $U$ is $M$-projective. Let $f\colon F(M) \to N$ be an
+epimorphism and $\gamma\colon F(U) \to N$ be a morphism. Then $\Theta(f)\colon G(N) \to M$
+is epic by Lemma~\ref{lemma:6.21.3}. Choose $h\colon G(N) \to M$ and use
+$F$ to get a lift of $F(U) \to N$. Part (2) follows from (1) and
+Proposition~\ref{prop:6.21.4}. Part (3) follows from (2) and the characterization
+of generators and cogenerators. Part (4) follows from (3). Part (5) is dual
+to the characterization of essential maps. Part (6) follows from (1),(2) and
+(5).
+\end{proof}
+
+\begin{proposition}
+\label{prop:6.21.7}
+Let $F\colon R\text{-}\mathbf{Mod} \to S\text{-}\mathbf{Mod}$ be a category
+equivalence. For each left $R$-module $M$, the map
+\[
+  \lambda_M\colon K \mapsto \operatorname{Im} F(i_{K \le M})
+\]
+is a lattice isomorphism from the lattice of submodules of $M$ onto the
+lattice of submodules of $F(M)$.
+\end{proposition}
+
+\begin{proof}
+The map $\lambda_M$ is order preserving because $F$ is a functor. For a
+submodule $N \le F(M)$, let $\Gamma_M(N) = \operatorname{Im}
+\Phi(i_{N \le F(M)})$. Then $\Gamma_M$ is order preserving by
+Lemma~\ref{lemma:6.21.3}. For $K \le M$, the images agree and we get
+$\Gamma_M\lambda_M(K) = K$. The other composition is computed in the same
+way using $\Phi^{-1}$. Thus $\lambda_M$ and $\Gamma_M$ are inverse order
+isomorphisms.
+\end{proof}
+
+\begin{proposition}
+\label{prop:6.21.8}
+Let $R$ and $S$ be equivalent rings via $F\colon R\text{-}\mathbf{Mod} \to
+S\text{-}\mathbf{Mod}$. For left $R$-modules $M$ and $M'$:
+\begin{enumerate}
+  \item[(1)] $M$ is simple (semisimple) if and only if $F(M)$ is simple
+        (semisimple);
+  \item[(2)] $M$ is finitely generated (finitely cogenerated) if and only
+        if $F(M)$ is;
+  \item[(3)] $M$ is artinian (noetherian) if and only if $F(M)$ is;
+  \item[(4)] $M$ and $F(M)$ have the same composition length;
+  \item[(5)] $M$ is indecomposable if and only if $F(M)$ is.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Each statement concerns the lattice of submodules. Proposition~\ref{prop:6.21.7}
+gives an isomorphism of these lattice structures, so every lattice property is
+preserved.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.21.9}
+Let $R$ and $S$ be equivalent rings. Then $R$ is semisimple, left artinian,
+left noetherian, primitive, or has zero radical if and only if $S$ has the
+same property.
+\end{corollary}
+
+\begin{proof}
+The claims for semisimple, artinian and noetherian rings follow from
+Proposition~\ref{prop:6.21.8}. For primitive rings and zero radical, recall
+that a ring is primitive exactly when it has a faithful simple module. The
+same criterion holds for zero radical by the Jacobson density theorem.
+\end{proof}
+
+\begin{proposition}
+\label{prop:6.21.10}
+If $R$ and $S$ are equivalent rings, then $\operatorname{Cen}(R) \cong
+\operatorname{Cen}(S)$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:6.21.2}, $R \cong \operatorname{End}_R(R) \cong
+\operatorname{End}_S(F(R))$. Since ${}_R R$ is a generator, $F(R)$ is a
+generator by Proposition~\ref{prop:6.21.6}. Hence $S \cong
+\operatorname{BiEnd}_S(F(R))$. The center of a ring equals the center of its
+endomorphism ring on a generator, so the two centers agree.
+\end{proof}
+
+\begin{proposition}
+\label{prop:6.21.11}
+Let $R$ and $S$ be equivalent rings via $F\colon R\text{-}\mathbf{Mod} \to
+S\text{-}\mathbf{Mod}$. For each two-sided ideal $I \trianglelefteq R$, put
+$\Phi(I) = \ell_S(F(R/I))$. Then $I \mapsto \Phi(I)$ is an isomorphism
+between the ideal lattice structures of $R$ and $S$. Also $R/I \simeq S/\Phi(I)$ for
+every ideal $I$.
+\end{proposition}
+
+\begin{proof}
+The left annihilator $\Phi(I)$ is an ideal of $S$. Conversely, for an ideal
+$K$ of $S$, put $\Psi(K) = \ell_R(G(S/K))$. Using the equivalence, one
+checks $\Psi\Phi(I) = I$ and $\Phi\Psi(K) = K$. Both maps are order
+preserving, so they give inverse lattice isomorphisms. For the last claim,
+the functor $F$ takes the category of modules generated by $R/I$ to the
+category of modules generated by $F(R/I)$, which is generated by
+$S/\Phi(I)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.21.12}
+If $R \simeq S$ and $R$ is simple, then $S$ is simple.
+\end{corollary}
+
+\begin{proof}
+The ideal lattice structures are isomorphic by Proposition~\ref{prop:6.21.11}. A
+lattice with exactly two elements maps to a lattice with exactly two
+elements.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.21.13}
+If $F\colon R\text{-}\mathbf{Mod} \to S\text{-}\mathbf{Mod}$ is an
+equivalence, then $R/J(R) \simeq S/J(S)$ and $J(S) =
+\ell_S(F(R/J(R)))$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:6.21.9} and Proposition~\ref{prop:6.21.11}, an ideal
+$P$ of $R$ is primitive if and only if $\Phi(P)$ is a primitive ideal of
+$S$. Therefore
+\[
+  J(S) = \bigcap\{\Phi(P) \mid P \text{ primitive in } R\} = \Phi(J(R))
+  = \ell_S(F(R/J(R))).
+\]
+\end{proof}
+\section{The Morita Characterizations of Equivalence}
+\label{sec:6.2}
+
+The prototype of Morita equivalence is a ring $R$ and its matrix ring
+$M_n(R)$. The Wedderburn characterization of simple artinian rings is an
+early version of this theory. In this section we prove the complete
+characterizations due to Morita. A left $R$-module $P$ is a
+\emph{finitely generated projective generator} when it is finitely generated, projective and a
+generator. The regular module ${}_R R$ is a finitely generated projective generator. In general, $P$ is
+a finitely generated projective generator exactly when there are integers $m, n$ and modules $P'$,
+$R'$ with $P^{(m)} \cong R \oplus R'$ and $P \oplus P' \cong R^{(n)}$.
+
+\begin{theorem}
+\label{thm:6.22.1}
+Let $R$ and $S$ be equivalent rings via inverse equivalences
+$F\colon R\text{-}\mathbf{Mod} \to S\text{-}\mathbf{Mod}$ and $G\colon
+S\text{-}\mathbf{Mod} \to R\text{-}\mathbf{Mod}$. Put $P = F(R)$ and $Q =
+G(S)$. Then $P$ and $Q$ carry bimodule structures ${}_S P_R$ and ${}_R Q_S$
+such that:
+\begin{enumerate}
+  \item[(1)] ${}_S P_R$ and ${}_R Q_S$ are faithfully balanced;
+  \item[(2)] $P_R$, ${}_S P$, ${}_R Q$ and $Q_S$ are finitely generated projective generators;
+  \item[(3)] ${}_S P_R \cong \operatorname{Hom}_S(Q,S) \cong
+        \operatorname{Hom}_R(Q,R)$ and ${}_R Q_S \cong
+        \operatorname{Hom}_R(P,R) \cong \operatorname{Hom}_S(P,S)$;
+  \item[(4)] $F \cong \operatorname{Hom}_R(Q,-)$ and $G \cong
+        \operatorname{Hom}_S(P,-)$;
+  \item[(5)] $F \cong (P \otimes_R -)$ and $G \cong (Q \otimes_S -)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The regular bimodule ${}_R R_R$ induces on ${}_S P = F(R)$ a bimodule
+structure ${}_S P_R$. The right action comes from the ring map $R \to
+\operatorname{End}_S(F(R)) \cong \operatorname{End}_R(R) \cong R$. Since
+${}_R R$ is a finitely generated projective generator and $F$ is an equivalence, ${}_S P$ is a
+finitely generated projective generator. By Theorem~\ref{thm:5.17.8}, ${}_S P$ is balanced, so
+${}_S P_R$ is faithfully balanced. Then $P_R$ is a finitely generated projective generator by
+Lemma~\ref{lemma:5.17.7}. The argument for $Q = G(S)$ is the same, which
+gives (1) and (2).
+
+By Lemma~\ref{lemma:6.21.3}, $\operatorname{Hom}_S(S,F(M)) \cong
+\operatorname{Hom}_R(G(S),M) = \operatorname{Hom}_R(Q,M)$ naturally in $M$.
+Composing with the isomorphism $F(M) \cong \operatorname{Hom}_S(S,F(M))$
+gives (4). At $M = R$ and $M = S$ this yields the bimodule isomorphisms in
+(3), using the bimodule nature of the isomorphisms in Lemma~\ref{lemma:5.20.3}.
+Finally, (5) follows from (3), (4) and Proposition~\ref{prop:5.20.11}.
+\end{proof}
+
+\begin{theorem}[Morita]
+\label{thm:6.22.2}
+Let $R$ and $S$ be rings and let $F\colon R\text{-}\mathbf{Mod} \to
+S\text{-}\mathbf{Mod}$ and $G\colon S\text{-}\mathbf{Mod} \to
+R\text{-}\mathbf{Mod}$ be additive functors. Then $F$ and $G$ are inverse
+equivalences if and only if there is a bimodule ${}_S P_R$ such that:
+\begin{enumerate}
+  \item[(1)] ${}_S P$ and $P_R$ are finitely generated projective generators;
+  \item[(2)] ${}_S P_R$ is balanced;
+  \item[(3)] $F \cong (P \otimes_R -)$ and $G \cong
+        \operatorname{Hom}_S(P,-)$.
+\end{enumerate}
+Moreover, if such a bimodule exists, then for $Q = \operatorname{Hom}_S(P,S)$
+the bimodules ${}_R Q_S$ have finitely generated projective generators on both sides, and
+$G \cong (Q \otimes_S -)$ and $F \cong \operatorname{Hom}_R(Q,-)$.
+\end{theorem}
+
+\begin{proof}
+Necessity is Theorem~\ref{thm:6.22.1}. Conversely, suppose ${}_S P_R$
+satisfies (1) and (2). For every left $R$-module $M$ and every left
+$S$-module $N$, Proposition~\ref{prop:5.20.10} and (2) give natural
+isomorphisms
+\[
+  \operatorname{Hom}_S(P, P \otimes_R M)
+    \cong \operatorname{Hom}_S(P,P) \otimes_R M
+    \cong R \otimes_R M \cong M,
+\]
+and
+\[
+  P \otimes_R \operatorname{Hom}_S(P,N)
+    \cong \operatorname{Hom}_S(\operatorname{Hom}_S(P,P),N)
+    \cong \operatorname{Hom}_S(S,N) \cong N.
+\]
+Thus $F = P \otimes_R -$ and $G = \operatorname{Hom}_S(P,-)$ are inverse
+equivalences. The final statement follows from Theorem~\ref{thm:6.22.1}
+applied to these equivalences.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.22.3}
+If $R$ and $S$ are rings, then $R\text{-}\mathbf{Mod} \simeq
+S\text{-}\mathbf{Mod}$ if and only if $\mathbf{Mod}\text{-}R \simeq
+\mathbf{Mod}\text{-}S$.
+\end{corollary}
+
+\begin{proof}
+Suppose $R\text{-}\mathbf{Mod} \simeq S\text{-}\mathbf{Mod}$. By
+Theorem~\ref{thm:6.22.2} there is a balanced bimodule ${}_S P_R$ with
+finitely generated projective generators on both sides. Taking opposite rings gives a balanced
+bimodule ${}_{S^{\mathrm{op}}} P_{R^{\mathrm{op}}}$ with finitely generated projective generators on
+both sides. Apply Theorem~\ref{thm:6.22.2} to the opposite rings. This
+gives the equivalence of right module categories. The converse is similar.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.22.4}
+For two rings $R$ and $S$ the following are equivalent:
+\begin{enumerate}
+  \item[(a)] $R \simeq S$;
+  \item[(b)] there is a finitely generated projective generator $P_R$ with $S \cong
+        \operatorname{End}_R(P_R)$;
+  \item[(c)] there is a finitely generated projective generator ${}_R Q$ with $S \cong
+        \operatorname{End}_R({}_R Q)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) $\Rightarrow$ (b) follows from Theorem~\ref{thm:6.22.1}. For
+(b) $\Rightarrow$ (a), assume $S = \operatorname{End}_R(P_R)$. Since $P_R$
+is a generator, Theorem~\ref{thm:5.17.8} says that it is balanced and that
+${}_S P$ is finitely generated and projective. Lemma~\ref{lemma:5.17.7}
+then shows that ${}_S P$ is a generator. Thus ${}_S P_R$ is balanced with
+finitely generated projective generators on both sides, and Theorem~\ref{thm:6.22.2} applies. The
+equivalence of (a) and (c) follows by passing to opposite rings.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.22.5}
+Let $R$ be a ring and let $P_R$ be a finitely generated projective generator. Then $R$ and $S =
+\operatorname{End}_R(P)$ are equivalent. If $P^\ast =
+\operatorname{Hom}_R(P,R)$, then ${}_S P_R$ and ${}_R P^\ast_S$ are
+bimodules and
+\[
+  (P \otimes_R -)\colon R\text{-}\mathbf{Mod} \to S\text{-}\mathbf{Mod},
+  \qquad
+  (P^\ast \otimes_S -)\colon S\text{-}\mathbf{Mod} \to R\text{-}\mathbf{Mod},
+\]
+are inverse equivalences.
+\end{corollary}
+
+\begin{proof}
+The module $P_R$ is a finitely generated projective generator, so Corollary~\ref{cor:6.22.4} gives the
+equivalence. The explicit inverse functor is given by
+Theorem~\ref{thm:6.22.2} and its proof, with $P^\ast =
+\operatorname{Hom}_S(P,S)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.22.6}
+Let $R$ be a ring and let $n > 0$ be a natural number. Then $R$ and
+$M_n(R)$ are equivalent rings.
+\end{corollary}
+
+\begin{proof}
+The matrix ring $M_n(R)$ is isomorphic to the endomorphism ring of the free
+right $R$-module $R^{(n)}$. The module $R^{(n)}$ is a finitely generated projective generator.
+Corollary~\ref{cor:6.22.4} applies.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.22.7}
+If $R$ and $S$ are equivalent rings, then there is a positive integer $n$
+and an idempotent matrix $e \in M_n(R)$ with $S \cong e M_n(R) e$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:6.22.4}, we may write $P_R$ as a direct summand of
+$R^{(n)}$: say $R^{(n)} = P \oplus P'$. Then $S \cong
+\operatorname{End}_R(P) \cong e \operatorname{End}_R(R^{(n)}) e \cong e
+M_n(R) e$, where $e$ is the idempotent for the projection onto $P$.
+\end{proof}
+\section{Dualities}
+\label{sec:6.3}
+
+Let $D$ be a division ring. A finite-dimensional left $D$-vector space $V$
+has a dual space $V^\ast = \operatorname{Hom}_D(V,D)$, which is a right
+$D$-vector space of the same dimension. The evaluation map $V \to
+V^{\ast\ast}$ is an isomorphism. This is the basic example of a duality
+between module categories. For example, the natural pairing
+\[
+  V \times V^\ast \to D, \qquad (v,\gamma) \mapsto \gamma(v),
+\]
+is left $D$-linear in the first variable and right $D$-linear in the
+second. The map $V \mapsto V^\ast$ sends every object to an object of the
+other category and reverses the direction of arrows.
+
+\begin{definition}[Duality between categories]
+\label{def:6.23.1}
+Let $\mathcal{C}$ and $\mathcal{D}$ be categories. A pair $(H',H'')$ of
+contravariant functors
+\[
+  H'\colon \mathcal{C} \to \mathcal{D}, \qquad
+  H''\colon \mathcal{D} \to \mathcal{C}
+\]
+is a \emph{duality} between $\mathcal{C}$ and $\mathcal{D}$ when there are
+natural isomorphisms
+\[
+  H'' H' \cong 1_{\mathcal{C}} \qquad\text{and}\qquad
+  H' H'' \cong 1_{\mathcal{D}}.
+\]
+\end{definition}
+\lean{ModulesBook.Chapter6.HasDuality}
+\leancaption{Lean definition: a duality between categories (Definition~\ref{def:6.23.1})}
+\begin{leancode}
+-- Lean definition: a duality between categories (Definition 23.1).
+import Mathlib.CategoryTheory.Opposites
+
+open CategoryTheory
+
+namespace ModulesBook.Chapter6
+
+universe u v
+
+/-- A duality between two categories is an equivalence with the opposite
+category. -/
+def HasDuality (C : Type u) (D : Type v) [Category C] [Category D] : Prop :=
+  Nonempty (C ≌ Dᵒᵖ)
+
+end ModulesBook.Chapter6
+\end{leancode}
+
+The general theory of dualities and equivalences is parallel. If
+$\mathrm{op}\colon \mathcal{C} \to \mathcal{C}^{\mathrm{op}}$ is the
+canonical functor, then $(H',H'')$ is a duality between $\mathcal{C}$ and
+$\mathcal{D}$ exactly when
+\[
+  \mathrm{op} \circ H'\colon \mathcal{C} \to \mathcal{D}^{\mathrm{op}}
+  \qquad\text{and}\qquad
+  H'' \circ \mathrm{op}\colon \mathcal{D}^{\mathrm{op}} \to \mathcal{C}
+\]
+are inverse equivalences. In symbols, duality between categories is an
+equivalence with the opposite category. Hence the theory of duality is a
+case of the theory of equivalence in general categories. In module
+categories the situation is different. There is no duality between
+${}_R\mathrm{Mod}$ and $M_S$ for rings $R$ and $S$. The difficulty is that
+$({}_R\mathrm{Mod})^{\mathrm{op}}$ is not equivalent to a module category.
+
+\subsection*{Reflexive modules and duality}
+
+Let $R$ and $S$ be rings, let ${}_R U_S$ be a nonzero bimodule, and set
+\[
+  H' = \operatorname{Hom}_R(-,U)\colon R\text{-}\mathbf{Mod} \to
+    \mathbf{Mod}\text{-}S,
+\]
+\[
+  H'' = \operatorname{Hom}_S(-,U)\colon \mathbf{Mod}\text{-}S \to
+    R\text{-}\mathbf{Mod}.
+\]
+For each left $R$-module $M$ the evaluation map $\alpha_M\colon M \to
+H'' H'(M)$ is defined by $\alpha_M(x)(\gamma) = \gamma(x)$. For each right
+$S$-module $N$ the evaluation map $\alpha_N\colon N \to H' H''(N)$ is
+defined by $\alpha_N(y)(\delta) = \delta(y)$. These maps are natural. Let
+$\mathcal{R}[U]$ and $\mathcal{R}_S[U]$ be the full sub-categories of
+$U$-reflexive left $R$-modules and right $S$-modules.
+
+\begin{proposition}
+\label{prop:6.23.1}
+Let $R$ and $S$ be rings and let ${}_R U_S$ be a bimodule. The functors
+$H' = \operatorname{Hom}_R(-,U)$ and $H'' = \operatorname{Hom}_S(-,U)$
+define a duality between the categories $\mathcal{R}[U]$ and
+$\mathcal{R}_S[U]$ of $U$-reflexive modules. For each $M \in
+\mathcal{R}[U]$ and each $N \in \mathcal{R}_S[U]$, the evaluation maps
+are natural isomorphisms.
+\end{proposition}
+
+\begin{proof}
+By definition, a module $M$ lies in $\mathcal{R}[U]$ exactly when
+$\alpha_M$ is an isomorphism. The evaluation maps are natural by
+Proposition~\ref{prop:5.20.12}. The claim now follows from
+Definition~\ref{def:6.23.1}.
+\end{proof}
+
+By Proposition~\ref{prop:5.20.17}, every finitely generated projective left
+$R$-module is $R$-reflexive. Thus the functors $\operatorname{Hom}_R(-,R)$
+and $\operatorname{Hom}_R(-,R)$ give a duality between the full
+sub-categories of finitely generated projective left and right
+$R$-modules.
+
+\subsection*{The fundamental lemma for dualities}
+
+Let $R\mathcal{C}$ and $\mathcal{D}_S$ be full sub-categories of left
+$R$-modules and right $S$-modules. Let $(H',H'')$ be a duality between
+them. Choose natural isomorphisms
+\[
+  \eta\colon H'' H' \to 1_{R\mathcal{C}}, \qquad
+  \xi\colon H' H'' \to 1_{\mathcal{D}_S}.
+\]
+For each $M \in R\mathcal{C}$ and each $N \in \mathcal{D}_S$ there are group
+homomorphisms
+\[
+  \mu = \mu_{MN}\colon \operatorname{Hom}_S(N,H'(M))
+    \to \operatorname{Hom}_R(M,H''(N)),
+  \qquad
+  \gamma \mapsto H''(\gamma) \circ \eta_M,
+\]
+and
+\[
+  \nu = \nu_{MN}\colon \operatorname{Hom}_S(H'(M),N)
+    \to \operatorname{Hom}_R(H''(N),M),
+  \qquad
+  \delta \mapsto \eta_M \circ H''(\delta).
+\]
+
+\begin{proposition}
+\label{prop:6.23.3}
+Let $(H',H'')$ be a duality between full sub-categories $R\mathcal{C}$ and
+$\mathcal{D}_S$. For all $M_1, M_2 \in R\mathcal{C}$ and $N_1, N_2 \in
+\mathcal{D}_S$, the restrictions of $H'$ and $H''$ are group isomorphisms
+\[
+  H'\colon \operatorname{Hom}_R(M_1,M_2) \to
+    \operatorname{Hom}_S(H'(M_2),H'(M_1)),
+\]
+\[
+  H''\colon \operatorname{Hom}_S(N_1,N_2) \to
+    \operatorname{Hom}_R(H''(N_2),H''(N_1)).
+\]
+If $M$ and $N$ are nonzero, these maps are ring isomorphisms
+$\operatorname{End}_R(M) \to \operatorname{End}(H'(M)_S)$ and
+$\operatorname{End}(N_S) \to \operatorname{End}({}_R H''(N))$.
+\end{proposition}
+
+\begin{proof}
+This is dual to Proposition~\ref{prop:6.21.2}. The inverse maps are built
+from $\eta$ and $\xi$ as in that proof. For the ring claim, pass to
+opposite rings and use Lemma~\ref{lemma:5.20.3}.
+\end{proof}
+
+Note that for dualities, monomorphisms and epimorphisms are reversed. This
+statement concerns monomorphisms and epimorphisms in the sub-categories
+$R\mathcal{C}$ and $\mathcal{D}_S$. These need not be monomorphisms and epimorphisms in
+the full categories of all modules.
+
+\begin{lemma}[Fundamental lemma for dualities]
+\label{lemma:6.23.4}
+Let $(H',H'')$ be a duality between full sub-categories $R\mathcal{C}$ and
+$\mathcal{D}_S$. Then the homomorphisms
+\[
+  \mu\colon \operatorname{Hom}_S(N,H'(M)) \to
+    \operatorname{Hom}_R(M,H''(N)),
+\]
+\[
+  \nu\colon \operatorname{Hom}_S(H'(M),N) \to
+    \operatorname{Hom}_R(H''(N),M),
+\]
+are isomorphisms natural in each variable. In particular, for $\gamma
+\in \operatorname{Hom}_S(N_1,H'(M_1))$, $\delta \in
+\operatorname{Hom}_S(H'(M_2),N_2)$, $h\colon M_1 \to M_2$ and $k\colon
+N_2 \to N_1$:
+\[
+\begin{aligned}
+  \mu(H'(h)\gamma k) &= H''(k)\mu(\gamma)h, \\
+  \nu(k\delta H'(h)) &= h\nu(\delta)H''(k).
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+The proof is dual to Lemma~\ref{lemma:6.21.3}. For the first identity,
+\[
+  \mu(H'(h)\gamma k)
+  = H''(H'(h)\gamma k)\eta_{M_1}
+  = H''(k) H''(\gamma) H''H'(h) \eta_{M_1}.
+\]
+Since $\eta$ is natural, $H''H'(h)\eta_{M_1} = \eta_{M_2}h$, so this
+equals $H''(k)H''(\gamma)\eta_{M_2}h = H''(k)\mu(\gamma)h$. The other
+identities follow in the same way.
+\end{proof}
+
+\begin{theorem}[Morita]
+\label{thm:6.23.5}
+Let $R$ and $S$ be rings and let $R\mathcal{C}$ and $\mathcal{D}_S$ be full
+sub-categories of $R\text{-}\mathbf{Mod}$ and $\mathbf{Mod}\text{-}S$ such
+that $R \in R\mathcal{C}$, $S \in \mathcal{D}_S$, and each category is
+closed under modules isomorphic to its objects. If $(H',H'')$ is a duality
+between $R\mathcal{C}$ and $\mathcal{D}_S$, then there is a bimodule
+${}_R U_S$ such that:
+\begin{enumerate}
+  \item[(1)] ${}_R U \cong H''(S)$ and $U_S \cong H'(R)$;
+  \item[(2)] there are natural isomorphisms $H' \cong
+        \operatorname{Hom}_R(-,U)$ and $H'' \cong
+        \operatorname{Hom}_S(-,U)$;
+  \item[(3)] every $M \in R\mathcal{C}$ and every $N \in \mathcal{D}_S$ is
+        $U$-reflexive.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $U = H'(R)$ and $V = H''(S)$. The regular bimodules induce bimodule
+structures ${}_R V_S = H''(S)$ and ${}_R U_S = H'(R)$. The isomorphisms
+\[
+  \mu_{RN}\colon \operatorname{Hom}_S(N,H'(R)) \to
+    \operatorname{Hom}_R(R,H''(N))
+\]
+are left $R$-isomorphisms natural in $N$. Similarly, $\mu_{MS}$ is a right
+$S$-isomorphism natural in $M$. At $(R,S)$ this gives ${}_R U_S \cong
+{}_R V_S$. Naturality in $M$ and $N$, together with
+Propositions~\ref{prop:5.20.1}, \ref{prop:5.20.5} and
+\ref{prop:5.20.7}, gives (2) and (1).
+
+For (3), replace $H'$ and $H''$ by the functors
+$\operatorname{Hom}_R(-,U)$ and $\operatorname{Hom}_S(-,U)$. Take $N \in
+\mathcal{D}_S$ and let $\zeta\colon H'H''(N) \to N$ be the natural
+isomorphism. For $\gamma \in H''(N)$ and $n \in N$, define an endomorphism
+$\kappa$ of $H''(N)$ by $[\kappa(\gamma)](n) = [\zeta^{-1}(n)](\gamma)$.
+The fact that $\nu$ is natural shows that $\kappa$ is an automorphism. Since
+$\zeta$ is an isomorphism, every $\psi \in H'H''(N)$ equals $\zeta(n)$ for
+some $n \in N$. Then $\psi \circ \kappa$ lies in the image of $\zeta$.
+Using the inverse of $\kappa$, one checks that $\psi(\gamma) = \gamma(n)$
+for some $n$. Thus $N$ is $U$-reflexive. The proof for modules in
+$R\mathcal{C}$ is the same.
+\end{proof}
+
+\begin{proposition}[Duality is symmetric]
+\label{prop:6.23.6}
+If there is a duality between categories $\mathcal{C}$ and $\mathcal{D}$,
+then there is a duality between $\mathcal{D}$ and $\mathcal{C}$.
+\end{proposition}
+\lean{ModulesBook.Chapter6.hasDuality_comm}
+\leancaption{Lean proof: duality between categories is symmetric (Proposition~\ref{prop:6.23.6})}
+\begin{leancode}
+-- Lean proof: duality between categories is symmetric (Proposition 23.6).
+import Mathlib.CategoryTheory.Opposites
+
+open CategoryTheory
+
+namespace ModulesBook.Chapter6
+
+universe u v
+
+/-- A duality between two categories is an equivalence with the opposite
+category. -/
+def HasDuality (C : Type u) (D : Type v) [Category C] [Category D] : Prop :=
+  Nonempty (C ≌ Dᵒᵖ)
+
+/-- Duality between categories is a symmetric relation. -/
+theorem hasDuality_comm {C : Type u} {D : Type v} [Category C] [Category D] :
+    HasDuality C D ↔ HasDuality D C := by
+  constructor
+  · rintro ⟨e⟩
+    exact ⟨(opOpEquivalence D).symm.trans e.symm.op⟩
+  · rintro ⟨e⟩
+    exact ⟨(opOpEquivalence C).symm.trans e.symm.op⟩
+
+end ModulesBook.Chapter6
+\end{leancode}
+
+\begin{proof}
+A duality between $\mathcal{C}$ and $\mathcal{D}$ is an equivalence
+$\mathcal{C} \simeq \mathcal{D}^{\mathrm{op}}$. The inverse equivalence
+gives $\mathcal{D}^{\mathrm{op}} \simeq \mathcal{C}$. Passing to opposite
+categories gives $\mathcal{D} \simeq \mathcal{C}^{\mathrm{op}}$, which is
+a duality between $\mathcal{D}$ and $\mathcal{C}$.
+\end{proof}
+\section{Morita Dualities}
+\label{sec:6.4}
+
+The useful dualities in practice are between sub-categories of
+$R\text{-}\mathbf{Mod}$ and $\mathbf{Mod}\text{-}S$ that contain the
+regular modules ${}_R R$ and $S_S$. For these Theorem~\ref{thm:6.23.5}
+simplifies. Fix rings $R$ and $S$ and a bimodule ${}_R V_S$. For a left
+$R$-module $M$ and a right $S$-module $N$ put
+\[
+  M^\ast = H'(M) = \operatorname{Hom}_R(M,V), \qquad
+  N^\ast = H''(N) = \operatorname{Hom}_S(N,V).
+\]
+We use $\alpha$ for both evaluation maps $M \to M^{\ast\ast}$ and $N \to
+N^{\ast\ast}$.
+
+\begin{definition}[Morita duality]
+\label{def:6.24.1}
+A bimodule ${}_R V_S$ \emph{defines a Morita duality} when
+\begin{enumerate}
+  \item[(1)] ${}_R R$ and $S_S$ are $V$-reflexive;
+  \item[(2)] every submodule and every quotient module of a $V$-reflexive
+        module is $V$-reflexive.
+\end{enumerate}
+\end{definition}
+
+A basic example is a division ring $R = S = D$ with $V = D$. Then the
+reflexive modules are the finite-dimensional vector spaces. In general,
+Morita dualities are rare. The next theorem describes them.
+
+\begin{theorem}
+\label{thm:6.24.1}
+Let $R$ and $S$ be rings. For a bimodule ${}_R V_S$ the following are
+equivalent:
+\begin{enumerate}
+  \item[(a)] ${}_R V_S$ defines a Morita duality;
+  \item[(b)] every quotient module of ${}_R R$, $S_S$, ${}_R V$ and $V_S$
+        is $V$-reflexive;
+  \item[(c)] ${}_R V_S$ is balanced, and ${}_R V$ and $V_S$ are injective
+        cogenerators.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $\Rightarrow$ (b). By Proposition~\ref{prop:5.20.17}, $V_S \cong
+({}_R R)^\ast$ and ${}_R V \cong (S_S)^\ast$. A dual of a reflexive module
+is reflexive by Proposition~\ref{prop:5.20.14}. Thus $V$ is reflexive on
+both sides. The rest follows from (a).
+
+(b) $\Rightarrow$ (c). By Corollary~\ref{cor:5.20.16}, ${}_R V_S$ is
+balanced. To see that ${}_R V$ is injective, use the injective test lemma.
+For a left ideal $I \le R$, the quotient $R/I$ is reflexive. Its dual
+fits in an exact sequence $0 \to (R/I)^\ast \to R^\ast \to I^\ast \to 0$.
+The evaluation maps on $R$ and $R/I$ are isomorphisms, so $I$ is reflexive
+and hence $I^\ast$ is injective in the required sense. Thus ${}_R V$ is
+injective. Every simple module is a quotient of $R$, hence reflexive, and its
+evaluation map is injective. By Proposition~\ref{prop:5.18.15}, ${}_R V$ is
+a cogenerator. The proof for $V_S$ is the same.
+
+(c) $\Rightarrow$ (a). A cogenerator is faithful, so ${}_R V_S$ is
+faithfully balanced by Corollary~\ref{cor:5.20.16}. Thus ${}_R R$ and
+$S_S$ are $V$-reflexive. Let $M$ be $V$-reflexive and let $K \le M$.
+Because ${}_R V$ and $V_S$ are injective, the dual of
+$0 \to K \to M \to M/K \to 0$ is exact at $K^{\ast\ast}$ and
+$M^{\ast\ast}$. The evaluation map on $M/K$ is a monomorphism because every quotient $M/K$ is embedded in a product of copies of $V$. Since $\alpha_M$ is an isomorphism, a diagram chase
+shows that $\alpha_{M/K}$ and $\alpha_K$ are isomorphisms. Hence
+submodules and quotients of reflexive modules are reflexive.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.24.2}
+Let ${}_R V_S$ define a Morita duality. Then a sequence of $R$-homomorphisms
+$M_1 \xrightarrow{f} M_2 \xrightarrow{g} M_3$ is exact if and only if
+\[
+  M_3^\ast \xrightarrow{g^\ast} M_2^\ast \xrightarrow{f^\ast} M_1^\ast
+\]
+is exact. In particular, $f$ is epic (monic) if and only if $f^\ast$ is
+a monomorphism (an epimorphism).
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:6.24.1}, ${}_R V$ is an injective cogenerator.
+Proposition~\ref{prop:5.18.14} gives the claim for exactness and for monomorphisms
+and epimorphisms.
+\end{proof}
+
+\subsection*{Annihilators}
+
+Let $M$ be a left $R$-module and $N$ a right $S$-module, and let
+${}_R V_S$ be a bimodule. A function $\beta\colon M \times N \to V$ is
+\emph{$(R,S)$-bilinear} when it is additive in each variable and
+$\beta(rm, ns) = r\beta(m,n)s$ for all $r \in R$ and $s \in S$. For a
+subset $A \subseteq M$, the right annihilator of $A$ in $N$ is
+\[
+  r_N(A) = \{n \in N \mid \beta(a,n) = 0 \text{ for all } a \in A\}.
+\]
+For a subset $B \subseteq N$, the left annihilator of $B$ in $M$ is
+\[
+  \ell_M(B) = \{m \in M \mid \beta(m,b) = 0 \text{ for all } b \in B\}.
+\]
+These are submodules. They define order reversing maps between the
+submodule lattice structures of $M$ and $N$.
+
+\begin{proposition}
+\label{prop:6.24.3}
+Let $M$ be a left $R$-module, $N$ a right $S$-module, ${}_R V_S$ a
+bimodule, and $\beta\colon M \times N \to V$ an $(R,S)$-bilinear map. Then
+for all submodules $M', M''$ and $M_\alpha$ of $M$:
+\begin{enumerate}
+  \item[(1)] $M' \le M''$ implies $r_N(M') \ge r_N(M'')$;
+  \item[(2)] $M' \le \ell_M r_N(M')$;
+  \item[(3)] $r_N(M') = r_N(\ell_M r_N(M'))$;
+  \item[(4)] $r_N(\sum_\alpha M_\alpha) = \bigcap_\alpha r_N(M_\alpha)$;
+  \item[(5)] $r_N(\bigcap_\alpha M_\alpha) \ge \sum_\alpha r_N(M_\alpha)$.
+\end{enumerate}
+Analogous statements hold for submodules of $N$.
+\end{proposition}
+
+\begin{proof}
+The proof is the same as that of the corresponding statements for
+annihilators in Section~2. For example, (4) holds because a functional
+vanishes on a sum exactly when it vanishes on each summand.
+\end{proof}
+
+We now compute annihilators for the bilinear maps
+\[
+  M \times M^\ast \to V, \qquad (m,\gamma) \mapsto \gamma(m),
+\]
+and
+\[
+  N^\ast \times N \to V, \qquad (\delta,n) \mapsto \delta(n),
+\]
+induced by $V$-duality.
+
+\begin{lemma}
+\label{lemma:6.24.4}
+Let $M$ be a left $R$-module and ${}_R V_S$ a bimodule. For every
+submodule $K \le M$ we have
+\[
+  \operatorname{Rej}_{M/K}(V) = \ell_M(r_{M^\ast}(K))/K.
+\]
+In particular:
+\begin{enumerate}
+  \item[(1)] $\ell_M(M^\ast) = \operatorname{Rej}_M(V) = \ker \alpha_M$;
+  \item[(2)] $\ell_M(r_{M^\ast}(K)) = K$ if and only if every quotient $M/K$ is embedded in a product of copies of $V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First, $K \le \ell_M(r_{M^\ast}(K))$ by Proposition~\ref{prop:6.24.3}. If
+$x \in \ell_M(r_{M^\ast}(K))$ and $f\colon M/K \to V$, then $f \circ \pi_K
+\in r_{M^\ast}(K)$, where $\pi_K\colon M \to M/K$ is the quotient map.
+Thus $f(x + K) = f\pi_K(x) = 0$, so $x + K \in \operatorname{Rej}_{M/K}(V)$.
+Conversely, every $g \in r_{M^\ast}(K)$ factors as $g = f \circ \pi_K$. If
+$x + K \in \operatorname{Rej}_{M/K}(V)$, then $g(x) = f(x+K) = 0$, so
+$x \in \ell_M(r_{M^\ast}(K))$. Part (1) is the case $K = 0$, and part (2)
+follows from the characterization of the reject.
+\end{proof}
+
+\begin{theorem}
+\label{thm:6.24.5}
+Let ${}_R V_S$ define a Morita duality, and let $M$ and $N$ be
+$V$-reflexive modules. Then $M^\ast$ and $N^\ast$ are $V$-reflexive. With
+respect to the pairings induced by $V$:
+\begin{enumerate}
+  \item[(1)] for each $K \le M$ and each $L \le M^\ast$,
+        $\ell_M(r_{M^\ast}(K)) = K$ and $r_{M^\ast}(\ell_M(L)) = L$;
+  \item[(2)] for each $L \le N$ and each $K \le N^\ast$, the same two
+        identities hold;
+  \item[(3)] the submodule lattice structures of $M$ and $M^\ast$ are anti-isomorphic
+        by $K \mapsto r_{M^\ast}(K)$;
+  \item[(4)] the submodule lattice structures of $N$ and $N^\ast$ are anti-isomorphic.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first assertion is Proposition~\ref{prop:5.20.14}. Since ${}_R V$ and
+$V_S$ are cogenerators, Lemma~\ref{lemma:6.24.4} gives the first identity
+in (1). Applying the same identity to $M^\ast$ in place of $M$ gives the
+second. Parts (2), (3) and (4) follow in the same way.
+\end{proof}
+
+\begin{theorem}
+\label{thm:6.24.6}
+Let $R$ and $S$ be rings. If there is a bimodule ${}_R U_S$ that defines a
+Morita duality, then:
+\begin{enumerate}
+  \item[(1)] the lattice structures of two-sided ideals of $R$ and $S$ are
+        isomorphic;
+  \item[(2)] $\operatorname{Cen}(R) \cong \operatorname{Cen}(S)$;
+  \item[(3)] every finitely generated or finitely cogenerated left
+        $R$-module (right $S$-module) is reflexive;
+  \item[(4)] a left $R$-module (right $S$-module) is finitely generated
+        projective if and only if its $U$-dual is finitely cogenerated
+        injective.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), use the isomorphism ${}_R U_S \cong R^\ast$. The annihilator
+$r_{R^\ast}(I)$ of an ideal $I$ is a submodule of ${}_R U_S$, and the left
+annihilator $\ell_R(V)$ of a submodule $V \le {}_R U_S$ is an ideal of $R$.
+By Theorem~\ref{thm:6.24.5}, the ideal lattice of $R$ is anti-isomorphic
+to the lattice of submodules of ${}_R U_S$. The same holds for $S$, so the
+two ideal lattice structures are isomorphic. Part (2) follows because $U$ is
+faithfully balanced. Part (3) follows from Proposition~\ref{prop:5.20.13} and the definition of
+Morita duality. Every finitely generated module is a quotient of a finite
+direct sum of $R$. Every finitely cogenerated module is a submodule of a
+finite direct sum of copies of $U$.
+Part (4) follows from (3) and the fact that $R^\ast \cong U$: a split
+epimorphism $R^{(n)} \to M$ gives an exact sequence under the dual $0 \to M^\ast
+\to U^{(n)}$.
+\end{proof}
+
+\subsection*{Dualities of finitely generated modules}
+
+We finish with a characterization of the dualities between finitely
+generated left $R$-modules and finitely generated right $S$-modules.
+
+\begin{lemma}[Osofsky]
+\label{lemma:6.24.7}
+If a bimodule ${}_R U_S$ defines a Morita duality, then no infinite direct
+sum of nonzero left $R$-modules is $U$-reflexive.
+\end{lemma}
+
+\begin{proof}
+Suppose $M = \bigoplus_{\alpha \in A} M_\alpha$ with each $M_\alpha
+\neq 0$ is $U$-reflexive, and let $(p_\alpha)$ be the projections. Since
+each $M_\alpha$ has an injective evaluation map, one can choose $f \in M^\ast$ with
+$f(M_\alpha) \neq 0$ for every $\alpha$. Since $\bigcap_\alpha \ker p_\alpha
+= 0$, Theorem~\ref{thm:6.24.5} gives $M^\ast = \sum_\alpha
+r_{M^\ast}(\ker p_\alpha)$. Thus $f$ is a finite sum
+$g_1 + \cdots + g_n$ with $g_i \in r_{M^\ast}(\ker p_{\alpha_i})$. Pick
+$\beta \notin \{\alpha_1, \ldots, \alpha_n\}$. Then $M_\beta \subseteq
+\ker p_{\alpha_i}$ for all $i$, so $f(M_\beta) = 0$. This is a
+contradiction. Thus $A$ must be finite.
+\end{proof}
+
+\begin{theorem}
+\label{thm:6.24.8}
+Let $R$ and $S$ be rings. The following are equivalent:
+\begin{enumerate}
+  \item[(a)] there is a duality between the category of finitely generated
+        left $R$-modules and the category of finitely generated right
+        $S$-modules;
+  \item[(b)] $R$ is left artinian and some bimodule ${}_R U_S$ defines a
+        Morita duality;
+  \item[(c)] $S$ is right artinian and some bimodule ${}_R U_S$ defines a
+        Morita duality.
+\end{enumerate}
+If (b) or (c) holds, then a left $R$-module (right $S$-module) is
+$U$-reflexive if and only if it is finitely generated, if and only if it
+is finitely cogenerated.
+\end{theorem}
+
+\begin{proof}
+(a) $\Rightarrow$ (b). By Theorem~\ref{thm:6.23.5} there is a bimodule
+${}_R U_S$ defining a duality between the two categories of finitely
+generated modules. Every quotient of $R$, $S$, $U \cong S^\ast$ and $U
+\cong R^\ast$ is finitely generated. Thus Theorem~\ref{thm:6.24.1} shows
+that $U$ defines a Morita duality. Every finitely generated left
+$R$-module is the dual of a finitely generated $S$-module, so it is
+finitely cogenerated by Theorem~\ref{thm:6.24.5}. Thus $R$ is left
+artinian.
+
+(b) $\Rightarrow$ (a). If $R$ is left artinian and $U$ defines a Morita
+duality, every finitely generated left $R$-module is reflexive by
+Theorem~\ref{thm:6.24.6}. Also every finitely generated module is finitely
+cogenerated. For a finitely generated right $S$-module $N$, the module
+$N^\ast$ is reflexive, so its semisimple quotient $N^\ast/\operatorname{Rad}
+N^\ast$ is reflexive and finitely generated. By Lemma~\ref{lemma:6.24.7},
+this quotient is not an infinite direct sum of simple modules. Hence
+$N^\ast$ is finitely generated, and the duality restricts to the two
+categories of finitely generated modules.
+
+(a) $\Leftrightarrow$ (c) follows by symmetry. The last statement follows
+from Lemma~\ref{lemma:6.24.7}, Proposition~\ref{prop:5.18.18} and
+Theorem~\ref{thm:6.24.5}.
+\end{proof}
+
+\begin{corollary}[Azumaya--Morita]
+\label{cor:6.24.9}
+Let $R$ and $S$ be rings and let ${}_R V_S$ be a bimodule. Then the
+functors $\operatorname{Hom}_R(-,V)$ and $\operatorname{Hom}_S(-,V)$
+define a duality between the categories of finitely generated left
+$R$-modules and finitely generated right $S$-modules if and only if $R$
+and $S$ are artinian, ${}_R V$ and $V_S$ are finitely generated injective
+cogenerators, and ${}_R V_S$ is balanced.
+\end{corollary}
+
+\begin{proof}
+This follows from Theorem~\ref{thm:6.24.8} and
+Theorem~\ref{thm:6.24.1}.
+\end{proof}
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{ex:6.1}
+Show that equivalent categories form an equivalence relation. More
+precisely, show that the relation $\simeq$ is reflexive and symmetric on
+all categories. Show that if $F\colon \mathcal{C} \to \mathcal{D}$ and
+$G\colon \mathcal{D} \to \mathcal{E}$ are equivalences, then $G F$ is an
+equivalence.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.2}
+Prove that a functor $F\colon \mathcal{C} \to \mathcal{D}$ is an
+equivalence if and only if it is full, faithful and every object of
+$\mathcal{D}$ is isomorphic to $F(C)$ for some object $C$ of
+$\mathcal{C}$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.3}
+Let $R$ be a ring, let $e \in R$ be a nonzero idempotent and put
+$S = eRe$.
+\begin{enumerate}
+  \item[(1)] Construct a natural map
+        $\eta_M\colon Re \otimes_S eR \otimes_R M \to M$ with
+        $\eta_M(ae \otimes eb \otimes m) = aebm$.
+  \item[(2)] Show that $\eta$ is a natural isomorphism if $ReR = R$.
+  \item[(3)] Deduce that if $ReR = R$, then $R \simeq S$.
+  \item[(4)] Use this to show $R \simeq M_n(R)$ for every $n \ge 1$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.4}
+Let $P_R$ be a finitely generated projective right $R$-module and let
+$P^\ast = \operatorname{Hom}_R(P,R)$. Put $T = \operatorname{Tr}_R(P)$,
+the sum of the images of all maps $P \to R$. Show that:
+\begin{enumerate}
+  \item[(1)] $T^2 = T$, $PT = P$ and $T = \operatorname{Tr}_R(P^\ast)$;
+  \item[(2)] the natural maps $P \otimes_R T \to P$ and $T \otimes_R P^\ast
+        \to P^\ast$ are isomorphisms;
+  \item[(3)] if $P \cong eR$ for an idempotent $e \in R$, then $T = ReR$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.5}
+Every generator is faithful. Prove the converse in the following two
+cases.
+\begin{enumerate}
+  \item[(1)] A projective module $P_R$ is a generator if and only if
+        $PI = P$ for an ideal $I$ of $R$ implies $I = R$.
+  \item[(2)] If $R$ is commutative and $P_R$ is finitely generated
+        projective, then $P_R$ is a generator if and only if it is
+        faithful.
+\end{enumerate}
+Give an example of a faithful finitely generated projective module that is
+not a generator.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.6}
+Let $R$ and $S$ be rings. Prove that the category of finitely generated
+left $R$-modules is equivalent to the category of finitely generated left
+$S$-modules if and only if $R\text{-}\mathbf{Mod} \simeq
+S\text{-}\mathbf{Mod}$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.7}
+Let $R$ and $S$ be equivalent rings via $F\colon R\text{-}\mathbf{Mod} \to
+S\text{-}\mathbf{Mod}$. Show that:
+\begin{enumerate}
+  \item[(1)] $R$ is von Neumann regular if and only if $S$ is;
+  \item[(2)] $R$ is left hereditary if and only if $S$ is;
+  \item[(3)] $R$ is left self-injective if and only if $S$ is;
+  \item[(4)] $R$ is co-semisimple if and only if $S$ is.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.8}
+Let $K$ be a finite-dimensional algebra over a field. Assume all modules
+are finitely generated. Show that the dual space functor
+$(\ )^\ast = \operatorname{Hom}_K(-,K)$ gives a duality between
+$R\text{-}\mathbf{Mod}$ and $\mathbf{Mod}\text{-}R$. Show that it
+preserves composition lengths, takes simple modules to simple modules, and
+takes injective envelopes to projective covers.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.9}
+Let ${}_R V_S$ be a bimodule that defines a Morita duality. Let $M$ be a
+$V$-reflexive left $R$-module. Show that:
+\begin{enumerate}
+  \item[(1)] $M$ is simple, semisimple, indecomposable or of finite length
+        $n$ if and only if $M^\ast$ has the same property;
+  \item[(2)] $M$ is finitely generated (noetherian) if and only if $M^\ast$
+        is finitely cogenerated (artinian).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.10}
+Prove that for no rings $R$ and $S$ is there a duality between
+$R\text{-}\mathbf{Mod}$ and $\mathbf{Mod}\text{-}S$. Prove also that no
+bimodule ${}_{\mathbb{Z}} V_R$ defines a Morita duality.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.11}
+Let ${}_R V_S$ define a Morita duality. Prove that if $R$ is left
+artinian, then a left $R$-module $M$ is faithful if and only if $M^\ast$
+is faithful as a right $S$-module. Show that $\operatorname{Soc}({}_R V)
+\cong \operatorname{Soc}(V_S)$ as abelian groups.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:6.12}
+A ring $R$ is a \emph{cogenerator ring} when both ${}_R R$ and $R_R$ are
+cogenerators. Prove that the following are equivalent:
+\begin{enumerate}
+  \item[(a)] $R$ is a cogenerator ring;
+  \item[(b)] ${}_R R$ and $R_R$ are injective cogenerators;
+  \item[(c)] the bimodule ${}_R R_R$ defines a Morita duality.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}
+  \item \ref{ex:6.1}. Reflexivity is witnessed by the identity functor.
+        Symmetry holds by exchanging the two functors in the definition.
+        For transitivity, let $F\colon \mathcal{C} \to \mathcal{D}$ and
+        $G\colon \mathcal{D} \to \mathcal{E}$ have inverse equivalences
+        $H$ and $K$. Then $HK$ is an inverse equivalence of $GF$: compose
+        the natural isomorphisms for $F$ and $G$ and check the naturality
+        square.
+  \item \ref{ex:6.3}. Part (1) is a direct check on pure tensors. For (2),
+        suppose $ReR = R$. Write $1 = \sum_j a_j e b_j$ with $a_j, b_j \in
+        R$. If $\sum_j (s_j e \otimes e t_j \otimes m_j) = 0$, then using
+        the expression for $1$ one shows each term equals zero, so the map
+        is injective. Surjectivity is clear. Part (3) applies the functors
+        $eR \otimes_R -$ and $Re \otimes_S -$. For (4), take $R$ equal to
+        the matrix ring and $e$ the matrix with $1$ in the $(1,1)$ place;
+        then $e M_n(R) e \cong R$ and the ideal generated by $e$ is the
+        whole ring.
+  \item \ref{ex:6.4}. Write $P \oplus P' \cong R^{(n)}$ and let
+        $(x_i, f_i)$ be a dual basis for $P$. Then $x \mapsto \sum_i x_i
+        \otimes f_i(x)$ gives an inverse to $P \otimes_R T \to P$.
+        The trace identity $T = \operatorname{Tr}_R(P^\ast)$ follows from
+        the dual basis. For (3), a map $eR \to R$ is right multiplication
+        by an element of $Re$, so the trace is $ReR$.
+  \item \ref{ex:6.6}. If $R\text{-}\mathbf{Mod} \simeq S\text{-}\mathbf{Mod}$,
+        the equivalence sends an induced module $R^{(n)}/K$ with
+        $R^{(n)}$ and $K$ finitely generated to a finitely generated
+        $S$-module, so it restricts to the sub-categories of finitely
+        generated modules. Conversely, an equivalence of the small
+        categories of finitely generated modules lifts to all modules by
+        taking direct limits over finite presentations.
+  \item \ref{ex:6.10}. A duality between $R\text{-}\mathbf{Mod}$ and
+        $S\text{-}\mathbf{Mod}$ would imply that the opposite of
+        $R\text{-}\mathbf{Mod}$ is equivalent to a module category. But a
+        module category has its direct sums while the opposite category
+        has direct products in the opposite direction. Taking infinite
+        direct sums of $R$ gives a module whose endomorphism ring is a
+        matrix ring of infinite size, which cannot be the endomorphism
+        ring of a module in a module category with the same exactness
+        properties. For $\mathbb{Z}$, a Morita duality would make
+        $\mathbb{Z}$ reflexive. Then every quotient of $\mathbb{Z}$ would
+        be reflexive, so every finite abelian group would be reflexive.
+        But a finite nonzero group is a finite direct sum of simple
+        modules, and the only injective cogenerator over $\mathbb{Z}$ is
+        not finitely generated. This contradicts the structure of
+        reflexive modules for a Morita duality.
+  \item \ref{ex:6.12}. (a) $\Rightarrow$ (b). Let $E = E(R_R)$ be an
+        injective envelope of the right regular module. Since $R_R$ is a
+        cogenerator, $R_R$ is embedded in a product of copies of itself, and
+        this product is embedded in a product of copies of $E$. A standard
+        argument with the identity element shows that $E$ is a direct
+        summand of a product of copies of $R$, hence $R_R$ is injective.
+        The left side is similar. Then (c) follows from
+        Theorem~\ref{thm:6.24.1}, and (c) $\Rightarrow$ (a) is the same
+        theorem.
+\end{itemize}

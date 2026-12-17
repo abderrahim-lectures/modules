@@ -1,0 +1,30 @@
+\chapter{How to read this book}
+
+\section*{Prerequisites}
+You should know basic set theory, linear algebra, and the definition of a group
+and a ring. You do not need any prior knowledge of module theory or category
+theory. Chapter~1 reviews the ring theory that the rest of the book uses.
+
+\section*{A note on the notation}
+We write $f(x)$ for the value of a function $f$ at $x$. We write $g \circ f$
+for the composite: first $f$, then $g$. We write ${}_R M$ for a left
+$R$-module and $M_R$ for a right $R$-module. A homomorphism of left
+$R$-modules is written $f\colon M \to N$. The identity map of $M$ is $1_M$.
+A direct sum is written $\oplus$, and an isomorphism is written $\cong$.
+
+\section*{The Lean companion}
+After each definition, example and proposition, the book prints a line of the
+form
+\begin{center}
+  \texttt{Lean: ModulesBook.Ch1.smul\_add},
+\end{center}
+printed in gray. That identifier names a declaration in the Lean~4 companion
+of this book. The declaration is a precise version of the item above it. When
+the Lean statement is weaker or more general than the text, the line says so.
+
+Each Lean code block has a caption line above it. The caption says whether the
+block is a Lean definition, example or proof, and it names the statement that
+the block formalizes. The first line inside the block repeats this label in a
+comment, so the reader can see the kind of block at a glance. A block repeats
+any helper definition that it uses, so that every block compiles on its own.
+The Notation chapter has a table of the Lean symbols and their meanings.

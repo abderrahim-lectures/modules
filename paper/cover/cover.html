@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rings and Categories of Modules — An Undergraduate Rewrite</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 8.5in; height: 11in; overflow: hidden; }
+  body {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    font-family: 'Inter', 'DejaVu Sans', sans-serif;
+    color: #22194a;
+    background:
+      radial-gradient(55% 40% at 8% 88%, rgba(12,117,104,0.09) 0%, rgba(12,117,104,0) 62%),
+      radial-gradient(50% 40% at 94% 96%, rgba(201,79,124,0.09) 0%, rgba(201,79,124,0) 62%),
+      #f3f1fa;
+    position: relative;
+  }
+  .top {
+    position: relative; height: 3.55in; padding: 0.58in 0.78in 0.30in 0.78in;
+    background:
+      radial-gradient(58% 95% at 88% 10%, rgba(12,117,104,0.44) 0%, rgba(12,117,104,0) 62%),
+      radial-gradient(40% 70% at 4% 100%, rgba(201,79,124,0.30) 0%, rgba(201,79,124,0) 65%),
+      linear-gradient(135deg, #2a1f57 0%, #1c1540 58%, #15102f 100%);
+    color: #f4f1ff;
+    display: flex; flex-direction: column;
+  }
+  .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px;
+    background: linear-gradient(90deg, #0c7568 0%, #4fb7a4 32%, #c94f7c 68%, #f3f1fa 100%); }
+  .kicker { font-size: 9pt; letter-spacing: 0.22em; text-transform: uppercase; color: #b9c7ee; font-weight: 600; }
+  .kicker .dot { color: #6fd8c4; padding: 0 0.35em; }
+  .kicker .ver { float: right; color: #f4f1ff; letter-spacing: 0.12em; }
+  h1 { margin: 0.22in 0 0 0; font-family: 'Inter Display', 'Inter', sans-serif; font-weight: 800; font-size: 49pt; line-height: 1.0; letter-spacing: -0.022em; color: #f7f5ff; max-width: 6.9in; }
+  h1 .accent { color: #6fd8c4; }
+  .subtitle { margin-top: 0.13in; font-family: 'EB Garamond', 'DejaVu Serif', serif; font-style: italic; font-size: 23pt; color: #c9c2e8; }
+  .rule { width: 1.2in; height: 3px; margin-top: 0.15in; border-radius: 2px; background: #c94f7c; }
+
+  .hero { position: relative; padding: 0.28in 0.78in 0 0.78in; }
+  .stage { position: relative; width: 6.45in; height: 4.3in; margin: 0 auto; }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .lbl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: #22194a; font-size: 17pt; }
+  .lbl.small { font-size: 13pt; color: #7c2b4b; background: rgba(243,241,250,0.90); padding: 1px 5px; border-radius: 4px; }
+  .eq { text-align: center; margin-top: 0.05in; font-size: 13.5pt; color: #2c2358; }
+  .eq .katex { font-size: 14pt !important; }
+  .caption { text-align: center; margin-top: 0.03in; font-size: 9.2pt; color: #5f5883; letter-spacing: 0.01em; }
+
+  .foot { position: absolute; left: 0.78in; right: 0.78in; bottom: 0.56in; display: flex; align-items: flex-end; justify-content: space-between; border-top: 1.2px solid rgba(34,25,74,0.20); padding-top: 0.15in; }
+  .author { font-size: 18pt; font-weight: 600; color: #22194a; }
+  .affil { font-size: 8.6pt; line-height: 1.35; color: #5f5883; margin-top: 4px; }
+  .meta { font-size: 8.4pt; letter-spacing: 0.11em; text-transform: uppercase; color: #7a7399; margin-top: 6px; }
+  .support { display: flex; align-items: center; gap: 0.14in; text-align: right; }
+  .support img { width: 0.60in; height: 0.60in; border-radius: 50%; }
+  .support .txt { font-size: 9.4pt; line-height: 1.35; color: #3a3261; }
+  .support .txt b { display: block; font-weight: 600; color: #22194a; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="kicker">Graduate Texts in Mathematics 13 <span class="dot">•</span> Undergraduate Edition <span class="ver">Version v0.1</span></div>
+  <h1>Rings and Categories of <span class="accent">Modules</span></h1>
+  <div class="subtitle">An Undergraduate Rewrite</div>
+  <div class="rule"></div>
+</div>
+
+<div class="hero">
+  <div class="stage">
+    <svg viewBox="0 0 660 440" xmlns="http://www.w3.org/2000/svg" aria-label="A ring acting on a module, and a direct-sum decomposition of the module">
+      <defs>
+        <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5a4aa8"/><stop offset="0.55" stop-color="#2f6d9e"/><stop offset="1" stop-color="#0c7568"/>
+        </linearGradient>
+        <linearGradient id="tileA" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#dff3ee"/><stop offset="1" stop-color="#bfe3da"/>
+        </linearGradient>
+        <linearGradient id="tileB" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f8e3ea"/><stop offset="1" stop-color="#efc7d5"/>
+        </linearGradient>
+        <linearGradient id="tileC" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e9e4fa"/><stop offset="1" stop-color="#d3c9f0"/>
+        </linearGradient>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#c94f7c"/>
+        </marker>
+      </defs>
+
+      <!-- the ring R: an annulus with eight elements marked on it -->
+      <circle cx="150" cy="220" r="77" fill="none" stroke="url(#ringGrad)" stroke-width="44" opacity="0.95"/>
+      <circle cx="150" cy="220" r="102" fill="none" stroke="#22194a" stroke-width="1.4" opacity="0.32"/>
+      <circle cx="150" cy="220" r="52" fill="none" stroke="#22194a" stroke-width="1.4" opacity="0.32"/>
+      <g fill="#f3f1fa" stroke="#22194a" stroke-width="1.4">
+        <circle cx="150" cy="143" r="7"/><circle cx="204" cy="165" r="7"/>
+        <circle cx="227" cy="220" r="7"/><circle cx="204" cy="275" r="7"/>
+        <circle cx="150" cy="297" r="7"/><circle cx="96" cy="275" r="7"/>
+        <circle cx="73" cy="220" r="7"/><circle cx="96" cy="165" r="7"/>
+      </g>
+      <path d="M 60 175 A 96 96 0 0 1 175 126" fill="none" stroke="#6fd8c4" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+
+      <!-- the module M: a box split into summands -->
+      <rect x="342" y="52" width="286" height="340" rx="18" fill="rgba(255,255,255,0.55)" stroke="#22194a" stroke-width="2.2"/>
+      <rect x="364" y="74" width="112" height="132" rx="12" fill="url(#tileA)" stroke="#22194a" stroke-width="1.8"/>
+      <rect x="492" y="74" width="112" height="132" rx="12" fill="url(#tileB)" stroke="#22194a" stroke-width="1.8"/>
+      <rect x="364" y="222" width="112" height="146" rx="12" fill="url(#tileC)" stroke="#22194a" stroke-width="1.8"/>
+      <rect x="492" y="222" width="112" height="146" rx="12" fill="rgba(243,241,250,0.7)" stroke="#7a7399" stroke-width="1.6" stroke-dasharray="7 6"/>
+
+      <!-- the action of R on M -->
+      <path d="M 250 168 C 286 150, 310 132, 340 118" fill="none" stroke="#c94f7c" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+      <path d="M 258 220 C 288 220, 312 220, 340 220" fill="none" stroke="#c94f7c" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+      <path d="M 250 272 C 286 290, 310 306, 340 318" fill="none" stroke="#c94f7c" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+    </svg>
+    <span class="lbl" data-tex="R" style="left:22.73%; top:50.0%;"></span>
+    <span class="lbl small" data-tex="r \cdot m" style="left:44.85%; top:34.1%;"></span>
+    <span class="lbl small" data-tex="r \cdot m" style="left:44.85%; top:65.9%;"></span>
+    <span class="lbl" data-tex="M_1" style="left:63.64%; top:31.82%;"></span>
+    <span class="lbl" data-tex="M_2" style="left:83.03%; top:31.82%;"></span>
+    <span class="lbl" data-tex="M_3" style="left:63.64%; top:67.05%;"></span>
+    <span class="lbl small" data-tex="\cdots" style="left:83.03%; top:67.05%;"></span>
+  </div>
+  <div class="eq" id="eq"></div>
+  <div class="caption">A direct sum of summands, and the exact sequence of a presentation of a module.</div>
+</div>
+
+<div class="foot">
+  <div>
+    <div class="author">Abderrahim Adrabi</div>
+    <div class="affil">Faculty of Sciences and Faculty of Educational Sciences<br>Mohammed V University in Rabat, Morocco</div>
+    <div class="meta">Chapters 1–8&ensp;·&ensp;Lean 4 companion&ensp;·&ensp;Version v0.1</div>
+  </div>
+  <div class="support">
+    <div class="txt"><b>Supported by</b>Open Math OS</div>
+    <img src="openmathos-logo.png" alt="Open Math OS">
+  </div>
+</div>
+
+<script src="katex/katex.min.js"></script>
+<script>
+  document.querySelectorAll('.lbl').forEach(function (el) {
+    katex.render(el.dataset.tex, el, { throwOnError: false });
+  });
+  katex.render(
+    'M = M_1 \\oplus M_2 \\oplus M_3 \\oplus \\cdots \\qquad\\qquad ' +
+    '0 \\longrightarrow K \\longrightarrow F \\longrightarrow M \\longrightarrow 0',
+    document.getElementById('eq'), { throwOnError: false });
+</script>
+</body>
+</html>

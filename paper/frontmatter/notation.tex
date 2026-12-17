@@ -1,0 +1,310 @@
+\chapter{Notation}
+\label{page:notation}
+
+This chapter collects the notation used in the book. Each symbol is defined
+where it first appears, and this list serves as an index for the reader.
+
+\section*{Conventions}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item A ring $R$ is associative and has a multiplicative identity
+        $1 = 1_R$. All rings are unital unless the text says otherwise. A
+        module is a left module unless the side is named.
+  \item ${}_R M$ is a left $R$-module and $M_R$ is a right $R$-module. A
+        bimodule is written ${}_R M_S$; its left action is by $R$ and its
+        right action is by $S$.
+  \item The scalar action is written $r \cdot m$ or $rm$ for $r \in R$ and
+        $m \in M$. The additive identity of $M$ is $0 = 0_M$.
+  \item A homomorphism of left $R$-modules is a map $f\colon M \to N$ with
+        $f(x+y) = f(x)+f(y)$ and $f(rx) = r f(x)$. The set of such maps is
+        $\operatorname{Hom}_R(M,N)$, an abelian group under pointwise
+        addition.
+  \item The endomorphism ring of $M$ is
+        $\operatorname{End}_R(M) = \operatorname{Hom}_R(M,M)$, with
+        multiplication given by composition.
+  \item An isomorphism is written $f\colon M \cong N$, or just $M \cong N$.
+        The identity map of $M$ is $1_M$.
+  \item A submodule is written $N \le M$. The zero submodule is $0$, and the
+        lattice of submodules is ordered by inclusion.
+  \item A direct sum is written $\oplus$, a direct product is written
+        $\prod$, and a direct summand is written $M = N \oplus N'$. A direct
+        sum of copies of $M$ indexed by a set $\Lambda$ is $M^{(\Lambda)}$;
+        the product of copies is $M^{\Lambda}$.
+  \item A sequence of modules is exact when the image of each map equals the
+        kernel of the next map. A short exact sequence is written
+        $0 \to K \to M \to N \to 0$.
+  \item The annihilator of $M$ in $R$ is $\operatorname{ann}_R(M)$, and the
+        annihilator of an element $m \in M$ is $\operatorname{ann}_R(m)$.
+  \item The radical and the socle of $M$ are $\operatorname{Rad}(M)$ and
+        $\operatorname{Soc}(M)$. The Jacobson radical of $R$ is $J(R)$.
+  \item The quotient ring is $R/I$ for a two-sided ideal $I \trianglelefteq R$.
+        A maximal left ideal is usually written $\mathfrak{m}$.
+  \item A simple module is written $S$. A semisimple module is a direct sum of
+        simple modules. An indecomposable module has no nontrivial direct
+        summand.
+  \item An equivalence of categories is written
+        $\mathbf{Mod}\text{-}R \simeq \mathbf{Mod}\text{-}S$. A duality is
+        described in the text when it first appears.
+  \item The tensor product over $R$ is $M \otimes_R N$. Its universal property
+        is stated where it is used.
+  \item A composition series of $M$ is a chain of submodules whose factors are
+        simple. Its length is well defined when it exists.
+\end{itemize}
+
+\section*{Core symbols}
+
+\begin{description}[leftmargin=9em, labelsep=0.5em, itemsep=1pt]
+  \item[$R,\ S$] rings, always associative and unital.
+  \item[$1_R$] the multiplicative identity of $R$; also written $1$.
+  \item[${}_R M,\ M_R$] a left or a right module over $R$.
+  \item[${}_R M_S$] an $R$--$S$-bimodule.
+  \item[$r \cdot m,\ rm$] the scalar action of $r \in R$ on $m \in M$.
+  \item[$0_M$] the zero element of a module $M$.
+  \item[$f\colon M \to N$] an $R$-module homomorphism.
+  \item[$\operatorname{Hom}_R(M,N)$] the abelian group of $R$-linear maps
+        from $M$ to $N$.
+  \item[$\operatorname{End}_R(M)$] the endomorphism ring of $M$.
+  \item[$1_M$] the identity map of a module $M$.
+  \item[$N \le M$] $N$ is a submodule of $M$.
+  \item[$M/N$] the quotient module of $M$ by a submodule $N$.
+  \item[$M \cong N$] an isomorphism of modules.
+  \item[$M \oplus N,\ \bigoplus_i M_i$] a direct sum of modules.
+  \item[$\prod_i M_i$] a direct product of modules.
+  \item[$M^{(\Lambda)},\ M^{\Lambda}$] the direct sum and the direct product
+        of copies of $M$ indexed by $\Lambda$.
+  \item[$\operatorname{ann}_R(M)$] the annihilator of $M$ in $R$.
+  \item[$\operatorname{Rad}(M),\ \operatorname{Soc}(M)$] the radical and the
+        socle of $M$.
+  \item[$J(R)$] the Jacobson radical of $R$.
+  \item[$R/I$] the quotient ring by a two-sided ideal $I \trianglelefteq R$.
+  \item[$\mathfrak{m}$] a maximal left ideal, usually.
+  \item[$M \otimes_R N$] the tensor product of a right $R$-module $M$ and a
+        left $R$-module $N$.
+  \item[$\simeq$] an equivalence or a duality of module categories.
+\end{description}
+
+\section*{Standard categories}
+
+\begin{description}[leftmargin=9.5em, labelsep=0.5em, itemsep=1pt]
+  \item[$\mathbf{Set}$] small sets and all functions between them.
+  \item[$\mathbf{Grp}$] small groups and group homomorphisms.
+  \item[$\mathbf{Ab}$] small abelian groups and their homomorphisms.
+  \item[$\mathbf{Rng}$] small rings and ring homomorphisms that preserve
+        units.
+  \item[$R\text{-}\mathbf{Mod}$] small left $R$-modules and $R$-linear maps.
+  \item[$\mathbf{Mod}\text{-}R$] small right $R$-modules and $R$-linear maps.
+  \item[$K\text{-}\mathbf{Vect}$] vector spaces over the field $K$ and their
+        linear maps; the same as $K\text{-}\mathbf{Mod}$.
+  \item[$\mathbf{Mod}\text{-}R \simeq \mathbf{Mod}\text{-}S$] a Morita
+        equivalence between two module categories.
+\end{description}
+
+\section*{Lean symbols}
+
+The Lean 4 listings use the standard notations of Mathlib's algebra and
+module library. The tables below list the non-ASCII symbols and the main
+notation that appear in the Lean code. For each symbol they give the LaTeX
+command, the Unicode code point, the Lean input escape where Mathlib
+documents one, and the meaning. In the Lean editor, Greek letters are typed
+by their names (for example \verb|\alpha|). The input escapes in the tables
+are typed after a backslash; any symbol can also be pasted from its Unicode
+code point.
+
+\subsection*{Modules, rings and linear maps}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llllp{2.35in}@{}}
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endfirsthead
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endhead
+\hline
+\endfoot
+\texttt{→ₗ[R]} & \verb|\to_{\ell}| & U+2192 U+2097 & \verb|→ₗ[R]| & the type of $R$-linear maps $M \to N$ \\
+\texttt{≃ₗ[R]} & \verb|\simeq_{\ell}| & U+2243 U+2097 & \verb|≃ₗ[R]| & an $R$-linear equivalence $M \simeq N$ \\
+\texttt{≅} & \verb|\cong| & U+2245 & \verb|\cong| or \verb|\iso| & isomorphism of modules or rings \\
+\texttt{•} & \verb|\cdot| & U+2022 & \verb|•| & scalar multiplication $r \bullet m$ \\
+\texttt{·} & \verb|\cdot| & U+00B7 & --- & multiplication or focusing dot \\
+\texttt{⊗} & \verb|\otimes| & U+2297 & \verb|\otimes| & tensor product of modules \\
+\texttt{⊗[R]} & \verb|\otimes_R| & U+2297 & \verb|⊗[R]| & tensor product over the ring $R$ \\
+\texttt{⊕} & \verb|\oplus| & U+2295 & \verb|\oplus| & direct sum of modules \\
+\texttt{⨿} & \verb|\amalg| & U+2A3F & --- & binary coproduct \\
+\texttt{×} & \verb|\times| & U+00D7 & --- & product of types or sets \\
+\texttt{∑} & \verb|\sum| & U+2211 & \verb|\sum| & finite or indexed sum \\
+\texttt{∏} & \verb|\prod| & U+220F & \verb|\prod| & direct product or indexed product \\
+\texttt{⊥} & \verb|\bot| & U+22A5 & --- & zero submodule or bottom element \\
+\texttt{⊤} & \verb|\top| & U+22A4 & --- & whole module or top element \\
+\texttt{⊆} & \verb|\subseteq| & U+2286 & --- & subset or submodule inclusion \\
+\texttt{≤} & \verb|\le| & U+2264 & --- & inclusion order on submodules \\
+\texttt{∣} & \verb|\mid| & U+2223 & --- & divides, as in $a \mid b$ \\
+\texttt{⁻¹} & \verb|$^{-1}$| & U+207B U+00B9 & --- & inverse of a unit or a map \\
+\texttt{ι} & \verb|\iota| & U+03B9 & \verb|\iota| & inclusion map or index \\
+\texttt{π} & \verb|\pi| & U+03C0 & \verb|\pi| & projection map \\
+\texttt{φ} & \verb|\phi| & U+03C6 & \verb|\phi| & a homomorphism or map \\
+\texttt{ψ} & \verb|\psi| & U+03C8 & \verb|\psi| & a second homomorphism \\
+\texttt{θ} & \verb|\theta| & U+03B8 & \verb|\theta| & an isomorphism or map \\
+\texttt{ᵒᵖ} & \verb|$^{\mathrm{op}}$| & U+1D52 U+1D56 & \verb|\op| & opposite category or opposite functor \\
+\texttt{≌} & --- & U+224C & --- & equivalence of categories (Mathlib's \texttt{≌}) \\
+\texttt{⥤} & --- & U+2964 & --- & the type of functors $C \to D$, written \texttt{C ⥤ D} \\
+\texttt{⊓} & \verb|\sqcap| & U+2293 & --- & intersection or meet of submodules \\
+\texttt{⊔} & \verb|\sqcup| & U+2294 & --- & sum or join of submodules \\
+\texttt{⨅} & --- & U+2A05 & --- & indexed intersection of submodules \\
+\texttt{⧸} & --- & U+29F8 & --- & quotient type, as in the quotient $R/I$ \\
+\hline
+\end{longtable}
+\endgroup
+
+\subsection*{Logic, types and relations}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llllp{2.35in}@{}}
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endfirsthead
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endhead
+\hline
+\endfoot
+\texttt{→} & \verb|\to| & U+2192 & \verb|\to| & function type or implication \\
+\texttt{⟶} & \verb|\longrightarrow| & U+27F6 & \verb|\hom| & the type of module homomorphisms \\
+\texttt{←} & \verb|\leftarrow| & U+2190 & --- & arrow in the opposite direction \\
+\texttt{↔} & \verb|\leftrightarrow| & U+2194 & \verb|\iff| & logical equivalence \\
+\texttt{⇔} & \verb|\Leftrightarrow| & U+21D4 & --- & ``if and only if'' in comments \\
+\texttt{↦} & \verb|\mapsto| & U+21A6 & \verb|\mapsto| & the map $x \mapsto r x$ \\
+\texttt{↓} & \verb|\downarrow| & U+2193 & --- & downward arrow or projection \\
+\texttt{∀} & \verb|\forall| & U+2200 & \verb|\forall| & for all \\
+\texttt{∃} & \verb|\exists| & U+2203 & \verb|\exists| & there exists \\
+\texttt{∧} & \verb|\wedge| & U+2227 & \verb|\and| & and \\
+\texttt{∨} & \verb|\vee| & U+2228 & \verb|\or| & or \\
+\texttt{¬} & \verb|\neg| & U+00AC & \verb|\not| & not \\
+\texttt{≠} & \verb|\ne| & U+2260 & \verb|\ne| & not equal \\
+\texttt{∈} & \verb|\in| & U+2208 & \verb|\in| & element of \\
+\texttt{∉} & \verb|\notin| & U+2209 & \verb|\notin| & not an element of \\
+\texttt{⟨} \texttt{⟩} & \verb|\langle| \verb|\rangle| & U+27E8 U+27E9 & --- & pair or anonymous constructor \\
+\texttt{:=} & \verb|:=| & --- & --- & definition of a value or a proof \\
+\texttt{⊢} & \verb|\vdash| & U+22A2 & --- & goal marker in a tactic proof \\
+\texttt{▸} & --- & U+25B8 & --- & substitution of equal terms, as in \texttt{h ▸ x} \\
+\hline
+\end{longtable}
+\endgroup
+
+\subsection*{Letters, superscripts and subscripts}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llllp{2.35in}@{}}
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endfirsthead
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endhead
+\hline
+\endfoot
+\texttt{ⁿ} & \verb|$^{n}$| & U+207F & --- & superscript $n$, as in $M^n$ or $f^n$ \\
+\texttt{₁} & \verb|$_1$| & U+2081 & --- & subscript $1$, as in $e_1$ or $L_1$ \\
+\texttt{₂} & \verb|$_2$| & U+2082 & --- & subscript $2$, as in $e_2$ or $L_2$ \\
+\texttt{ₙ} & \verb|$_n$| & U+2099 & --- & subscript $n$, as in $M_n$ \\
+\texttt{ₜ} & \verb|$_t$| & U+209C & --- & subscript $t$, as in $r \otimes_t m$ \\
+\texttt{ℕ} & \verb|\mathbb{N}| & U+2115 & --- & the natural numbers \\
+\texttt{ö} & \verb|\"o| & U+00F6 & --- & letter o with two dots, as in the name H\"older \\
+\hline
+\end{longtable}
+\endgroup
+
+\subsection*{Greek letters}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lllll@{}}
+\hline
+Symbol & LaTeX & Lean input & Unicode & Name \\
+\hline
+\endfirsthead
+\hline
+Symbol & LaTeX & Lean input & Unicode & Name \\
+\hline
+\endhead
+\hline
+\endfoot
+\texttt{α} & \verb|\alpha| & \verb|\alpha| & U+03B1 & alpha \\
+\texttt{β} & \verb|\beta| & \verb|\beta| & U+03B2 & beta \\
+\texttt{γ} & \verb|\gamma| & \verb|\gamma| & U+03B3 & gamma \\
+\texttt{δ} & \verb|\delta| & \verb|\delta| & U+03B4 & delta \\
+\texttt{ε} & \verb|\epsilon| & \verb|\epsilon| & U+03B5 & epsilon \\
+\texttt{ζ} & \verb|\zeta| & \verb|\zeta| & U+03B6 & zeta \\
+\texttt{η} & \verb|\eta| & \verb|\eta| & U+03B7 & eta \\
+\texttt{θ} & \verb|\theta| & \verb|\theta| & U+03B8 & theta \\
+\texttt{ι} & \verb|\iota| & \verb|\iota| & U+03B9 & iota \\
+\texttt{κ} & \verb|\kappa| & \verb|\kappa| & U+03BA & kappa \\
+\texttt{λ} & \verb|\lambda| & \verb|\lambda| & U+03BB & lambda \\
+\texttt{μ} & \verb|\mu| & \verb|\mu| & U+03BC & mu \\
+\texttt{ν} & \verb|\nu| & \verb|\nu| & U+03BD & nu \\
+\texttt{ξ} & \verb|\xi| & \verb|\xi| & U+03BE & xi \\
+\texttt{π} & \verb|\pi| & \verb|\pi| & U+03C0 & pi \\
+\texttt{ρ} & \verb|\rho| & \verb|\rho| & U+03C1 & rho \\
+\texttt{σ} & \verb|\sigma| & \verb|\sigma| & U+03C3 & sigma \\
+\texttt{τ} & \verb|\tau| & \verb|\tau| & U+03C4 & tau \\
+\texttt{φ} & \verb|\phi| & \verb|\phi| & U+03C6 & phi \\
+\texttt{χ} & \verb|\chi| & \verb|\chi| & U+03C7 & chi \\
+\texttt{ψ} & \verb|\psi| & \verb|\psi| & U+03C8 & psi \\
+\texttt{ω} & \verb|\omega| & \verb|\omega| & U+03C9 & omega \\
+\texttt{Δ} & \verb|\Delta| & \verb|\Delta| & U+0394 & Delta \\
+\texttt{Λ} & \verb|\Lambda| & \verb|\Lambda| & U+039B & Lambda \\
+\texttt{Φ} & \verb|\Phi| & \verb|\Phi| & U+03A6 & Phi \\
+\texttt{Ψ} & \verb|\Psi| & \verb|\Psi| & U+03A8 & Psi \\
+\texttt{Ω} & \verb|\Omega| & \verb|\Omega| & U+03A9 & Omega \\
+\hline
+\end{longtable}
+\endgroup
+
+\subsection*{ASCII syntax}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lp{4.8in}@{}}
+\hline
+Syntax & Meaning \\
+\hline
+\endfirsthead
+\hline
+Syntax & Meaning \\
+\hline
+\endhead
+\hline
+\endfoot
+\texttt{:=} & defines a value, a function or a theorem \\
+\texttt{=>} & function arrow in \texttt{fun x => e} and in match arms \\
+\texttt{by} & starts a tactic proof \\
+\texttt{fun} & lambda abstraction \\
+\texttt{where} & introduces the fields of a structure or an instance \\
+\texttt{structure} & declares a record with named fields \\
+\texttt{instance} & declares a type-class instance \\
+\texttt{\_} & placeholder for a term that Lean infers \\
+\texttt{--} & line comment \\
+\texttt{/-- ... -/} & documentation comment above a declaration \\
+\texttt{/- ... -/} & block comment \\
+\texttt{\#check} & asks Lean for the type of a term \\
+\texttt{\#eval} & asks Lean to evaluate a computable term \\
+\texttt{namespace ... end} & opens and closes a namespace \\
+\texttt{open} & brings names into scope \\
+\texttt{import} & loads another Lean module \\
+\hline
+\end{longtable}
+\endgroup
