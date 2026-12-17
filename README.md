@@ -1,5 +1,7 @@
 # Rings and Categories of Modules — An Undergraduate Rewrite
 
+![Front cover](https://github.com/abderrahim-lectures/modules/raw/main/paper/cover/cover.png)
+
 **An undergraduate rewrite of Frank W. Anderson and Kent R. Fuller's *Rings and Categories of Modules* (Graduate Texts in Mathematics 13, Springer, 1992), in the style and rigor of Rotman's *An Introduction to Homological Algebra*, with a Lean 4 companion.**
 
 Author: Abderrahim Adrabi, Faculty of Sciences and Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco.  
