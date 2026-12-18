@@ -4,6 +4,154 @@
 This chapter collects the notation used in the book. Each symbol is defined
 where it first appears, and this list serves as an index for the reader.
 
+\section*{Prerequisites and conventions}
+
+The book assumes the language of sets and functions and the basic number
+systems. It also uses the first definitions of group theory, linear algebra
+and general topology. We recall these below so that every later definition
+starts from known objects. Standard sources are \cite[\S 0]{modules},
+\cite[\S 0.1]{DummitFoote2004}, \cite[\S 1.2]{Rotman1995} and
+\cite[\S 1.2]{Parthasarathy2022}.
+
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \emph{Sets and functions.} A \emph{function} $f\colon A \to B$
+        assigns to each $a \in A$ one element $f(a) \in B$. The
+        \emph{composition} is $(g \circ f)(a) = g(f(a))$. The
+        \emph{identity} map is $1_A(a)=a$. The \emph{image} of $X \subseteq
+        A$ is $f(X) = \{f(a) \mid a \in X\}$, and the \emph{pre-image} of
+        $Y \subseteq B$ is $f^{-1}(Y) = \{a \in A \mid f(a) \in Y\}$. The
+        map $f$ is \emph{injective} when $f(a)=f(a')$ implies $a=a'$, and
+        \emph{surjective} when $f(A)=B$. It is \emph{bijective} when it is
+        both. The \emph{Cartesian product} is $A \times B = \{(a,b) \mid
+        a \in A,\ b \in B\}$. An \emph{indexed family}
+        $(x_\alpha)_{\alpha \in \Lambda}$ is a function $\Lambda \to X$.
+        An \emph{equivalence relation} $\sim$ on $A$ is reflexive
+        ($a \sim a$), symmetric ($a \sim b$ implies $b \sim a$) and
+        transitive ($a \sim b$ and $b \sim c$ imply $a \sim c$). Its
+        \emph{equivalence classes} are $[a] = \{b \in A \mid a \sim b\}$.
+        The \emph{cardinal number} of $A$ is written
+        $\operatorname{card} A$. Two sets $A$ and $B$ have the same
+        \emph{cardinality} when there is a bijection $A \to B$. We write
+        $\aleph_0 = \operatorname{card} \mathbb{N}$. A set is
+        \emph{countable} when it is in bijection with a subset of
+        $\mathbb{N}$ \cite[\S\S 0.1--0.4 and 0.10]{modules},
+        \cite[\S 0.1]{DummitFoote2004}.
+
+  \item \emph{Numbers.} We write $\mathbb{N}=\{1,2,\dots\}$ and
+        $\mathbb{N}_0=\{0,1,2,\dots\}$. The symbols $\mathbb{Z}$,
+        $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$ denote the integers,
+        the rationals, the reals and the complex numbers.
+
+  \item \emph{Groups, monoids and actions.} A \emph{monoid} is a set $G$
+        with an associative binary operation and an identity $e$ with
+        $ex=x=xe$ for all $x \in G$. A \emph{group} is a monoid in which
+        every element $x$ has an inverse $y$ with $xy=yx=e$. A group is
+        \emph{abelian} when $xy=yx$ for all $x,y \in G$. A
+        \emph{subgroup} of $G$ is a non-empty subset $H$ with $xy \in H$
+        and $x^{-1} \in H$ for all $x,y \in H$. A \emph{submonoid} is a
+        subset that contains $e$ and is closed under multiplication. A
+        \emph{group homomorphism} is a map $\varphi \colon G \to H$ with
+        $\varphi(xy)=\varphi(x)\varphi(y)$; a \emph{monoid homomorphism}
+        also satisfies $\varphi(e)=e'$. A (left) \emph{action} of a monoid
+        $G$ on a set $X$ is a map $G \times X \to X$, written $(g,x)
+        \mapsto gx$, with $1x=x$ and $(gh)x=g(hx)$. A right action
+        satisfies $x(gh)=(xg)h$ \cite[\S\S 1.2, 1.3 and 2.1]{Rotman1995},
+        \cite[\S\S 1.1 and 1.7]{DummitFoote2004}.
+
+  \item \emph{Fields, vector spaces and bilinear maps.} A \emph{field}
+        is a set $K$ with two binary operations $+$ and $\cdot$ such that
+        $(K,+)$ is an abelian group, $K \setminus \{0\}$ is an abelian
+        group under $\cdot$, multiplication distributes over addition, and
+        $0 \ne 1$. A \emph{vector space} over a field $K$ is an abelian
+        group $V$ with an action $K \times V \to V$, $(a,v) \mapsto av$,
+        such that $a(v+w)=av+aw$, $(a+b)v=av+bv$, $(ab)v=a(bv)$ and
+        $1v=v$. A \emph{linear map} $f \colon V \to W$ satisfies
+        $f(av+bw)=af(v)+bf(w)$. A \emph{linear combination} is a finite sum
+        $\sum_i a_i v_i$. A subset $S \subseteq V$ \emph{spans} $V$ when
+        every element is a linear combination of elements of $S$. It is
+        \emph{linearly independent} when $\sum_i a_i v_i = 0$ with
+        distinct $v_i \in S$ forces all $a_i = 0$. A linearly independent
+        spanning set is a \emph{basis}; the \emph{dimension} $\dim_K V$ is
+        the cardinality of a basis. The same definitions apply over a
+        division ring $D$. A map $\beta \colon V \times W \to U$ is
+        \emph{bilinear} when it is linear in each variable
+        \cite[\S 11.1]{DummitFoote2004}.
+
+  \item \emph{Order and lattices.} A \emph{partial order} $\le$ on a set
+        $P$ is reflexive, transitive and antisymmetric. A
+        \emph{partially ordered set} (or \emph{poset}) is a set with a
+        partial order. A \emph{chain} is a poset in which any two
+        elements satisfy $a \le b$ or $b \le a$. An element $b \in P$ is
+        an \emph{upper bound} of $A \subseteq P$ when $a \le b$ for all
+        $a \in A$. An element $m \in P$ is \emph{maximal} when $m \le x$
+        implies $x = m$. A poset is \emph{inductive} when every chain in
+        it has an upper bound. The \emph{maximal principle} (Zorn's
+        lemma) says that every non-empty inductive poset has a maximal
+        element. A \emph{lattice} is a poset in which every pair $a,b$
+        has a least upper bound $a \vee b$ (join) and a greatest lower
+        bound $a \wedge b$ (meet). It is \emph{complete} when every
+        subset has a join and a meet. It is \emph{modular} when $a \le b$
+        implies $a \wedge (b \vee c) = b \vee (a \wedge c)$, and
+        \emph{distributive} when $a \wedge (b \vee c) = (a \wedge b) \vee
+        (a \wedge c)$ \cite[\S\S 0.5, 0.6 and 0.9]{modules}.
+
+  \item \emph{Continuity and topology.} A function $f \colon \mathbb{R}
+        \to \mathbb{R}$ is \emph{continuous at} $x_0$ when for every
+        $\varepsilon > 0$ there is $\delta > 0$ with
+        $|f(x)-f(x_0)|<\varepsilon$ whenever $|x-x_0|<\delta$. It is
+        \emph{continuous} when it is continuous at every point
+        \cite[Definition 2.1]{Parthasarathy2022}. A \emph{topology} on a
+        set $X$ is a family $\mathcal{T}$ of subsets with $X,\emptyset \in
+        \mathcal{T}$ that contains all unions and finite intersections of
+        its members. The members of $\mathcal{T}$ are \emph{open sets},
+        and $X$ with $\mathcal{T}$ is a \emph{topological space}
+        \cite[Definition 3.1]{Parthasarathy2022}. The \emph{usual
+        topology} of $\mathbb{R}$ consists of all unions of open intervals
+        $(a,b)=\{x \in \mathbb{R} \mid a<x<b\}$; the space $\mathbb{Q}$
+        carries the \emph{relative topology} of sets $U \cap \mathbb{Q}$
+        with $U$ open in $\mathbb{R}$ \cite[Example 3.2]{Parthasarathy2022}.
+        A \emph{neighbourhood} of $x$ is a set that contains an open set
+        containing $x$. A \emph{base} of a topology is a family of open
+        sets whose unions are all the open sets. A \emph{base at} $x$ is
+        a family of neighbourhoods of $x$ such that every neighbourhood
+        of $x$ contains a member of the family
+        \cite[Definition 3.13]{Parthasarathy2022}. A subset $D$ of a
+        topological space $X$ is \emph{dense} in $X$ when it meets every
+        non-empty open set \cite[Proposition 3.35]{Parthasarathy2022}.
+
+  \item \emph{Categories and functors.} A \emph{category}
+        $\mathcal{C}$ consists of a class of \emph{objects}, a set
+        $\operatorname{Mor}_{\mathcal{C}}(A,B)$ of \emph{morphisms} for
+        each pair of objects $A,B$, a composition map that sends
+        $f \colon A \to B$ and $g \colon B \to C$ to $g \circ f \colon A
+        \to C$, and identity morphisms $1_A \in
+        \operatorname{Mor}_{\mathcal{C}}(A,A)$. Composition is
+        associative, and $1_B \circ f = f = f \circ 1_A$. A morphism
+        $f \colon A \to B$ is an \emph{isomorphism} in $\mathcal{C}$ when
+        there is $g \colon B \to A$ with $g \circ f = 1_A$ and $f \circ g
+        = 1_B$. A category is \emph{concrete} when its objects are sets,
+        its morphisms are functions, and composition is composition of
+        functions. A \emph{subcategory} $\mathcal{D}$ of $\mathcal{C}$
+        is a collection of objects and morphisms closed under composition
+        and identities; it is \emph{full} when each morphism between its
+        objects in $\mathcal{C}$ lies in $\mathcal{D}$. The
+        \emph{opposite category} $\mathcal{C}^{\mathrm{op}}$ has the same
+        objects, and a morphism $A \to B$ in $\mathcal{C}^{\mathrm{op}}$
+        is a morphism $B \to A$ in $\mathcal{C}$, with composition
+        reversed. A \emph{covariant functor} $F \colon \mathcal{C} \to
+        \mathcal{D}$ sends each object $A$ to an object $F(A)$ and each
+        morphism $f \colon A \to B$ to a morphism $F(f) \colon F(A) \to
+        F(B)$, with $F(1_A)=1_{F(A)}$ and $F(g \circ f)=F(g) \circ
+        F(f)$. A \emph{contravariant functor} sends $f \colon A \to B$ to
+        $F(f) \colon F(B) \to F(A)$ and satisfies $F(g \circ f) = F(f)
+        \circ F(g)$. A functor $F$ is \emph{faithful} when each map
+        $f \mapsto F(f)$ is injective, \emph{full} when each such map is
+        surjective, and \emph{fully faithful} when it is both
+        \cite[\S\S I.2 and I.3]{MacLane1998},
+        \cite[Definitions 1.9, 1.11 and 3.2.1]{Mathieu2022},
+        \cite[\S 0.11]{modules}.
+\end{itemize}
+
 \section*{Conventions}
 
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]

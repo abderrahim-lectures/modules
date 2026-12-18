@@ -201,6 +201,34 @@ This example shows that an indecomposable injective module can have a
 nontrivial endomorphism ring, and that this ring is local.
 \end{example}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  box/.style={draw, rounded corners=2pt, minimum width=2.9cm, minimum height=0.7cm},
+  arr/.style={->, thick, black!70}
+]
+\node[box] (h1) at (0,0) {$\langle 1/p \rangle \cong \mathbb{Z}/p\mathbb{Z}$};
+\node[box] (h2) at (0,1.1) {$\langle 1/p^2 \rangle \cong \mathbb{Z}/p^2\mathbb{Z}$};
+\node[box] (h3) at (0,2.2) {$\langle 1/p^3 \rangle \cong \mathbb{Z}/p^3\mathbb{Z}$};
+\node (dots) at (0,3.0) {$\cdots$};
+\node[box] (top) at (0,4.0) {$\mathbb{Z}_{p^\infty} = \bigcup_n \langle 1/p^n \rangle$};
+\draw[arr] (h1) -- (h2);
+\draw[arr] (h2) -- (h3);
+\draw[arr] (h3) -- (dots);
+\draw[arr] (dots) -- (top);
+\end{tikzpicture}
+\caption{The Pr\"ufer $p$-group $\mathbb{Z}_{p^\infty}$ is the union of the
+chain of cyclic subgroups $\langle 1/p^n \rangle$. Each $\langle 1/p^n
+\rangle$ has order $p^n$.}
+\label{fig:7-prufer-chain}
+\end{figure}
+
+Figure~\ref{fig:7-prufer-chain} draws the chain of subgroups from
+Exercise~\ref{exer:2.8}. The quotient $\langle 1/p^{n+1} \rangle / \langle
+1/p^n \rangle$ is simple. Thus every nonzero submodule of
+$\mathbb{Z}_{p^\infty}$ is again a Pr\"ufer $p$-group up to isomorphism.
+
 The next lemma explains the example above in general.
 
 \begin{lemma}

@@ -84,6 +84,7 @@ monomorphisms
 morita
 morphism
 morphisms
+naturality
 nilpotence
 nilpotency
 nilpotent
@@ -109,6 +110,7 @@ semisimple
 simple
 socle
 socles
+subcategory
 subdirect
 sublattice
 submodule

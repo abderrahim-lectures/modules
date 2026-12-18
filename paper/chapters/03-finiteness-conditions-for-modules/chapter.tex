@@ -133,6 +133,9 @@ then this direct sum is a \emph{semisimple decomposition} of $M$, and $M$
 is a \emph{semisimple module}.
 \end{definition}
 
+Compare \cite[Definition 6.1.1]{Mathieu2022} and \cite[(2.1)]{Lam2001}
+for the equivalent formulation by direct summands.
+
 Every simple module is semisimple. The zero module is semisimple, since it
 is the empty direct sum. Direct sums of simple modules are also
 semisimple. Semisimple modules need not be numerous for every ring, but
@@ -1916,6 +1919,40 @@ For a finite dimensional vector space $V$ over a field, any flag
 \]
 with $\dim V_i = n-i$ is a composition series of length $n$.
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  arr/.style={->, thick, black!70},
+  lab/.style={font=\footnotesize, midway, right}
+]
+\node (l3) at (-1.8,3) {$\mathbb{Z}/12\mathbb{Z}$};
+\node (l2) at (-1.8,2) {$2\mathbb{Z}/12\mathbb{Z}$};
+\node (l1) at (-1.8,1) {$4\mathbb{Z}/12\mathbb{Z}$};
+\node (l0) at (-1.8,0) {$0$};
+\draw[arr] (l3) -- node[lab] {$\mathbb{Z}/2\mathbb{Z}$} (l2);
+\draw[arr] (l2) -- node[lab] {$\mathbb{Z}/2\mathbb{Z}$} (l1);
+\draw[arr] (l1) -- node[lab] {$\mathbb{Z}/3\mathbb{Z}$} (l0);
+\node (r3) at (1.8,3) {$\mathbb{Z}/12\mathbb{Z}$};
+\node (r2) at (1.8,2) {$2\mathbb{Z}/12\mathbb{Z}$};
+\node (r1) at (1.8,1) {$6\mathbb{Z}/12\mathbb{Z}$};
+\node (r0) at (1.8,0) {$0$};
+\draw[arr] (r3) -- node[lab] {$\mathbb{Z}/2\mathbb{Z}$} (r2);
+\draw[arr] (r2) -- node[lab] {$\mathbb{Z}/3\mathbb{Z}$} (r1);
+\draw[arr] (r1) -- node[lab] {$\mathbb{Z}/2\mathbb{Z}$} (r0);
+\end{tikzpicture}
+\caption{Two composition series of $\mathbb{Z}/12\mathbb{Z}$. The left
+series is the chain from Example~\ref{ex:3.58}. Both series have the
+composition factors $\mathbb{Z}/2\mathbb{Z}$, $\mathbb{Z}/3\mathbb{Z}$ and
+$\mathbb{Z}/2\mathbb{Z}$.}
+\label{fig:3-composition-series-z12}
+\end{figure}
+
+Figure~\ref{fig:3-composition-series-z12} draws two composition series of
+$\mathbb{Z}/12\mathbb{Z}$. Each step has the simple quotient shown beside
+it. The two series have the same composition factors up to order, as the
+Jordan--H\"older theorem below states.
 
 \begin{definition}[Composition series]
 \label{def:3.59}

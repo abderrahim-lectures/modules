@@ -45,6 +45,10 @@ contravariant $T$ the map is
 $T\colon \operatorname{Hom}_R(M,N) \to
 \operatorname{Hom}_S(T(N),T(M))$.
 \end{definition}
+
+This uses the definitions of a full subcategory and a functor from the
+Notation chapter; see \cite[\S I.3]{MacLane1998} and
+\cite[Definition 3.2.1]{Mathieu2022}.
 \lean{ModulesBook.Chapter5.additive_functor_map_add}
 \leancaption{Lean proof: an additive functor preserves sums of morphisms (Definition~\ref{def:5.16.1})}
 \begin{leancode}
@@ -229,8 +233,8 @@ and
   \operatorname{Hom}_R\Bigl(M, \prod_\alpha U_\alpha\Bigr)
     \cong \prod_\alpha \operatorname{Hom}_R(M, U_\alpha)
 \]
-that are natural in $M$ and $N$. The next diagram shows the second
-isomorphism for a map $f\colon M \to N$:
+that are natural in $M$ and $N$ (Definition~\ref{def:5.20.1}). The next
+diagram shows the second isomorphism for a map $f\colon M \to N$:
 \[
 \begin{tikzcd}[column sep=large]
   \operatorname{Hom}_R\bigl(N, \prod_\alpha U_\alpha\bigr)
@@ -370,6 +374,22 @@ monomorphism $f\colon K \to M$ and every map $\gamma\colon K \to U$ there is
 a map $\beta\colon M \to U$ with $\beta f = \gamma$.
 \end{definition}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large]
+  & U \arrow[d, "\gamma"] \arrow[dl, dashed, "\beta"'] \\
+  M \arrow[r, "g"] & N \arrow[r] & 0
+\end{tikzcd}
+\caption{The defining property of an $M$-projective module $U$: every map
+$\gamma\colon U \to N$ lifts along an epimorphism $g\colon M \to N$ to a
+map $\beta\colon U \to M$ with $g\beta = \gamma$.}
+\label{fig:5-projective-lifting}
+\end{figure}
+
+Figure~\ref{fig:5-projective-lifting} shows the lifting property in
+Definition~\ref{def:5.16.4}. A projective module is a module with this
+property for every module $M$.
+
 \begin{proposition}[$M$-projective modules and exactness]
 \label{prop:5.16.7}
 Let $U$ and $M$ be left $R$-modules. The following statements are equivalent:
@@ -428,6 +448,15 @@ A left $R$-module $P$ is \emph{projective} when it is projective relative to
 every left $R$-module. A left $R$-module $Q$ is \emph{injective} when it is
 injective relative to every left $R$-module.
 \end{definition}
+
+\begin{definition}[Self-injective ring]
+\label{def:self-injective}
+A ring $R$ is \emph{left self-injective} when the left regular module
+${}_R R$ is injective. It is \emph{right self-injective} when the right
+regular module $R_R$ is injective.
+\end{definition}
+
+This is the definition in \cite[Exercise 18.1]{modules}.
 
 \begin{corollary}
 \label{cor:5.16.9}
@@ -1528,6 +1557,9 @@ an abelian group. A function $\beta\colon M \times N \to A$ is
 \end{enumerate}
 \end{definition}
 
+Compare \cite[Definition 8.1.1]{Mathieu2022} and
+\cite[\S 10.4]{DummitFoote2004}.
+
 A familiar example is scalar multiplication $R \times R \to R$, $(a,b)
 \mapsto ab$, which is $R$-balanced. Another example is the inner product
 on a vector space over a field. In general, $M \otimes_R N$ is not an
@@ -1541,6 +1573,8 @@ a \emph{tensor product} of $M_R$ and ${}_R N$ when for every abelian group
 $A$ and every $R$-balanced map $\beta\colon M \times N \to A$ there is a
 unique group homomorphism $f\colon T \to A$ with $f\tau = \beta$.
 \end{definition}
+
+Compare \cite[Definition 8.1.3]{Mathieu2022}.
 
 \begin{proposition}[Uniqueness of tensor products]
 \label{prop:5.19.1}
@@ -2002,6 +2036,8 @@ natural transformation is a \emph{natural isomorphism} when each $\eta_M$
 is an isomorphism. Two functors are \emph{isomorphic}, written $F \cong G$,
 when there is a natural isomorphism between them.
 \end{definition}
+
+Compare \cite[\S I.4]{MacLane1998} and \cite[\S 3.2]{Mathieu2022}.
 
 \begin{proposition}
 \label{prop:5.20.1}

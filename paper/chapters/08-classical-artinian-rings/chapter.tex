@@ -1936,6 +1936,33 @@ chain. Equivalently, any two submodules of $M$ are comparable.
 Thus simple modules and $\mathbb{Z}/p^n\mathbb{Z}$ for a prime $p$ are
 uniserial modules.
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  arr/.style={->, thick, black!70},
+  lab/.style={font=\footnotesize, midway, right}
+]
+\node (t0) at (0,4) {$\mathbb{Z}/16\mathbb{Z}$};
+\node (t1) at (0,3) {$2\mathbb{Z}/16\mathbb{Z}$};
+\node (t2) at (0,2) {$4\mathbb{Z}/16\mathbb{Z}$};
+\node (t3) at (0,1) {$8\mathbb{Z}/16\mathbb{Z}$};
+\node (t4) at (0,0) {$0$};
+\draw[arr] (t0) -- node[lab] {$\mathbb{Z}/2\mathbb{Z}$} (t1);
+\draw[arr] (t1) -- node[lab] {$\mathbb{Z}/2\mathbb{Z}$} (t2);
+\draw[arr] (t2) -- node[lab] {$\mathbb{Z}/2\mathbb{Z}$} (t3);
+\draw[arr] (t3) -- node[lab] {$\mathbb{Z}/2\mathbb{Z}$} (t4);
+\end{tikzpicture}
+\caption{The Loewy series of the uniserial module $\mathbb{Z}/16\mathbb{Z}$
+over itself. Every successive quotient is isomorphic to
+$\mathbb{Z}/2\mathbb{Z}$.}
+\label{fig:8-loewy-z16}
+\end{figure}
+
+Figure~\ref{fig:8-loewy-z16} draws the Loewy series of
+$\mathbb{Z}/16\mathbb{Z}$. The chain has five terms, and each factor is
+simple.
+
 \begin{lemma}
 \label{lem:32.1}
 Let $R$ be a semi-primary ring and let $M\ne0$ be a left $R$-module. The

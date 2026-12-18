@@ -1795,6 +1795,22 @@ So $g = f$.
 We write $f = \bigoplus_{\alpha \in A} f_\alpha$ for the unique map in
 Proposition~\ref{prop:2.45}.
 
+\begin{definition}[Free module]
+\label{def:free-module}
+Let $R$ be a ring and let $A$ be a set. For each $\alpha \in A$, let
+$e_\alpha \in R^{(A)}$ be the function with $e_\alpha(\alpha) = 1$ and
+$e_\alpha(\beta) = 0$ for $\beta \ne \alpha$. The module $R^{(A)}$ is the
+\emph{free left $R$-module} on $A$, and $(e_\alpha)_{\alpha \in A}$ is its
+\emph{standard basis}. A left $R$-module $F$ is \emph{free} when
+$F \cong R^{(A)}$ for some set $A$. An indexed set
+$(x_\alpha)_{\alpha \in A}$ in a left $R$-module $F$ is a \emph{free
+basis} of $F$ when the homomorphism
+$\bigoplus_{\alpha \in A} \rho_\alpha \colon R^{(A)} \to F$ with
+$\rho_\alpha(r) = r x_\alpha$ is an isomorphism.
+\end{definition}
+
+Compare \cite[\S 2.5]{Mathieu2022} and \cite[\S 10.3]{DummitFoote2004}.
+
 \begin{proposition}[Image of a direct sum of maps]
 \label{prop:2.46}
 If $f = \bigoplus_{\alpha \in A} f_\alpha$ is the direct sum of
@@ -2722,7 +2738,8 @@ is an epimorphism. Both $\prod_A M_\alpha$ and $\bigoplus_A M_\alpha$
 are subdirect products of $(M_\alpha)$.
 (1) Let $C(\mathbb{R}) \le \mathbb{R}^{\mathbb{R}}$ be the
 $\mathbb{R}$-submodule of all continuous functions with the usual
-topology. Prove that $C(\mathbb{R})$ is a subdirect product of copies
+topology \cite[Definition 2.1]{Parthasarathy2022}. Prove that
+$C(\mathbb{R})$ is a subdirect product of copies
 of $\mathbb{R}$. Deduce that a subdirect product need not contain the
 direct sum.
 (2) Prove that a module $M$ is isomorphic to a subdirect product of
@@ -4777,9 +4794,10 @@ $r_1, \dots, r_n \in R$, the relation
   r_1 x_{\alpha_1} + \cdots + r_n x_{\alpha_n} = 0
 \]
 implies $r_1 = \cdots = r_n = 0$. An $R$-module $F$ with a linearly
-independent spanning set $(x_\alpha)_{\alpha \in A}$ is called a
-\emph{free $R$-module} (of rank $\operatorname{card} A$) with
-\emph{free basis} $(x_\alpha)_{\alpha \in A}$.
+independent spanning set $(x_\alpha)_{\alpha \in A}$ is a
+\emph{free $R$-module} of rank $\operatorname{card} A$ with
+\emph{free basis} $(x_\alpha)_{\alpha \in A}$; see
+Definition~\ref{def:free-module}.
 (1) Let $(x_\alpha)_{\alpha \in A}$ be an indexed set in a left
 $R$-module $F$. For each $\alpha$, let $\rho_\alpha \colon R \to F$ be
 the right multiplication $r \mapsto rx_\alpha$. Prove that the following

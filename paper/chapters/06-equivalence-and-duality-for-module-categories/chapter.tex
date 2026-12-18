@@ -489,7 +489,8 @@ The prototype of Morita equivalence is a ring $R$ and its matrix ring
 $M_n(R)$. The Wedderburn characterization of simple artinian rings is an
 early version of this theory. In this section we prove the complete
 characterizations due to Morita. A left $R$-module $P$ is a
-\emph{finitely generated projective generator} when it is finitely generated, projective and a
+\emph{finitely generated projective generator} (also called a
+\emph{progenerator}) when it is finitely generated, projective and a
 generator. The regular module ${}_R R$ is a finitely generated projective generator. In general, $P$ is
 a finitely generated projective generator exactly when there are integers $m, n$ and modules $P'$,
 $R'$ with $P^{(m)} \cong R \oplus R'$ and $P \oplus P' \cong R^{(n)}$.
@@ -659,7 +660,8 @@ Let $D$ be a division ring. A finite-dimensional left $D$-vector space $V$
 has a dual space $V^\ast = \operatorname{Hom}_D(V,D)$, which is a right
 $D$-vector space of the same dimension. The evaluation map $V \to
 V^{\ast\ast}$ is an isomorphism. This is the basic example of a duality
-between module categories. For example, the natural pairing
+between module categories; see \cite[\S II.1]{MacLane1998} for duality
+between general categories. For example, the natural pairing
 \[
   V \times V^\ast \to D, \qquad (v,\gamma) \mapsto \gamma(v),
 \]
@@ -735,6 +737,22 @@ $S$-module $N$ the evaluation map $\alpha_N\colon N \to H' H''(N)$ is
 defined by $\alpha_N(y)(\delta) = \delta(y)$. These maps are natural. Let
 $\mathcal{R}[U]$ and $\mathcal{R}_S[U]$ be the full sub-categories of
 $U$-reflexive left $R$-modules and right $S$-modules.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large]
+  M \arrow[r, "f"] \arrow[d, "\alpha_M"'] & N \arrow[d, "\alpha_N"] \\
+  H''H'(M) \arrow[r, "H''H'(f)"'] & H''H'(N)
+\end{tikzcd}
+\caption{Naturality of the evaluation map $\alpha_M\colon M \to H''H'(M)$
+for a map $f\colon M \to N$. The vertical maps send $x$ to evaluation at
+$x$.}
+\label{fig:6-evaluation-naturality}
+\end{figure}
+
+Figure~\ref{fig:6-evaluation-naturality} shows the naturality square of the
+evaluation map. The maps $\alpha$ form a natural transformation
+\cite[\S I.4]{MacLane1998}.
 
 \begin{proposition}
 \label{prop:6.23.1}
