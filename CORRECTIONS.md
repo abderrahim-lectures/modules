@@ -6,6 +6,13 @@ the book.
 
 No errors in the original text are corrected in version v0.1.
 
+## Version v0.3 (2026-12-18)
+
+No errors in the original text are corrected in this version. Version v0.3
+adds 23 new figures across all eight chapters, with a sentence in the text
+for each one. It also keeps the 8 figures of v0.2, so the book now has 31
+figures. The full list is in `ledger/projects/modules/more-visuals-report.md`.
+
 ## Version v0.2 (2026-12-18)
 
 No errors in the original text are corrected in this version. Version v0.2

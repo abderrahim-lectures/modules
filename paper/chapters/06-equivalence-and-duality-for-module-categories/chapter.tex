@@ -30,6 +30,34 @@ We call $G$ an inverse equivalence of $F$. Two categories are
 functor exists. In this chapter every functor between module categories is
 additive. Thus an equivalence of module categories must be additive.
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  cat/.style={draw, thick, rounded corners=3pt, minimum width=2.9cm,
+    minimum height=1.0cm},
+  fun/.style={->, thick, blue!70!black}
+]
+\node[cat] (A) at (0,0) {$R\text{-}\mathbf{Mod}$};
+\node[cat] (B) at (6,0) {$S\text{-}\mathbf{Mod}$};
+\draw[fun] (A.east) .. controls (1.8,0.9) and (4.2,0.9) .. (B.west)
+  node[midway, above] {$F$};
+\draw[fun] (B.west) .. controls (4.2,-0.9) and (1.8,-0.9) .. (A.east)
+  node[midway, below] {$G$};
+\node[orange!85!black] at (3,-1.5)
+  {$GF\cong 1_{R\text{-}\mathbf{Mod}}$,\quad
+   $FG\cong 1_{S\text{-}\mathbf{Mod}}$};
+\end{tikzpicture}
+\caption{An equivalence between $R\text{-}\mathbf{Mod}$ and
+$S\text{-}\mathbf{Mod}$. The functors $F$ and $G$ are inverse up to
+natural isomorphism: $GF\cong 1$ and $FG\cong 1$.}
+\label{fig:6-equivalence-categories}
+\end{figure}
+
+Figure~\ref{fig:6-equivalence-categories} draws the data of a category
+equivalence. The two functors $F$ and $G$ go in opposite directions, and
+their composites are naturally isomorphic to the identities.
+
 Two rings $R$ and $S$ are \emph{(Morita) equivalent}, written $R \simeq S$,
 when $R\text{-}\mathbf{Mod} \simeq S\text{-}\mathbf{Mod}$. A standard
 example is a ring $R$ and its matrix ring $M_n(R)$. The equivalence sends a
@@ -719,6 +747,34 @@ case of the theory of equivalence in general categories. In module
 categories the situation is different. There is no duality between
 ${}_R\mathrm{Mod}$ and $M_S$ for rings $R$ and $S$. The difficulty is that
 $({}_R\mathrm{Mod})^{\mathrm{op}}$ is not equivalent to a module category.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  cat/.style={draw, thick, rounded corners=3pt, minimum width=2.4cm,
+    minimum height=1.0cm},
+  fun/.style={->, thick, blue!70!black}
+]
+\node[cat] (A) at (0,0) {$\mathcal{C}$};
+\node[cat] (B) at (6,0) {$\mathcal{D}$};
+\draw[fun] (A.east) .. controls (1.8,0.9) and (4.2,0.9) .. (B.west)
+  node[midway, above] {$H'$};
+\draw[fun] (B.west) .. controls (4.2,-0.9) and (1.8,-0.9) .. (A.east)
+  node[midway, below] {$H''$};
+\node[orange!85!black] at (3,-1.5)
+  {$H''H'\cong 1_{\mathcal{C}}$,\quad
+   $H'H''\cong 1_{\mathcal{D}}$};
+\end{tikzpicture}
+\caption{A duality between categories $\mathcal{C}$ and $\mathcal{D}$.
+The functors $H'$ and $H''$ are contravariant, and
+$H''H'\cong 1$ and $H'H''\cong 1$.}
+\label{fig:6-duality-functors}
+\end{figure}
+
+Figure~\ref{fig:6-duality-functors} draws a duality between two
+categories. Both functors reverse arrows, and their composites are
+naturally isomorphic to the identity functors.
 
 \subsection*{Reflexive modules and duality}
 

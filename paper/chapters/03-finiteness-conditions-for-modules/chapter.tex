@@ -639,6 +639,52 @@ $M$. Therefore $\operatorname{Rad} M$ is the sum of all superfluous
 submodules.
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  line/.style={thick, black!70}
+]
+\node (a0) at (0,0) {$0$};
+\node (a1) at (-1.4,1.2) {$T_1$};
+\node (a2) at (0,1.2) {$T_2$};
+\node (a3) at (1.4,1.2) {$T_3$};
+\node[draw, rounded corners=2pt, fill=blue!12] (as) at (0,2.3)
+  {$\operatorname{Soc}M$};
+\node (aM) at (0,3.4) {$M$};
+\foreach \x in {a1,a2,a3} {
+  \draw[line] (a0) -- (\x);
+  \draw[line] (\x) -- (as);
+}
+\draw[line] (as) -- (aM);
+\node[align=center] at (0,-0.75) {(a) socle:\\ sum of simple submodules};
+\begin{scope}[shift={(7.4,0)}]
+\node (bM) at (0,3.4) {$M$};
+\node (b1) at (-1.4,2.1) {$K_1$};
+\node (b2) at (0,2.1) {$K_2$};
+\node (b3) at (1.4,2.1) {$K_3$};
+\node[draw, rounded corners=2pt, fill=orange!15] (br) at (0,1.0)
+  {$\operatorname{Rad}M$};
+\node (b0) at (0,0) {$0$};
+\foreach \x in {b1,b2,b3} {
+  \draw[line] (bM) -- (\x);
+  \draw[line] (\x) -- (br);
+}
+\draw[line] (br) -- (b0);
+\node[align=center] at (0,-0.75)
+  {(b) radical:\\ intersection of maximal submodules};
+\end{scope}
+\end{tikzpicture}
+\caption{Panel (a): the socle is the sum of all simple submodules of $M$.
+Panel (b): the radical is the intersection of all maximal submodules of
+$M$.}
+\label{fig:3-socle-radical}
+\end{figure}
+
+Figure~\ref{fig:3-socle-radical} shows the two descriptions. The socle is
+the sum of the simple submodules, and the radical is the intersection of
+the maximal submodules.
+
 \begin{example}[Radicals of abelian groups]
 \label{ex:3.24}
 The radical of the $\mathbb{Z}$-module $\mathbb{Z}$ is zero. The maximal
@@ -1312,6 +1358,46 @@ A module $M$ is \emph{Noetherian} when the lattice of all submodules of $M$
 satisfies the ACC. It is \emph{Artinian} when this lattice satisfies the
 DCC.
 \end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  arr/.style={->, thick, black!70}
+]
+\foreach \w/\y/\lab in {1.0/0/L_1, 1.6/1.0/L_2, 2.2/2.0/L_3, 2.8/3.0/L_n} {
+  \draw[thick, fill=blue!10] (-\w/2,\y) rectangle (\w/2,\y+0.55);
+  \node at (0,\y+0.275) {$\lab$};
+}
+\draw[thick, fill=blue!10] (-1.4,4.0) rectangle (1.4,4.55);
+\node at (0,4.275) {$L_{n+1}=L_n$};
+\draw[arr] (0,0.57) -- (0,0.98);
+\draw[arr] (0,1.57) -- (0,1.98);
+\draw[arr] (0,2.57) -- (0,2.98);
+\draw[arr] (0,3.57) -- (0,3.98);
+\node at (0,-0.5) {(a) ascending chain};
+\begin{scope}[shift={(7,0)}]
+\foreach \w/\y/\lab in {2.8/0/L_1, 2.2/1.0/L_2, 1.6/2.0/L_3, 1.0/3.0/L_n} {
+  \draw[thick, fill=orange!12] (-\w/2,\y) rectangle (\w/2,\y+0.55);
+  \node at (0,\y+0.275) {$\lab$};
+}
+\draw[thick, fill=orange!12] (-1.4,4.0) rectangle (1.4,4.55);
+\node at (0,4.275) {$L_{n+1}=L_n$};
+\draw[arr] (0,0.57) -- (0,0.98);
+\draw[arr] (0,1.57) -- (0,1.98);
+\draw[arr] (0,2.57) -- (0,2.98);
+\draw[arr] (0,3.57) -- (0,3.98);
+\node at (0,-0.5) {(b) descending chain};
+\end{scope}
+\end{tikzpicture}
+\caption{Panel (a): an ascending chain of submodules that stabilizes at
+$L_n$. Panel (b): a descending chain that stabilizes at $L_n$. The
+equality signs mark the stabilization.}
+\label{fig:3-acc-dcc}
+\end{figure}
+
+Figure~\ref{fig:3-acc-dcc} pictures the two chain conditions. In each
+chain the terms become equal from some index onward.
 
 \begin{proposition}[Characterizations of Noetherian modules]
 \label{prop:3.44}
@@ -2302,6 +2388,35 @@ decrease and the kernels increase, so both relations hold for all
 sufficiently large indices. Thus $M = \operatorname{Im} f^k \oplus
 \operatorname{Ker} f^k$.
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \fill[blue!12] (-2.6,-1.1) rectangle (0.2,1.1);
+  \fill[orange!15] (0.2,-1.1) rectangle (2.6,1.1);
+  \draw[thick] (-2.6,-1.1) rectangle (2.6,1.1);
+  \draw[thick] (0.2,-1.1) -- (0.2,1.1);
+  \node[align=center] at (-1.2,0.6) {$\operatorname{Im}f^n$};
+  \node[align=center] at (1.4,0.6) {$\operatorname{Ker}f^n$};
+  \draw[->, thick, blue!70!black] (-1.95,-0.35)
+    .. controls (-1.7,0.15) and (-0.7,0.15) .. (-0.45,-0.35);
+  \node[blue!70!black, font=\footnotesize] at (-1.2,-0.68)
+    {$f$ is an automorphism};
+  \draw[->, thick, orange!85!black] (1.4,0.1) -- (1.4,-0.45);
+  \node[orange!85!black, font=\footnotesize] at (1.4,-0.72) {$f^n=0$};
+  \node[above] at (0,1.25)
+    {$M=\operatorname{Im}f^n\oplus\operatorname{Ker}f^n$};
+\end{tikzpicture}
+\caption{Fitting's Lemma. A module of finite length splits as
+$M=\operatorname{Im}f^n\oplus\operatorname{Ker}f^n$ for an endomorphism
+$f$ and some $n$. On $\operatorname{Im}f^n$, $f$ is an automorphism;
+on $\operatorname{Ker}f^n$, $f$ is nilpotent.}
+\label{fig:3-fitting}
+\end{figure}
+
+Figure~\ref{fig:3-fitting} pictures the decomposition in
+Proposition~\ref{prop:3.69}. The map $f$ acts as an automorphism on the
+image and as a nilpotent map on the kernel.
 
 \begin{corollary}[Endomorphisms of indecomposable modules]
 \label{cor:3.70}

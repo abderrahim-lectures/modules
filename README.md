@@ -5,7 +5,7 @@
 **An undergraduate rewrite of Frank W. Anderson and Kent R. Fuller's *Rings and Categories of Modules* (Graduate Texts in Mathematics 13, Springer, 1992), in the style and rigor of Rotman's *An Introduction to Homological Algebra*, with a Lean 4 companion.**
 
 Author: Abderrahim Adrabi, Faculty of Sciences and Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco.  
-Current version: **v0.2**.  
+Current version: **v0.3**.  
 PDF: [`Modules-An-Undergraduate-Rewrite.pdf`](https://github.com/abderrahim-lectures/modules/blob/main/pdf/Modules-An-Undergraduate-Rewrite.pdf)
 
 Supported by [Open Math OS](https://www.openmathmodel.org/).
@@ -41,7 +41,7 @@ Every Lean block is captioned as a Lean definition, example or proof, starts wit
   title     = {Rings and Categories of Modules: An Undergraduate Rewrite},
   publisher = {GitHub},
   year      = {2026},
-  version   = {v0.2},
+  version   = {v0.3},
   url       = {https://github.com/abderrahim-lectures/modules}
 }
 ```
@@ -52,4 +52,4 @@ The book text, figures and covers are licensed under CC BY-SA 4.0; see [`LICENSE
 
 ## Change log
 
-- **v0.2** (2026-12-17): all chapters in Rotman style, Lean companion split into significant files, complete notation chapter and Lean symbols tables, front and back covers
+- **v0.3** (2026-12-17): all chapters in Rotman style, Lean companion split into significant files, complete notation chapter and Lean symbols tables, front and back covers

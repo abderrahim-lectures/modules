@@ -2369,6 +2369,22 @@ epimorphism $f'' \colon H \to (H + K)/K$ given by $h \mapsto h + K$. Its
 kernel is $H \cap K$.
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  M \arrow[r, "f"] \arrow[d, "\pi_K"'] & N \\
+  M/K \arrow[ur, "\eta"'] &
+\end{tikzcd}
+\caption{The first isomorphism theorem. The map $f\colon M\to N$ factors
+as $f=\eta\pi_K$ through the quotient $M/K$, where $K=\operatorname{Ker}
+f$ and $\eta$ is an isomorphism.}
+\label{fig:1-first-iso}
+\end{figure}
+
+Figure~\ref{fig:1-first-iso} shows how $f$ factors through $M/K$ in
+Corollary~\ref{cor:iso-theorems}(1). The quotient map $\pi_K$ is onto, and
+the induced map $\eta$ is an isomorphism.
+
 \begin{corollary}
 \label{cor:lattice-iso}
 Let $M$ and $N$ be left $R$-modules and let $f \colon M \to N$ be an
@@ -2393,6 +2409,37 @@ isomorphism between the submodules of $M$ that contain $K$ and the
 submodules of $M/K$. Composing these two isomorphisms gives the maps in
 the statement.
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  arr/.style={thick, black!70},
+  qarr/.style={->, thick, dashed, blue!70!black}
+]
+\node (M) at (0,3) {$M$};
+\node (L) at (0,2) {$L$};
+\node (K) at (0,1) {$K$};
+\node (qM) at (4,3) {$M/K$};
+\node (qL) at (4,2) {$L/K$};
+\node (q0) at (4,1) {$0$};
+\draw[arr] (M) -- (L);
+\draw[arr] (L) -- (K);
+\draw[arr] (qM) -- (qL);
+\draw[arr] (qL) -- (q0);
+\draw[qarr] (M) -- node[above, font=\footnotesize] {$\pi_K$} (qM);
+\draw[qarr] (L) -- node[above, font=\footnotesize] {$\pi_K$} (qL);
+\draw[qarr] (K) -- node[above, font=\footnotesize] {$\pi_K$} (q0);
+\end{tikzpicture}
+\caption{The lattice isomorphism induced by the quotient map $\pi_K$.
+Submodules of $M$ that contain $K$ correspond to submodules of $M/K$.
+The submodule $L$ corresponds to $L/K$.}
+\label{fig:1-quotient-lattice}
+\end{figure}
+
+Figure~\ref{fig:1-quotient-lattice} shows the correspondence in
+Corollary~\ref{cor:lattice-iso}. The quotient map $\pi_K$ sends the
+interval from $K$ to $M$ to the lattice of submodules of $M/K$.
 
 \begin{corollary}
 \label{cor:cyclic-factor}

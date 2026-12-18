@@ -68,6 +68,38 @@ $M\times M^\ast\to U$ over a general ring $R$ and bimodule ${}_R U_S$. It is
 non-degenerate exactly when ${}_R M$ is $U\text{-torsionless}$.
 \end{example}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \draw[thick] (-3.2,-1.2) rectangle (-1.0,1.2);
+  \node[above] at (-2.1,1.25) {$M$};
+  \fill[blue!20] (-2.9,-0.7) rectangle (-1.3,0.7);
+  \draw[blue!70!black, thick] (-2.9,-0.7) rectangle (-1.3,0.7);
+  \node at (-2.1,0) {$K$};
+  \draw[thick] (1.0,-1.2) rectangle (3.2,1.2);
+  \node[above] at (2.1,1.25) {$N$};
+  \fill[orange!20] (1.3,-0.7) rectangle (2.9,0.7);
+  \draw[orange!85!black, thick] (1.3,-0.7) rectangle (2.9,0.7);
+  \node at (2.1,0) {$r_N(K)$};
+  \draw[->, thick] (-0.9,0.45)
+    .. controls (-0.4,0.9) and (0.4,0.9) .. (0.9,0.45)
+    node[pos=0.5, above] {$\mu$};
+  \draw[->, thick, dashed, purple!70!black] (0.9,-0.45)
+    .. controls (0.4,-0.9) and (-0.4,-0.9) .. (-0.9,-0.45)
+    node[pos=0.5, below] {$\ell_M(r_N(K))=K$};
+  \node[font=\footnotesize] at (0,2.1)
+    {$r_N(K)=\{n\in N\mid \mu(k,n)=0\ \text{for all }k\in K\}$};
+\end{tikzpicture}
+\caption{A non-degenerate pairing $\mu\colon M\times N\to U$. The right
+annihilator $r_N(K)$ consists of the elements that pair to zero with $K$.
+Taking the left annihilator again recovers $K$.}
+\label{fig:8-pairing-annihilator}
+\end{figure}
+
+Figure~\ref{fig:8-pairing-annihilator} draws the pairing in
+Example~\ref{ex:30.1}. The subspace $K$ and its annihilator $r_N(K)$
+determine each other by taking annihilators twice.
+
 \begin{definition}[Non-degenerate bilinear map]
 \label{def:30.1}
 Let ${}_R U_S$ be a bimodule. An $(R,S)$-bilinear map
@@ -599,6 +631,32 @@ $S=R$. The double annihilator identities above and the absence of nonzero
 annihilators give the hypotheses of (30.4)(d), hence the duality (e). The
 case where ${}_R R$ is a cogenerator follows by symmetry.
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[draw, thick, rounded corners=3pt, minimum width=3.3cm,
+    minimum height=1.0cm] (L) at (0,1.4) {left ideals $I\le {}_R R$};
+  \node[draw, thick, rounded corners=3pt, minimum width=3.3cm,
+    minimum height=1.0cm] (Rt) at (7,1.4) {right ideals $K\le R_R$};
+  \draw[->, thick, blue!70!black] (L.north)
+    .. controls (1.8,2.5) and (5.2,2.5) .. (Rt.north)
+    node[midway, above] {$r_R$};
+  \draw[->, thick, orange!85!black] (Rt.south)
+    .. controls (5.2,0.3) and (1.8,0.3) .. (L.south)
+    node[midway, below] {$\ell_R$};
+  \node[align=center] at (3.5,-0.55)
+    {$\ell_R(r_R(I))=I$ and $r_R(\ell_R(K))=K$};
+\end{tikzpicture}
+\caption{The double annihilator property of a Quasi-Frobenius ring. The
+maps $\ell_R$ and $r_R$ send left ideals to right ideals and back, and
+both composites are the identity.}
+\label{fig:8-double-annihilators}
+\end{figure}
+
+Figure~\ref{fig:8-double-annihilators} shows the double annihilator
+identities in Theorem~\ref{thm:30.7}. The two annihilator maps are inverse
+to each other.
 
 \begin{corollary}
 \label{cor:30.8}
@@ -2675,6 +2733,37 @@ finitely generated projective and
   \operatorname{Im}f\ll P_0.
 \]
 \end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \draw[thick, fill=blue!8] (-4.8,-0.9) rectangle (-2.6,0.9);
+  \node[blue!70!black] at (-4.1,0.55) {$P_1$};
+  \fill[orange!30] (-4.45,-0.65) rectangle (-3.05,-0.15);
+  \draw[orange!85!black, thick] (-4.45,-0.65) rectangle (-3.05,-0.15);
+  \node[orange!85!black, font=\footnotesize] at (-3.75,-0.4)
+    {$\operatorname{Ker}f$};
+  \draw[thick, fill=green!8] (-1.4,-0.9) rectangle (1.0,0.9);
+  \node[green!45!black] at (-0.65,0.55) {$P_0$};
+  \fill[blue!30] (-0.9,-0.65) rectangle (0.5,-0.15);
+  \draw[blue!70!black, thick] (-0.9,-0.65) rectangle (0.5,-0.15);
+  \node[blue!70!black, font=\footnotesize] at (-0.2,-0.4)
+    {$\operatorname{Im}f$};
+  \draw[->, thick] (-2.5,0.15) -- node[above] {$f$} (-1.5,0.15);
+  \draw[->>, thick] (1.1,0) -- (2.2,0);
+  \draw[thick, fill=gray!10] (2.3,-0.55) rectangle (3.5,0.55);
+  \node at (2.9,0) {$M$};
+  \draw[->, thick] (3.6,0) -- (4.4,0) node[right] {$0$};
+\end{tikzpicture}
+\caption{A minimal projective presentation
+$P_1\xrightarrow{f}P_0\to M\to 0$. The kernel of $f$ is superfluous in
+$P_1$, and the image of $f$ is superfluous in $P_0$.}
+\label{fig:8-minimal-presentation}
+\end{figure}
+
+Figure~\ref{fig:8-minimal-presentation} draws a minimal projective
+presentation from Definition~\ref{def:32.3}. The shaded submodules are
+the kernel and image that must be superfluous.
 
 When $R$ is semiperfect and $J=J(R)$, minimality is equivalent to
 $\operatorname{Ker}f\le JP_1$ and $\operatorname{Im}f\le JP_0$. We begin by
