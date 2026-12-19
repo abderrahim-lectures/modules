@@ -24,6 +24,57 @@
 % Lean 4 code listings (the listings package, with a Lean language and the
 % mono font fallback above for Unicode symbols such as ⟶ and 𝟙).
 \usepackage{listings}
+\usepackage{newunicodechar}
+\newunicodechar{¬}{\symbol{"AC}}
+\newunicodechar{·}{\symbol{"B7}}
+\newunicodechar{¹}{\symbol{"B9}}
+\newunicodechar{×}{\symbol{"D7}}
+\newunicodechar{ö}{\symbol{"F6}}
+\newunicodechar{Ψ}{\symbol{"3A8}}
+\newunicodechar{θ}{\symbol{"3B8}}
+\newunicodechar{ι}{\symbol{"3B9}}
+\newunicodechar{π}{\symbol{"3C0}}
+\newunicodechar{φ}{\symbol{"3C6}}
+\newunicodechar{ψ}{\symbol{"3C8}}
+\newunicodechar{ᵒ}{\symbol{"1D52}}
+\newunicodechar{ᵖ}{\symbol{"1D56}}
+\newunicodechar{•}{\symbol{"2022}}
+\newunicodechar{⁻}{\symbol{"207B}}
+\newunicodechar{ⁿ}{\symbol{"207F}}
+\newunicodechar{₁}{\symbol{"2081}}
+\newunicodechar{₂}{\symbol{"2082}}
+\newunicodechar{ₗ}{\symbol{"2097}}
+\newunicodechar{ₙ}{\symbol{"2099}}
+\newunicodechar{ₜ}{\symbol{"209C}}
+\newunicodechar{ℕ}{\symbol{"2115}}
+\newunicodechar{←}{\symbol{"2190}}
+\newunicodechar{→}{\symbol{"2192}}
+\newunicodechar{↔}{\symbol{"2194}}
+\newunicodechar{∀}{\symbol{"2200}}
+\newunicodechar{∃}{\symbol{"2203}}
+\newunicodechar{∈}{\symbol{"2208}}
+\newunicodechar{∧}{\symbol{"2227}}
+\newunicodechar{∨}{\symbol{"2228}}
+\newunicodechar{≃}{\symbol{"2243}}
+\newunicodechar{≅}{\symbol{"2245}}
+\newunicodechar{≌}{\symbol{"224C}}
+\newunicodechar{≠}{\symbol{"2260}}
+\newunicodechar{≤}{\symbol{"2264}}
+\newunicodechar{⊆}{\symbol{"2286}}
+\newunicodechar{⊓}{\symbol{"2293}}
+\newunicodechar{⊔}{\symbol{"2294}}
+\newunicodechar{⊕}{\symbol{"2295}}
+\newunicodechar{⊗}{\symbol{"2297}}
+\newunicodechar{⊢}{\symbol{"22A2}}
+\newunicodechar{⊤}{\symbol{"22A4}}
+\newunicodechar{⊥}{\symbol{"22A5}}
+\newunicodechar{▸}{\symbol{"25B8}}
+\newunicodechar{⟨}{\symbol{"27E8}}
+\newunicodechar{⟩}{\symbol{"27E9}}
+\newunicodechar{⟶}{\symbol{"27F6}}
+\newunicodechar{⥤}{\symbol{"2964}}
+\newunicodechar{⧸}{\symbol{"29F8}}
+\newunicodechar{⨅}{\symbol{"2A05}}
 \lstdefinelanguage{Lean4}{
   morekeywords={def,theorem,lemma,example,structure,class,instance,where,fun,let,in,by,have,show,exact,intro,apply,rw,simp,calc,induction,cases,constructor,refine,obtain,namespace,end,open,noncomputable,private,abbrev,axiom,partial,unsafe,deriving,extends,universe,variable,section,set_option,import,attribute,protected,mutual},
   sensitive=true,
@@ -50,7 +101,8 @@
   backgroundcolor=\color{black!2},
   keywordstyle=\color{blue!60!black},
   commentstyle=\color{green!40!black}\itshape,
-  stringstyle=\color{orange!60!black}
+  stringstyle=\color{orange!60!black},
+  literate={¬}{{\symbol{"AC}}}1 {·}{{\symbol{"B7}}}1 {¹}{{\symbol{"B9}}}1 {×}{{\symbol{"D7}}}1 {ö}{{\symbol{"F6}}}1 {Ψ}{{\symbol{"3A8}}}1 {θ}{{\symbol{"3B8}}}1 {ι}{{\symbol{"3B9}}}1 {π}{{\symbol{"3C0}}}1 {φ}{{\symbol{"3C6}}}1 {ψ}{{\symbol{"3C8}}}1 {ᵒ}{{\symbol{"1D52}}}1 {ᵖ}{{\symbol{"1D56}}}1 {•}{{\symbol{"2022}}}1 {⁻}{{\symbol{"207B}}}1 {ⁿ}{{\symbol{"207F}}}1 {₁}{{\symbol{"2081}}}1 {₂}{{\symbol{"2082}}}1 {ₗ}{{\symbol{"2097}}}1 {ₙ}{{\symbol{"2099}}}1 {ₜ}{{\symbol{"209C}}}1 {ℕ}{{\symbol{"2115}}}1 {←}{{\symbol{"2190}}}1 {→}{{\symbol{"2192}}}1 {↔}{{\symbol{"2194}}}1 {∀}{{\symbol{"2200}}}1 {∃}{{\symbol{"2203}}}1 {∈}{{\symbol{"2208}}}1 {∧}{{\symbol{"2227}}}1 {∨}{{\symbol{"2228}}}1 {≃}{{\symbol{"2243}}}1 {≅}{{\symbol{"2245}}}1 {≌}{{\symbol{"224C}}}1 {≠}{{\symbol{"2260}}}1 {≤}{{\symbol{"2264}}}1 {⊆}{{\symbol{"2286}}}1 {⊓}{{\symbol{"2293}}}1 {⊔}{{\symbol{"2294}}}1 {⊕}{{\symbol{"2295}}}1 {⊗}{{\symbol{"2297}}}1 {⊢}{{\symbol{"22A2}}}1 {⊤}{{\symbol{"22A4}}}1 {⊥}{{\symbol{"22A5}}}1 {▸}{{\symbol{"25B8}}}1 {⟨}{{\symbol{"27E8}}}1 {⟩}{{\symbol{"27E9}}}1 {⟶}{{\symbol{"27F6}}}1 {⥤}{{\symbol{"2964}}}1 {⧸}{{\symbol{"29F8}}}1 {⨅}{{\symbol{"2A05}}}1
 }
 \lstnewenvironment{leancode}{\lstset{language=Lean4}}{}
 
